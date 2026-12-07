@@ -9,6 +9,10 @@ on:
     # Ejecutar cada lunes a las 9:00 AM
     - cron: '0 9 * * 1'
 
+# Least-privilege GITHUB_TOKEN: jobs only check out code and upload artifacts.
+permissions:
+  contents: read
+
 jobs:
   sast:
     name: SAST - Static Analysis

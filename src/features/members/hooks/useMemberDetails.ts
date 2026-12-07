@@ -29,7 +29,7 @@ export function useMemberDetails(): UseMemberDetailsResult {
   // Handle NOT_FOUND errors
   useEffect(() => {
     if (error?.graphQLErrors.some((e) => e.extensions?.code === 'NOT_FOUND')) {
-      navigate('/members', { replace: true })
+      void navigate('/members', { replace: true })
     }
   }, [error, navigate])
 

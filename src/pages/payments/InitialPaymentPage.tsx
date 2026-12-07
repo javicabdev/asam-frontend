@@ -91,7 +91,7 @@ export const InitialPaymentPage: React.FC = () => {
   React.useEffect(() => {
     if (!paymentsLoading && isPaid && member) {
       console.log('Payment already confirmed, redirecting to member details')
-      navigate(`/members/${memberId}`, { replace: true })
+      void navigate(`/members/${memberId}`, { replace: true })
     }
   }, [isPaid, paymentsLoading, navigate, memberId, member])
 
@@ -151,7 +151,7 @@ export const InitialPaymentPage: React.FC = () => {
 
       // Show success message briefly, then redirect
       setTimeout(() => {
-        navigate(`/members/${memberId}`, { replace: true })
+        void navigate(`/members/${memberId}`, { replace: true })
       }, 2000)
     },
   })
@@ -193,7 +193,7 @@ export const InitialPaymentPage: React.FC = () => {
     // Clear payment state when leaving the page
     sessionStorage.removeItem(`payment_registered_${memberId}`)
     sessionStorage.removeItem(`payment_data_${memberId}`)
-    navigate('/members')
+    void navigate('/members')
   }
 
   if (!memberId) {
@@ -291,7 +291,7 @@ export const InitialPaymentPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/dashboard')
+              void navigate('/dashboard')
             }}
           >
             {t('initialPaymentPage.breadcrumbs.dashboard')}
@@ -302,7 +302,7 @@ export const InitialPaymentPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/members')
+              void navigate('/members')
             }}
           >
             {t('initialPaymentPage.breadcrumbs.members')}

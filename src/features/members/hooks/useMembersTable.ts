@@ -83,7 +83,7 @@ export function useMembersTable(): UseMembersTableResult {
 
   const handleRowClick = useCallback(
     (member: Member) => {
-      navigate(`/members/${member.miembro_id}`)
+      void navigate(`/members/${member.miembro_id}`)
     },
     [navigate]
   )

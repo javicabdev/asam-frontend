@@ -62,7 +62,7 @@ export const LoginPage: React.FC = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate(from, { replace: true })
+      void navigate(from, { replace: true })
     }
   }, [isAuthenticated, navigate, from])
 

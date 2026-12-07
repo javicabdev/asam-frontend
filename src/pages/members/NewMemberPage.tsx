@@ -115,7 +115,7 @@ export const NewMemberPage: React.FC = () => {
   >(SEARCH_MEMBERS_QUERY)
 
   const handleCancel = () => {
-    navigate('/members')
+    void navigate('/members')
   }
 
   // Check if user has admin permissions
@@ -234,7 +234,7 @@ export const NewMemberPage: React.FC = () => {
 
         const newMemberId = memberResult.data.createMember.miembro_id
         console.log('Individual member created successfully, navigating to payment page')
-        navigate(`/payments/initial/${newMemberId}`)
+        void navigate(`/payments/initial/${newMemberId}`)
         return
       }
 
@@ -394,7 +394,7 @@ export const NewMemberPage: React.FC = () => {
       }
 
       console.log('Family created successfully, navigating to payment page')
-      navigate(`/payments/initial/${newMemberId}`)
+      void navigate(`/payments/initial/${newMemberId}`)
     } catch (err) {
       console.error('Error creating member:', err)
 
@@ -463,7 +463,7 @@ export const NewMemberPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/dashboard')
+              void navigate('/dashboard')
             }}
           >
             {t('newMemberPage.breadcrumbs.dashboard')}
@@ -474,7 +474,7 @@ export const NewMemberPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/members')
+              void navigate('/members')
             }}
           >
             {t('newMemberPage.breadcrumbs.members')}
@@ -510,7 +510,7 @@ export const NewMemberPage: React.FC = () => {
             <Button
               variant="outlined"
               size="small"
-              onClick={() => navigate('/annual-fees')}
+              onClick={() => void navigate('/annual-fees')}
               sx={{ mt: 1 }}
             >
               {t('newMemberPage.errors.goToAnnualFees')}

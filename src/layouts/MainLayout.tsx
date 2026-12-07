@@ -156,13 +156,13 @@ export const MainLayout: React.FC = () => {
     //    Esto previene la condición de carrera entre animaciones.
     setTimeout(() => {
       // 3. Ahora que el menú ya no está en el DOM, navega de forma segura
-      navigate(path, { replace: true })
+      void navigate(path, { replace: true })
     }, 250) // Valor seguro que garantiza que el menú está completamente cerrado
   }
 
   const handleNavigate = (path: string) => {
     console.log('🔍 Navigating to:', path, 'from:', location.pathname)
-    navigate(path)
+    void navigate(path)
     if (isMobile) {
       setMobileOpen(false)
     }

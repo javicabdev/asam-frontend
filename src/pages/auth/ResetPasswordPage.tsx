@@ -80,7 +80,7 @@ export const ResetPasswordPage: React.FC = () => {
 
       // Redirect to login after 3 seconds
       setTimeout(() => {
-        navigate('/login')
+        void navigate('/login')
       }, 3000)
     } else {
       setStatus('error')

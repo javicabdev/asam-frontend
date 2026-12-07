@@ -221,7 +221,7 @@ export function DelinquentTable({
                   size="small"
                   onClick={(e) => {
                     e.stopPropagation()
-                    navigate(`/members/${memberId}`)
+                    void navigate(`/members/${memberId}`)
                   }}
                 >
                   <Person />

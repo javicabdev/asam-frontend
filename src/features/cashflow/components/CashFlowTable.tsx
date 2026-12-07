@@ -121,7 +121,7 @@ export const CashFlowTable = ({
   }
 
   const handleMemberClick = (memberId: string) => {
-    navigate(`/members/${memberId}`)
+    void navigate(`/members/${memberId}`)
   }
 
   // Handle pagination changes

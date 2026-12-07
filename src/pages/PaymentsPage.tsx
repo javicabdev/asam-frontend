@@ -43,7 +43,7 @@ export default function PaymentsPage() {
   // Handle row click - navigate to member details
   const handleRowClick = (payment: PaymentListItem) => {
     // All payments now have memberId (origin member for families)
-    navigate(`/members/${payment.memberId}`)
+    void navigate(`/members/${payment.memberId}`)
   }
 
   // Handle confirm payment - open dialog

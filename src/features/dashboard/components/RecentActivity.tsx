@@ -1,3 +1,4 @@
+import type React from 'react'
 import {
   Card,
   CardContent,
@@ -45,7 +46,7 @@ export default function RecentActivity({
   const { t, i18n } = useTranslation('dashboard')
 
   const getActivityIcon = (type: ActivityType) => {
-    const iconMap: Record<string, JSX.Element> = {
+    const iconMap: Record<string, React.JSX.Element> = {
       MEMBER_REGISTERED: <PersonAdd />,
       PAYMENT_RECEIVED: <Payment />,
       FAMILY_CREATED: <FamilyRestroom />,

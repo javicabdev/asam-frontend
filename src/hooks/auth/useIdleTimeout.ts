@@ -93,7 +93,7 @@ export const useIdleTimeout = (
   }
 
   // Debounced activity handler to avoid excessive resets
-  const handleActivity = useRef<() => void>()
+  const handleActivity = useRef<(() => void) | undefined>(undefined)
 
   useEffect(() => {
     // Debounce activity events (only reset timer once per second)

@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf'
 import autoTable from 'jspdf-autotable'
+import type { TFunction } from 'i18next'
 import type { Debtor, DelinquentReportResponse } from '../types'
 import { formatCurrency, formatDate } from './delinquentFormatters'
 
@@ -48,7 +49,7 @@ function getDebtorContact(debtor: Debtor): string {
  */
 export function exportToPDF(
   data: DelinquentReportResponse,
-  t: (key: string, options?: { count?: number }) => string
+  t: TFunction<'reports'>
 ) {
   const doc = new jsPDF()
 
@@ -126,7 +127,7 @@ export function exportToPDF(
  */
 export function exportToCSV(
   data: DelinquentReportResponse,
-  t: (key: string, options?: { count?: number }) => string
+  t: TFunction<'reports'>
 ) {
   const headers = [
     t('delinquent.table.debtor'),

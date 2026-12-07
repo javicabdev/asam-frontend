@@ -7,8 +7,8 @@ import {
   GridToolbarContainer,
   GridToolbarDensitySelector,
   GridToolbarQuickFilter,
-  esES,
 } from '@mui/x-data-grid'
+import { esES } from '@mui/x-data-grid/locales'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { Visibility, Person, Phone as PhoneIcon } from '@mui/icons-material'
@@ -143,14 +143,14 @@ export function DelinquentTable({
       field: 'memberNumber',
       headerName: t('delinquent.table.memberNumber'),
       width: 120,
-      valueGetter: (params) => getDebtorMemberNumber(params.row),
+      valueGetter: (_value, row) => getDebtorMemberNumber(row),
     },
     {
       field: 'name',
       headerName: t('delinquent.table.debtor'),
       flex: 1,
       minWidth: 180,
-      valueGetter: (params) => getDebtorName(params.row),
+      valueGetter: (_value, row) => getDebtorName(row),
     },
     {
       field: 'type',
@@ -165,7 +165,7 @@ export function DelinquentTable({
       headerName: t('delinquent.table.contact'),
       flex: 1,
       minWidth: 200,
-      valueGetter: (params) => getDebtorContact(params.row),
+      valueGetter: (_value, row) => getDebtorContact(row),
       renderCell: (params: GridRenderCellParams<Debtor>) => {
         const contact = getDebtorContact(params.row)
         if (contact === '-') return '-'
@@ -191,7 +191,7 @@ export function DelinquentTable({
       width: 130,
       align: 'right',
       headerAlign: 'right',
-      valueGetter: (params) => formatCurrency(params.row.totalDebt),
+      valueGetter: (_value, row) => formatCurrency(row.totalDebt),
     },
     {
       field: 'actions',
@@ -261,6 +261,7 @@ export function DelinquentTable({
                 cursor: 'pointer',
               },
             }}
+            showToolbar
           />
         </Box>
       </CardContent>

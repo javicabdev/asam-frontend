@@ -10,10 +10,9 @@ import {
   GridToolbarFilterButton,
   GridToolbarDensitySelector,
   GridToolbarQuickFilter,
-  GridValueGetterParams,
   GridRenderCellParams,
-  esES,
 } from '@mui/x-data-grid'
+import { esES } from '@mui/x-data-grid/locales'
 import { Box, Tooltip } from '@mui/material'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import EditIcon from '@mui/icons-material/Edit'
@@ -168,7 +167,7 @@ export const CashFlowTable = ({
       headerName: t('table.columns.date'),
       width: 150,
       sortable: false,
-      valueGetter: (params: GridValueGetterParams<CashFlowTransaction>) => formatTransactionDate(params.row.date),
+      valueGetter: (_value, row: CashFlowTransaction) => formatTransactionDate(row.date),
     },
     {
       field: 'operationType',
@@ -341,6 +340,7 @@ export const CashFlowTable = ({
             bgcolor: 'rgba(244, 67, 54, 0.08)',
           },
         }}
+        showToolbar
       />
 
       <TransactionDetailsDialog

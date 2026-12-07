@@ -4,8 +4,8 @@ import { render as rtlRender, RenderOptions } from '@testing-library/react'
 import { MemoryRouter, MemoryRouterProps } from 'react-router'
 import { ThemeProvider } from '@mui/material/styles'
 import { LocalizationProvider } from '@mui/x-date-pickers'
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV2'
-import es from 'date-fns/locale/es'
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns'
+import { es } from 'date-fns/locale/es'
 import { theme } from '@/lib/theme'
 
 interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {

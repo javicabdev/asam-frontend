@@ -60,7 +60,7 @@
     "@mui/x-data-grid": "^8.29.6",
     "@mui/x-date-pickers": "^8.29.6",
     "@react-pdf/renderer": "^4.9.2",
-    "date-fns": "^2.30.0",
+    "date-fns": "^4.4.0",
     "graphql": "^16.8.1",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^7.2.0",

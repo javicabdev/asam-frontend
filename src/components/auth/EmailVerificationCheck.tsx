@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { Box, CircularProgress } from '@mui/material'
 import { useAuthStore } from '@/stores/authStore'
 

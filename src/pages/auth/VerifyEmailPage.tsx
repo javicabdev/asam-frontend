@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router'
 import { Box, Button, Container, Typography, Paper, Alert, CircularProgress } from '@mui/material'
 import {
   CheckCircle as CheckCircleIcon,

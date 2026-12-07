@@ -10,7 +10,7 @@ import {
   esES,
 } from '@mui/x-data-grid'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { Visibility, Person, Phone as PhoneIcon } from '@mui/icons-material'
 import { IconButton, Tooltip } from '@mui/material'
 import { DebtorType } from '../types'

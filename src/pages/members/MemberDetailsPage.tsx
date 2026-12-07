@@ -23,7 +23,7 @@ import {
   Badge as BadgeIcon,
   Print as PrintIcon,
 } from '@mui/icons-material'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'

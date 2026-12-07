@@ -1,6 +1,6 @@
 import React from 'react'
 import { Box, Alert, Paper } from '@mui/material'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { useAuthStore } from '@/stores/authStore'
 import { useTranslation } from 'react-i18next'
 

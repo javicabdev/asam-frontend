@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { Box, Container, Typography, Button, Paper } from '@mui/material'
 import { Block as BlockIcon, Home as HomeIcon } from '@mui/icons-material'
 

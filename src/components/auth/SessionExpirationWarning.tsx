@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Alert, Snackbar, Button } from '@mui/material'
 import { useAuthStore } from '@/stores/authStore'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 /**
  * Component that shows a warning when the session is about to expire

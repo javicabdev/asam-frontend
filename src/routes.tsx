@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router'
 import { Suspense, useEffect } from 'react'
 import { lazyWithPreload, preloadOnIdle } from '@/utils/lazyWithPreload'
 import { useAuth } from '@/hooks/useAuth'

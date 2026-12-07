@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { useAuthStore } from '@/stores/authStore'
 import { apolloClient } from '@/lib/apollo-client'
 import { tokenManager } from '@/lib/apollo/tokenManager'

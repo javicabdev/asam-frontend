@@ -55,10 +55,11 @@
     # NOTA: style-src mantiene 'unsafe-inline' porque MUI/Emotion inyecta <style> en runtime
     # (eliminarlo exigiría nonces, que un sitio estático en Netlify no puede generar).
     # script-src no necesita 'unsafe-inline' ni 'unsafe-eval': el build no emite scripts inline
-    # y los DataGrid usan disableEval.
+    # y los DataGrid usan disableEval. 'wasm-unsafe-eval' solo permite compilar WebAssembly
+    # (lo necesita @react-pdf/renderer para el layout de los recibos PDF), no eval() de JS.
     Content-Security-Policy = """
       default-src 'self';
-      script-src 'self';
+      script-src 'self' 'wasm-unsafe-eval';
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
       style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;
       font-src 'self' data: https://fonts.gstatic.com;

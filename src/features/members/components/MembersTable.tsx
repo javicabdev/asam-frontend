@@ -9,14 +9,13 @@ import {
   GridRowSelectionModel,
   GridToolbarContainer,
   GridToolbarDensitySelector,
-  esES,
 } from '@mui/x-data-grid'
+import { esES } from '@mui/x-data-grid/locales'
 import {
   Chip,
   Box,
   Tooltip,
   IconButton,
-  LinearProgress,
   Typography,
   Button,
   Menu,
@@ -70,21 +69,26 @@ interface MembersTableProps {
 // Custom toolbar component
 interface CustomToolbarProps {
   filters?: MemberFilter
-  onExportAll: () => void
-  onExportFiltered: () => void
-  isExporting: boolean
-  exportProgress: number
+  onExportAll?: () => void
+  onExportFiltered?: () => void
+  isExporting?: boolean
+  exportProgress?: number
   onAddMember?: () => void
   isAdmin?: boolean
   onSearchChange?: (searchTerm: string) => void
+}
+
+declare module '@mui/x-data-grid' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface ToolbarPropsOverrides extends CustomToolbarProps {}
 }
 
 function CustomToolbar({
   filters,
   onExportAll,
   onExportFiltered,
-  isExporting,
-  exportProgress,
+  isExporting = false,
+  exportProgress = 0,
   onAddMember,
   isAdmin,
   onSearchChange,
@@ -105,12 +109,12 @@ function CustomToolbar({
 
   const handleExportAll = () => {
     handleClose()
-    onExportAll()
+    onExportAll?.()
   }
 
   const handleExportFiltered = () => {
     handleClose()
-    onExportFiltered()
+    onExportFiltered?.()
   }
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -237,7 +241,10 @@ export function MembersTable({
   const { t } = useTranslation('members')
   const theme = useTheme()
   const { isOnline } = useOnlineStatus()
-  const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>([])
+  const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>({
+    type: 'include',
+    ids: new Set(),
+  })
 
   // Track if we initiated the change (to ignore reflection events)
   const changingRef = useRef(false)
@@ -370,9 +377,9 @@ export function MembersTable({
         headerName: t('list.columns.fullName'),
         width: 250,
         sortable: false, // Disabled because it's a computed field
-        valueGetter: (params) => {
-          if (!params.row) return ''
-          return `${params.row.nombre || ''} ${params.row.apellidos || ''}`
+        valueGetter: (_value, row) => {
+          if (!row) return ''
+          return `${row.nombre || ''} ${row.apellidos || ''}`
         },
         renderCell: (params) => (
           <Box>
@@ -566,10 +573,16 @@ export function MembersTable({
     }
   }
 
+  // v8 selection model: 'exclude' means every loaded row except the listed ids
+  const getSelectedIds = (model: GridRowSelectionModel): string[] =>
+    model.type === 'include'
+      ? Array.from(model.ids, String)
+      : members.map((member) => member.miembro_id).filter((id) => !model.ids.has(id))
+
   const handleSelectionModelChange = (newSelectionModel: GridRowSelectionModel) => {
     setRowSelectionModel(newSelectionModel)
     if (onSelectionChange) {
-      onSelectionChange(newSelectionModel as string[])
+      onSelectionChange(getSelectedIds(newSelectionModel))
     }
   }
 
@@ -615,9 +628,9 @@ export function MembersTable({
         density="comfortable"
         slots={{
           toolbar: CustomToolbar,
-          loadingOverlay: LinearProgress,
         }}
         slotProps={{
+          loadingOverlay: { variant: 'linear-progress', noRowsVariant: 'linear-progress' },
           toolbar: {
             filters,
             onExportAll: handleExportAll,
@@ -627,7 +640,7 @@ export function MembersTable({
             onAddMember,
             isAdmin,
             onSearchChange: handleSearchChange,
-          } as CustomToolbarProps,
+          },
         }}
         localeText={customLocaleText}
         sx={{
@@ -716,6 +729,7 @@ export function MembersTable({
               theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.9)' : 'rgba(0, 0, 0, 0.9)',
           },
         }}
+        showToolbar
       />
 
       {/* Snackbar for export feedback */}

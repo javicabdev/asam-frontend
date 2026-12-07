@@ -20,8 +20,8 @@ import {
   GridToolbarFilterButton,
   GridToolbarDensitySelector,
   GridToolbarQuickFilter,
-  esES,
 } from '@mui/x-data-grid'
+import { esES } from '@mui/x-data-grid/locales'
 import {
   Edit as EditIcon,
   Delete as DeleteIcon,
@@ -63,8 +63,17 @@ interface DeleteUserResponse {
   }
 }
 
+interface CustomToolbarProps {
+  onAddUser?: () => void
+}
+
+declare module '@mui/x-data-grid' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface ToolbarPropsOverrides extends CustomToolbarProps {}
+}
+
 // Custom Toolbar component
-function CustomToolbar({ onAddUser }: { onAddUser: () => void }) {
+function CustomToolbar({ onAddUser }: CustomToolbarProps) {
   const { t } = useTranslation('users')
 
   return (
@@ -489,6 +498,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
             borderTop: `1px solid ${theme.palette.divider}`,
           },
         }}
+        showToolbar
       />
     </Box>
   )

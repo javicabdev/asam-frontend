@@ -7,8 +7,8 @@ import {
   GridSortModel,
   GridToolbarContainer,
   GridToolbarDensitySelector,
-  esES,
 } from '@mui/x-data-grid'
+import { esES } from '@mui/x-data-grid/locales'
 import { Box, Chip, IconButton, Tooltip, useTheme, TextField, InputAdornment } from '@mui/material'
 import {
   Visibility as VisibilityIcon,
@@ -41,6 +41,11 @@ interface PaymentsTableProps {
 interface CustomToolbarProps {
   searchTerm?: string
   onSearchChange?: (searchTerm: string) => void
+}
+
+declare module '@mui/x-data-grid' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface ToolbarPropsOverrides extends CustomToolbarProps {}
 }
 
 function CustomToolbar({ searchTerm = '', onSearchChange }: CustomToolbarProps) {
@@ -379,7 +384,7 @@ export function PaymentsTable({
           toolbar: {
             searchTerm,
             onSearchChange: handleSearchChange,
-          } as CustomToolbarProps,
+          },
         }}
         localeText={customLocaleText}
         sx={{
@@ -415,6 +420,7 @@ export function PaymentsTable({
               theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.9)' : 'rgba(0, 0, 0, 0.9)',
           },
         }}
+        showToolbar
       />
     </Box>
   )

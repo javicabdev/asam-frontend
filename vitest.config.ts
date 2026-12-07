@@ -14,7 +14,7 @@ export default defineConfig({
       deps: {
         // MUI X 8 ESM imports '@mui/material/utils' as a directory, which Node
         // cannot resolve with MUI core 5 (no exports map). Let Vite bundle it.
-        inline: [/@mui\/x-date-pickers/],
+        inline: [/@mui\/x-(date-pickers|data-grid)/],
       },
     },
     coverage: {

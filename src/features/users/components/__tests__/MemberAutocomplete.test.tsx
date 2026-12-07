@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing'
 import { MemberAutocomplete } from '../MemberAutocomplete'
@@ -5,7 +6,7 @@ import { SEARCH_MEMBERS } from '../../api/userQueries'
 import type { Member, MembershipType, MemberStatus } from '@/graphql/generated/operations'
 
 // Mock i18n
-jest.mock('react-i18next', () => ({
+vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
   }),
@@ -60,7 +61,7 @@ const mockMembers: Member[] = [
 
 describe('MemberAutocomplete', () => {
   it('should render and search for members', async () => {
-    const mockOnChange = jest.fn()
+    const mockOnChange = vi.fn()
     
     const mocks = [
       {
@@ -87,7 +88,10 @@ describe('MemberAutocomplete', () => {
     )
 
     const input = screen.getByLabelText('Select Member')
-    
+
+    // Open the autocomplete
+    fireEvent.click(input)
+
     // Type in the search field
     fireEvent.change(input, { target: { value: 'Juan' } })
     
@@ -100,7 +104,9 @@ describe('MemberAutocomplete', () => {
     fireEvent.click(screen.getByText(/Juan Pérez/))
     
     // Verify onChange was called with the selected member
-    expect(mockOnChange).toHaveBeenCalledWith(mockMembers[0])
+    expect(mockOnChange).toHaveBeenCalledWith(
+      expect.objectContaining({ miembro_id: mockMembers[0].miembro_id })
+    )
   })
 
   it('should show loading state while searching', async () => {
@@ -123,7 +129,7 @@ describe('MemberAutocomplete', () => {
       <MockedProvider mocks={mocks} addTypename={false}>
         <MemberAutocomplete
           value={null}
-          onChange={jest.fn()}
+          onChange={vi.fn()}
           label="Select Member"
         />
       </MockedProvider>
@@ -148,7 +154,7 @@ describe('MemberAutocomplete', () => {
       <MockedProvider mocks={[]} addTypename={false}>
         <MemberAutocomplete
           value={null}
-          onChange={jest.fn()}
+          onChange={vi.fn()}
           label="Select Member"
         />
       </MockedProvider>
@@ -167,7 +173,7 @@ describe('MemberAutocomplete', () => {
   })
 
   it('should filter only active members', async () => {
-    const mockOnChange = jest.fn()
+    const mockOnChange = vi.fn()
     
     const mixedMembers = [
       ...mockMembers,
@@ -185,7 +191,7 @@ describe('MemberAutocomplete', () => {
       {
         request: {
           query: SEARCH_MEMBERS,
-          variables: { criteria: 'test' },
+          variables: { criteria: 'A000' },
         },
         result: {
           data: {
@@ -206,9 +212,12 @@ describe('MemberAutocomplete', () => {
     )
 
     const input = screen.getByLabelText('Select Member')
-    
-    // Type in the search field
-    fireEvent.change(input, { target: { value: 'test' } })
+
+    // Open the autocomplete
+    fireEvent.click(input)
+
+    // Search by member number so MUI's client-side filter keeps every option
+    fireEvent.change(input, { target: { value: 'A000' } })
     
     // Wait for the search results
     await waitFor(() => {

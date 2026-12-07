@@ -314,6 +314,7 @@ export const CashFlowTable = ({
   return (
     <>
       <DataGrid
+        disableEval
         rows={cashFlows}
         columns={columns}
         loading={loading}

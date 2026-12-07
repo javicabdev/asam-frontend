@@ -452,6 +452,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
 
       {/* DataGrid con toolbar */}
       <DataGrid
+        disableEval
         rows={users}
         columns={columns}
         loading={loading}

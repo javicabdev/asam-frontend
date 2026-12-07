@@ -600,6 +600,7 @@ export function MembersTable({
   return (
     <Box sx={{ width: '100%', height: '100%' }}>
       <DataGrid
+        disableEval
         rows={members}
         columns={columns}
         getRowId={(row) => row.miembro_id}

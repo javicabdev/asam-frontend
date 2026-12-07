@@ -52,15 +52,18 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
     # Content Security Policy (DAST: Defensa principal contra XSS)
-    # NOTA: 'unsafe-inline' y 'unsafe-eval' son necesarios para Vite + Material-UI
-    # TODO SAST: Migrar a nonces o hashes para eliminar 'unsafe-inline'/'unsafe-eval'
+    # NOTA: style-src mantiene 'unsafe-inline' porque MUI/Emotion inyecta <style> en runtime
+    # (eliminarlo exigiría nonces, que un sitio estático en Netlify no puede generar).
+    # script-src no necesita 'unsafe-inline' ni 'unsafe-eval': el build no emite scripts inline
+    # y los DataGrid usan disableEval. 'wasm-unsafe-eval' solo permite compilar WebAssembly
+    # (lo necesita @react-pdf/renderer para el layout de los recibos PDF), no eval() de JS.
     Content-Security-Policy = """
       default-src 'self';
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net;
+      script-src 'self' 'wasm-unsafe-eval';
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
       style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;
       font-src 'self' data: https://fonts.gstatic.com;
-      img-src 'self' data: blob: https:;
+      img-src 'self' data: blob:;
       media-src 'self';
       connect-src 'self' https://asam-backend-jtpswzdxuq-ew.a.run.app wss://asam-backend-jtpswzdxuq-ew.a.run.app https://fonts.googleapis.com https://fonts.gstatic.com;
       worker-src 'self' blob:;

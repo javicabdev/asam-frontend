@@ -239,6 +239,7 @@ export function DelinquentTable({
       <CardContent sx={{ flex: 1, minHeight: 300, display: 'flex', flexDirection: 'column', p: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Box sx={{ width: '100%', height: '100%', flex: 1, minHeight: 300 }}>
           <DataGrid
+            disableEval
             rows={debtors}
             columns={columns}
             loading={loading}

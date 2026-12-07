@@ -362,6 +362,7 @@ export function PaymentsTable({
   return (
     <Box sx={{ width: '100%', height: '100%' }}>
       <DataGrid
+        disableEval
         rows={filteredPayments}
         columns={columns}
         loading={loading}

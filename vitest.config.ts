@@ -10,6 +10,13 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
     css: true,
+    server: {
+      deps: {
+        // MUI X 8 ESM imports '@mui/material/utils' as a directory, which Node
+        // cannot resolve with MUI core 5 (no exports map). Let Vite bundle it.
+        inline: [/@mui\/x-date-pickers/],
+      },
+    },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

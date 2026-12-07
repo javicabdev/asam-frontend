@@ -13,7 +13,7 @@ import {
   MenuItem,
 } from '@mui/material'
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers'
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns'
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV2'
 import { es } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
 import type { InitialPaymentFormData } from '../types'

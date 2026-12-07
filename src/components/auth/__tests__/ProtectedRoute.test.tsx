@@ -7,9 +7,9 @@ import * as useAuthModule from '@/hooks/useAuth'
 // Mock the useAuth hook
 vi.mock('@/hooks/useAuth')
 
-// Mock react-router-dom components
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom')
+// Mock react-router components
+vi.mock('react-router', async () => {
+  const actual = await vi.importActual<typeof import('react-router')>('react-router')
   return {
     ...actual,
     Navigate: vi.fn(({ to }: { to: string }) => <div data-testid="navigate">Navigate to {to}</div>),

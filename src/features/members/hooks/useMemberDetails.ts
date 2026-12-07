@@ -1,5 +1,5 @@
 import { useQuery, ApolloError, ApolloQueryResult } from '@apollo/client'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router'
 import { useEffect } from 'react'
 import { GET_MEMBER_QUERY } from '../api/queries'
 import { GetMemberQuery, GetMemberQueryVariables } from '@/graphql/generated/operations'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { useMutation, useLazyQuery, ApolloError, FetchResult } from '@apollo/client'
 import {
   Container,

@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 import { Box, Container } from '@mui/material'
 import { LanguageSelector, ThemeToggle } from '@/components/common'
 

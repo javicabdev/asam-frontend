@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from 'react'
 import { useQuery, ApolloQueryResult, ApolloError } from '@apollo/client'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { LIST_MEMBERS_QUERY } from '../api/queries'
 import { Member, MemberFilter, SortDirection } from '../types'

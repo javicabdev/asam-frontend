@@ -8,7 +8,7 @@ import {
   ArrowForward,
   PointOfSale,
 } from '@mui/icons-material'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 interface QuickAction {
   title: string

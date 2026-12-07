@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Box, Alert, Snackbar, Paper } from '@mui/material'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
 

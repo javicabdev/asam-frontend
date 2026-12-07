@@ -13,7 +13,7 @@ import {
 import { CashFlowTransaction } from '../types'
 import { formatTransactionDate, formatAmount, formatCurrency } from '../utils/formatters'
 import { getOperationTypeConfig } from '../utils/operationTypes'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 interface TransactionDetailsDialogProps {
   open: boolean

@@ -89,9 +89,9 @@ export const VerifyEmailPage: React.FC = () => {
   // Handle navigation based on auth status
   const handleContinue = () => {
     if (isAuthenticated) {
-      navigate('/dashboard')
+      void navigate('/dashboard')
     } else {
-      navigate('/login')
+      void navigate('/login')
     }
   }
 
@@ -202,7 +202,7 @@ export const VerifyEmailPage: React.FC = () => {
                       variant="contained"
                       fullWidth
                       startIcon={<EmailIcon />}
-                      onClick={() => navigate('/email-verification-pending')}
+                      onClick={() => void navigate('/email-verification-pending')}
                     >
                       Solicitar Nuevo Email
                     </Button>
@@ -210,7 +210,7 @@ export const VerifyEmailPage: React.FC = () => {
                       variant="outlined"
                       fullWidth
                       startIcon={<HomeIcon />}
-                      onClick={() => navigate('/dashboard')}
+                      onClick={() => void navigate('/dashboard')}
                     >
                       Ir al Dashboard
                     </Button>
@@ -220,7 +220,7 @@ export const VerifyEmailPage: React.FC = () => {
                     variant="contained"
                     fullWidth
                     startIcon={<LoginIcon />}
-                    onClick={() => navigate('/login')}
+                    onClick={() => void navigate('/login')}
                   >
                     Ir a Iniciar Sesión
                   </Button>

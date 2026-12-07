@@ -106,7 +106,7 @@ export default function QuickActions() {
               key={index}
               fullWidth
               variant="outlined"
-              onClick={() => navigate(action.path, { state: action.state })}
+              onClick={() => void navigate(action.path, { state: action.state })}
               sx={{
                 p: 1.5,
                 justifyContent: 'flex-start',

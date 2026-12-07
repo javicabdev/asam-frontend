@@ -212,7 +212,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
             variant="outlined"
             size="small"
             endIcon={<LaunchIcon />}
-            onClick={() => navigate(`/payments?search=${memberId}`)}
+            onClick={() => void navigate(`/payments?search=${memberId}`)}
           >
             {t('history.viewAll')}
           </Button>
@@ -303,7 +303,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
               <Button
                 variant="text"
                 size="small"
-                onClick={() => navigate(`/payments?search=${memberId}`)}
+                onClick={() => void navigate(`/payments?search=${memberId}`)}
               >
                 {t('history.viewRemaining', { count: payments.length - maxRows })}
               </Button>

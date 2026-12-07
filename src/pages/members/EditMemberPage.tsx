@@ -111,7 +111,7 @@ export const EditMemberPage: React.FC = () => {
   >(UPDATE_MEMBER_MUTATION)
 
   const handleCancel = () => {
-    navigate(`/members/${id}`)
+    void navigate(`/members/${id}`)
   }
 
   const handleSubmit = async (data: MemberFormSubmitData) => {
@@ -186,7 +186,7 @@ export const EditMemberPage: React.FC = () => {
       
       // Navigate back to details after 1 second
       setTimeout(() => {
-        navigate(`/members/${id}`)
+        void navigate(`/members/${id}`)
       }, 1000)
 
     } catch (err) {
@@ -245,7 +245,7 @@ export const EditMemberPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/dashboard')
+              void navigate('/dashboard')
             }}
           >
             {t('editMemberPage.breadcrumbs.dashboard')}
@@ -256,7 +256,7 @@ export const EditMemberPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate('/members')
+              void navigate('/members')
             }}
           >
             {t('editMemberPage.breadcrumbs.members')}
@@ -267,7 +267,7 @@ export const EditMemberPage: React.FC = () => {
             href="#"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault()
-              navigate(`/members/${id}`)
+              void navigate(`/members/${id}`)
             }}
           >
             {member.nombre} {member.apellidos}

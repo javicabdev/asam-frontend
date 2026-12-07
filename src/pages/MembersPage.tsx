@@ -38,7 +38,7 @@ export default function MembersPage() {
   } = useMembersTable()
 
   const handleEditClick = (member: Member) => {
-    navigate(`/members/${member.miembro_id}/edit`)
+    void navigate(`/members/${member.miembro_id}/edit`)
   }
 
   const handleDeactivateClick = (member: Member) => {
@@ -74,7 +74,7 @@ export default function MembersPage() {
             onFilterChange={handleFilterChange}
             selectable={false}
             isAdmin={isAdmin}
-            onAddMember={() => navigate('/members/new')}
+            onAddMember={() => void navigate('/members/new')}
           />
         </Box>
       </Paper>

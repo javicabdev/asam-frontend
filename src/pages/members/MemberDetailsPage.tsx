@@ -48,7 +48,7 @@ export function MemberDetailsPage() {
   if (error) {
     return (
       <Box>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate('/members')} sx={{ mb: 2 }}>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate('/members')} sx={{ mb: 2 }}>
           {t('details.backToList')}
         </Button>
         <Alert severity="error">{t('details.errorLoading')} {error.message}</Alert>
@@ -59,7 +59,7 @@ export function MemberDetailsPage() {
   if (!member) {
     return (
       <Box>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate('/members')} sx={{ mb: 2 }}>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate('/members')} sx={{ mb: 2 }}>
           {t('details.backToList')}
         </Button>
         <Alert severity="warning">{t('details.notFound')}</Alert>
@@ -107,7 +107,7 @@ export function MemberDetailsPage() {
           <Button
             variant="outlined"
             startIcon={<ArrowBackIcon />}
-            onClick={() => navigate('/members')}
+            onClick={() => void navigate('/members')}
           >
             {t('details.back')}
           </Button>
@@ -118,7 +118,7 @@ export function MemberDetailsPage() {
             <Button
               variant="contained"
               startIcon={<EditIcon />}
-              onClick={() => navigate(`/members/${member.miembro_id}/edit`)}
+              onClick={() => void navigate(`/members/${member.miembro_id}/edit`)}
             >
               {t('details.edit')}
             </Button>

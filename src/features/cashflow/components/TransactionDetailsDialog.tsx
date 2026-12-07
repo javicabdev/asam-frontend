@@ -35,7 +35,7 @@ export const TransactionDetailsDialog = ({
   const handleMemberClick = () => {
     if (transaction.member) {
       onClose()
-      navigate(`/members/${transaction.member.id}`)
+      void navigate(`/members/${transaction.member.id}`)
     }
   }
 

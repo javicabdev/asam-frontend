@@ -134,10 +134,10 @@ export const useAuth = () => {
           // Check if email is verified before navigating
           if (!user.emailVerified) {
             console.log('[Login Debug] Email NOT verified, redirecting to verification check')
-            navigate('/email-verification-check')
+            void navigate('/email-verification-check')
           } else {
             console.log('[Login Debug] Email verified, redirecting to dashboard')
-            navigate('/dashboard')
+            void navigate('/dashboard')
           }
 
           return { success: true }
@@ -174,7 +174,7 @@ export const useAuth = () => {
       await apolloClient.clearStore()
 
       // Navigate to login
-      navigate('/login')
+      void navigate('/login')
     }
   }, [logoutMutation, clearAuthData, navigate])
 

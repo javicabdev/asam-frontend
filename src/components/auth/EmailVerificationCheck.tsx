@@ -23,21 +23,21 @@ export const EmailVerificationCheck: React.FC = () => {
 
       // If not authenticated, redirect to login
       if (!isAuthenticated || !user) {
-        navigate('/login')
+        void navigate('/login')
         return
       }
 
       // If email is already verified, go to dashboard
       if (user.emailVerified) {
         console.log('[EmailVerificationCheck] Email already verified, going to dashboard')
-        navigate('/dashboard')
+        void navigate('/dashboard')
         return
       }
 
       // Email not verified - navigate to pending page
       // The pending page will handle sending the verification email
       console.log('[EmailVerificationCheck] Email NOT verified, navigating to pending page')
-      navigate('/email-verification-pending')
+      void navigate('/email-verification-pending')
     }
 
     // Small delay to ensure state is stable

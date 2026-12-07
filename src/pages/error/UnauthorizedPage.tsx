@@ -7,7 +7,7 @@ export const UnauthorizedPage: React.FC = () => {
   const navigate = useNavigate()
 
   const handleGoHome = () => {
-    navigate('/dashboard')
+    void navigate('/dashboard')
   }
 
   return (

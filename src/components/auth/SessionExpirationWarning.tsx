@@ -15,7 +15,7 @@ export const SessionExpirationWarning: React.FC = () => {
   const handleLogout = useCallback(() => {
     setShowWarning(false)
     logout()
-    navigate('/login', {
+    void navigate('/login', {
       state: { message: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.' },
     })
   }, [logout, navigate])

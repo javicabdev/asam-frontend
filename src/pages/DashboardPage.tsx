@@ -100,7 +100,7 @@ export default function DashboardPage() {
 
       {/* Acciones rápidas - Priorizadas en la parte superior */}
       <Grid container spacing={3} mb={4}>
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Paper elevation={0} sx={{ p: 3 }}>
             <QuickActions />
           </Paper>
@@ -109,7 +109,7 @@ export default function DashboardPage() {
 
       {/* Actividad reciente */}
       <Grid container spacing={3} mb={4}>
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Paper elevation={0} sx={{ p: 3, height: '400px' }}>
             <RecentActivity activities={recentActivity ?? []} loading={loading} />
           </Paper>
@@ -119,7 +119,7 @@ export default function DashboardPage() {
       {/* Stats Cards - Grid mejorado para la estructura del backend */}
       <Grid container spacing={3} mb={4}>
         {/* Primera fila - 4 cards principales */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <StatsCard
             title={t('stats.totalMembers')}
             value={backendStats?.totalMembers ?? 0}
@@ -128,7 +128,7 @@ export default function DashboardPage() {
             loading={loading}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <StatsCard
             title={t('stats.activeMembers')}
             value={backendStats?.activeMembers ?? 0}
@@ -138,7 +138,7 @@ export default function DashboardPage() {
             color="success"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <StatsCard
             title={t('stats.totalRevenue')}
             value={backendStats?.totalRevenue ?? 0}
@@ -149,7 +149,7 @@ export default function DashboardPage() {
             isCurrency
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <StatsCard
             title={t('stats.pendingPayments')}
             value={backendStats?.pendingPayments ?? 0}
@@ -164,14 +164,14 @@ export default function DashboardPage() {
       {/* Charts */}
       <Grid container spacing={3}>
         {/* Gráfico de miembros */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper elevation={0} sx={{ p: 3, height: '100%' }}>
             <MembersChart data={monthlyData ?? []} loading={loading} />
           </Paper>
         </Grid>
 
         {/* Gráfico de pagos */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper elevation={0} sx={{ p: 3, height: '100%' }}>
             <PaymentsChart data={monthlyData ?? []} loading={loading} />
           </Paper>

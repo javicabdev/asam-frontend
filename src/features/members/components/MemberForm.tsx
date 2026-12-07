@@ -470,7 +470,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
 
           {/* Tipo de Membresía y Número de Socio */}
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="tipo_membresia"
                 control={control}
@@ -489,7 +489,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="numero_socio"
                 control={control}
@@ -540,7 +540,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
             </Grid>
 
             {/* ⭐ Campo de Fecha de Alta Histórica (opcional) */}
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="fecha_alta"
                 control={control}
@@ -565,7 +565,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
 
             {/* Mensaje informativo para fechas históricas */}
             {fechaAlta && isHistoricalDate(fechaAlta) && (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Alert severity="info" sx={{ mt: 1 }}>
                   <Typography variant="body2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
                     {t('memberForm.alerts.historicalDate.title')}
@@ -578,13 +578,13 @@ export const MemberForm: React.FC<MemberFormProps> = ({
             )}
 
             {/* Datos Personales del Socio Principal */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Typography variant="h6" sx={{ mt: 2, mb: 1 }}>
                 {isFamily ? t('memberForm.sections.datosEsposo') : t('memberForm.sections.datosPersonales')}
               </Typography>
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="nombre"
                 control={control}
@@ -602,7 +602,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="apellidos"
                 control={control}
@@ -620,7 +620,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="fecha_nacimiento"
                 control={control}
@@ -643,7 +643,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="document_type"
                 control={control}
@@ -660,7 +660,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="documento_identidad"
                 control={control}
@@ -707,7 +707,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="correo_electronico"
                 control={control}
@@ -724,11 +724,11 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <TelephoneInput telefonos={telefonos} onChange={setTelefonos} />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="profesion"
                 control={control}
@@ -737,13 +737,13 @@ export const MemberForm: React.FC<MemberFormProps> = ({
             </Grid>
 
             {/* Dirección */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Typography variant="h6" sx={{ mt: 2, mb: 1 }}>
                 {t('memberForm.sections.direccion')}
               </Typography>
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="calle_numero_piso"
                 control={control}
@@ -760,7 +760,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name="codigo_postal"
                 control={control}
@@ -777,7 +777,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name="poblacion"
                 control={control}
@@ -794,7 +794,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name="provincia"
                 control={control}
@@ -811,7 +811,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="pais"
                 control={control}
@@ -828,7 +828,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name="nacionalidad"
                 control={control}
@@ -836,7 +836,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="observaciones"
                 control={control}
@@ -849,7 +849,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
             {/* Sección de Familia (solo si tipo_membresia es FAMILY) */}
             {isFamily && (
               <>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider sx={{ my: 3 }} />
                   <Typography variant="h6" sx={{ mb: 2 }}>
                     {t('memberForm.sections.datosFamilia')}
@@ -860,13 +860,13 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                 </Grid>
 
                 {/* Datos de la Esposa */}
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Typography variant="subtitle1" sx={{ mb: 1 }}>
                     {t('memberForm.sections.datosEsposa')}
                   </Typography>
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name="esposa_nombre"
                     control={control}
@@ -882,7 +882,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name="esposa_apellidos"
                     control={control}
@@ -898,7 +898,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={4}>
+                <Grid size={{ xs: 12, sm: 4 }}>
                   <Controller
                     name="esposa_fecha_nacimiento"
                     control={control}
@@ -918,7 +918,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name="esposa_document_type"
                     control={control}
@@ -935,7 +935,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name="esposa_documento_identidad"
                     control={control}
@@ -981,7 +981,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name="esposa_correo_electronico"
                     control={control}
@@ -993,7 +993,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
 
                 {/* Lista de Familiares — solo en creación; en edición se usa EditableFamilyMembers */}
                 {mode === 'create' && (
-                  <Grid item xs={12} sx={{ mt: 3 }}>
+                  <Grid size={{ xs: 12 }} sx={{ mt: 3 }}>
                     <Typography variant="subtitle1" sx={{ mb: 1 }}>
                       {t('memberForm.sections.miembrosAdicionales')}
                     </Typography>

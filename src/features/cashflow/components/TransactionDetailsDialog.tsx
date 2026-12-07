@@ -51,7 +51,7 @@ export const TransactionDetailsDialog = ({
       <DialogContent>
         <Grid container spacing={3}>
           {/* Fecha */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="caption" color="text.secondary">
               Fecha
             </Typography>
@@ -61,7 +61,7 @@ export const TransactionDetailsDialog = ({
           </Grid>
 
           {/* ID */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="caption" color="text.secondary">
               ID
             </Typography>
@@ -71,7 +71,7 @@ export const TransactionDetailsDialog = ({
           </Grid>
 
           {/* Categoría */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="caption" color="text.secondary">
               Categoría
             </Typography>
@@ -87,12 +87,12 @@ export const TransactionDetailsDialog = ({
             </Box>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Divider />
           </Grid>
 
           {/* Concepto/Detalle */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="caption" color="text.secondary">
               Concepto
             </Typography>
@@ -100,7 +100,7 @@ export const TransactionDetailsDialog = ({
           </Grid>
 
           {/* Importe */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="caption" color="text.secondary">
               Importe
             </Typography>
@@ -116,7 +116,7 @@ export const TransactionDetailsDialog = ({
           </Grid>
 
           {/* Saldo Acumulado */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="caption" color="text.secondary">
               Saldo Acumulado
             </Typography>
@@ -133,7 +133,7 @@ export const TransactionDetailsDialog = ({
 
           {/* Socio */}
           {transaction.member && (
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Typography variant="caption" color="text.secondary">
                 Socio
               </Typography>
@@ -155,7 +155,7 @@ export const TransactionDetailsDialog = ({
 
           {/* Pago asociado */}
           {transaction.payment && (
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Typography variant="caption" color="text.secondary">
                 Recibo de Pago
               </Typography>
@@ -165,12 +165,12 @@ export const TransactionDetailsDialog = ({
             </Grid>
           )}
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Divider />
           </Grid>
 
           {/* Fecha de creación */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="caption" color="text.secondary">
               Registrado el
             </Typography>

@@ -55,7 +55,7 @@ export function DelinquentFilters({
     <Card>
       <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Grid container spacing={1.5} alignItems="center">
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField
               fullWidth
               select
@@ -79,7 +79,7 @@ export function DelinquentFilters({
             </TextField>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField
               fullWidth
               select
@@ -98,7 +98,7 @@ export function DelinquentFilters({
             </TextField>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField
               fullWidth
               type="number"
@@ -112,7 +112,7 @@ export function DelinquentFilters({
             />
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Button
               variant="outlined"
               size="small"

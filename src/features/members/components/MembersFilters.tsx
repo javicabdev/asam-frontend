@@ -72,7 +72,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
       {/* Basic filters always visible */}
       <Box sx={{ p: 3 }}>
         <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <TextField
               fullWidth
               label={t('filters.searchPlaceholder')}
@@ -82,7 +82,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
             />
           </Grid>
 
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth>
               <InputLabel>{t('filters.status.label')}</InputLabel>
               <Select
@@ -97,7 +97,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
             </FormControl>
           </Grid>
 
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth>
               <InputLabel>{t('filters.type.label')}</InputLabel>
               <Select
@@ -112,7 +112,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
             </FormControl>
           </Grid>
 
-          <Grid item xs={12} md={2}>
+          <Grid size={{ xs: 12, md: 2 }}>
             <Button
               fullWidth
               variant="outlined"

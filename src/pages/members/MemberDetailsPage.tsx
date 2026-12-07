@@ -128,7 +128,7 @@ export function MemberDetailsPage() {
 
       <Grid container spacing={3}>
         {/* Basic Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom color="primary">
@@ -210,7 +210,7 @@ export function MemberDetailsPage() {
         </Grid>
 
         {/* Contact Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom color="primary">
@@ -274,7 +274,7 @@ export function MemberDetailsPage() {
 
         {/* Additional Information Card */}
         {member.observaciones && (
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
@@ -291,7 +291,7 @@ export function MemberDetailsPage() {
 
         {/* Family Members Section - Only for FAMILY membership type */}
         {member.tipo_membresia === MembershipType.FAMILY && (
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
@@ -308,7 +308,7 @@ export function MemberDetailsPage() {
         )}
 
         {/* Payment History Section */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Paper sx={{ p: 3 }}>
             <MemberPaymentHistory 
               memberId={member.miembro_id} 

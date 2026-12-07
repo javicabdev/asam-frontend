@@ -54,7 +54,7 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
             </Typography>
 
             <Grid container spacing={2}>
-              <Grid item xs={6}>
+              <Grid size={{ xs: 6 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.preview.baseFeeAmount')}
                 </Typography>
@@ -63,7 +63,7 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
                 </Typography>
               </Grid>
 
-              <Grid item xs={6}>
+              <Grid size={{ xs: 6 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.preview.familyFeeExtra')}
                 </Typography>
@@ -80,7 +80,7 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
             </Typography>
 
             <Grid container spacing={2}>
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.preview.individualMembers')}
                 </Typography>
@@ -89,7 +89,7 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
                 </Typography>
               </Grid>
 
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.preview.familyMembers')}
                 </Typography>
@@ -98,7 +98,7 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
                 </Typography>
               </Grid>
 
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.preview.totalMembers')}
                 </Typography>

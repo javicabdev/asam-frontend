@@ -17,7 +17,7 @@ export function MemberDetailsSkeleton() {
 
       <Grid container spacing={3}>
         {/* Basic Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Skeleton variant="text" width={150} height={28} sx={{ mb: 2 }} />
@@ -35,7 +35,7 @@ export function MemberDetailsSkeleton() {
         </Grid>
 
         {/* Contact Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Skeleton variant="text" width={150} height={28} sx={{ mb: 2 }} />
@@ -53,7 +53,7 @@ export function MemberDetailsSkeleton() {
         </Grid>
 
         {/* Address Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Skeleton variant="text" width={150} height={28} sx={{ mb: 2 }} />
@@ -71,7 +71,7 @@ export function MemberDetailsSkeleton() {
         </Grid>
 
         {/* Additional Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Skeleton variant="text" width={150} height={28} sx={{ mb: 2 }} />
@@ -89,7 +89,7 @@ export function MemberDetailsSkeleton() {
         </Grid>
 
         {/* Recent Activity Section */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Paper sx={{ p: 3 }}>
             <Skeleton variant="text" width={200} height={28} sx={{ mb: 2 }} />
             <Divider sx={{ mb: 2 }} />

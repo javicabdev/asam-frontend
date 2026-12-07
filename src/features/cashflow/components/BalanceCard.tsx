@@ -20,7 +20,7 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
       <CardContent sx={{ py: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Grid container spacing={2} alignItems="center">
           {/* Total Ingresos */}
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
               <Typography variant="caption" color="text.secondary" display="block">
                 {t('balance.totalIncome')}
@@ -35,7 +35,7 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
           </Grid>
 
           {/* Total Gastos */}
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
               <Typography variant="caption" color="text.secondary" display="block">
                 {t('balance.totalExpenses')}
@@ -50,7 +50,7 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
           </Grid>
 
           {/* Balance Final */}
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
               <Typography variant="caption" color="text.secondary" display="block">
                 {t('balance.currentBalance')}

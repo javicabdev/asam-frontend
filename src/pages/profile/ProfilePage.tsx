@@ -100,7 +100,7 @@ export const ProfilePage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* User Information Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Box display="flex" alignItems="center" mb={3}>
@@ -180,7 +180,7 @@ export const ProfilePage: React.FC = () => {
         </Grid>
 
         {/* Change Password Card */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
               <Box display="flex" alignItems="center" mb={3}>

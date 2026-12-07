@@ -42,28 +42,28 @@ export const PaymentSummary: React.FC<PaymentSummaryProps> = ({
       <Divider sx={{ my: 2 }} />
 
       <Grid container spacing={2}>
-        <Grid item xs={6}>
+        <Grid size={{ xs: 6 }}>
           <Typography variant="body2" color="text.secondary">
             {t('summary.amount')}
           </Typography>
           <Typography variant="h6">{formatAmount(amount)}</Typography>
         </Grid>
 
-        <Grid item xs={6}>
+        <Grid size={{ xs: 6 }}>
           <Typography variant="body2" color="text.secondary">
             {t('summary.paymentMethod')}
           </Typography>
           <Typography variant="body1">{paymentMethod}</Typography>
         </Grid>
 
-        <Grid item xs={6}>
+        <Grid size={{ xs: 6 }}>
           <Typography variant="body2" color="text.secondary">
             {t('summary.status')}
           </Typography>
           <Chip label={statusLabel} color={statusColor} size="small" />
         </Grid>
 
-        <Grid item xs={6}>
+        <Grid size={{ xs: 6 }}>
           <Typography variant="body2" color="text.secondary">
             {t('summary.date')}
           </Typography>
@@ -71,7 +71,7 @@ export const PaymentSummary: React.FC<PaymentSummaryProps> = ({
         </Grid>
 
         {notes && (
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="body2" color="text.secondary">
               {t('summary.notes')}
             </Typography>

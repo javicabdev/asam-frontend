@@ -59,7 +59,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
     <Box>
       <Grid container spacing={1.5} alignItems="center">
         {/* Rango de fechas */}
-        <Grid item xs={12} sm={6} md={2.5}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
           <DatePicker
             label={t('filters.dateFrom')}
             value={startDate}
@@ -70,7 +70,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
           />
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.5}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
           <DatePicker
             label={t('filters.dateTo')}
             value={endDate}
@@ -82,7 +82,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
         </Grid>
 
         {/* Tipo de operación */}
-        <Grid item xs={12} sm={6} md={2.5}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
           <TextField
             select
             fullWidth
@@ -101,7 +101,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
         </Grid>
 
         {/* Búsqueda de socio */}
-        <Grid item xs={12} sm={6} md={2.5}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
           <MemberAutocomplete
             value={selectedMember}
             onChange={setSelectedMember}
@@ -111,7 +111,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
         </Grid>
 
         {/* Botones */}
-        <Grid item xs={12} md={2}>
+        <Grid size={{ xs: 12, md: 2 }}>
           <Box display="flex" gap={1} flexDirection={{ xs: 'row', md: 'row' }}>
             <Button
               variant="contained"

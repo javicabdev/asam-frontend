@@ -71,7 +71,7 @@ if (fs.existsSync('netlify.toml')) {
   }
   
   // Verificar si tiene URL de backend placeholder
-  if (netlifyConfig.includes('https://api.asam.org')) {
+  if (/https:\/\/api\.asam\.org(?![\w.-])/.test(netlifyConfig)) {
     warnings.push('netlify.toml: Usando URL de backend de ejemplo - cambiar a URL real');
   }
   

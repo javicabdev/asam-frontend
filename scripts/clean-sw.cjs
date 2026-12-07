@@ -30,6 +30,13 @@ dirsToClean.forEach(dir => {
   }
 });
 
+// Convert a simple glob (only `*` wildcards) into an anchored RegExp,
+// escaping every other regex metacharacter (e.g. the dot in `.js`).
+function globToRegExp(glob) {
+  const escaped = glob.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  return new RegExp(`^${escaped}$`);
+}
+
 // Eliminar archivos específicos
 filesToDelete.forEach(pattern => {
   const dir = path.dirname(pattern);
@@ -38,7 +45,7 @@ filesToDelete.forEach(pattern => {
   if (fs.existsSync(dir)) {
     const files = fs.readdirSync(dir);
     files.forEach(file => {
-      if (file.match(new RegExp(filePattern.replace('*', '.*')))) {
+      if (globToRegExp(filePattern).test(file)) {
         const filePath = path.join(dir, file);
         fs.unlinkSync(filePath);
         console.log(`  ✓ Eliminado: ${file}`);

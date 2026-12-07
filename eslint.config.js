@@ -48,6 +48,13 @@ export default defineConfig(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // React Compiler-oriented rules added in eslint-plugin-react-hooks 7. The app does not use
+      // the React Compiler yet, so they are advisory: reported as warnings until the existing
+      // violations are refactored.
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/immutability': 'warn',
+      'react-hooks/static-components': 'warn',
 
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-explicit-any': 'error',

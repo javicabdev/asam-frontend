@@ -72,7 +72,6 @@ export const FeeGenerationDialog: React.FC<FeeGenerationDialogProps> = ({
       onClose={canClose ? handleClose : undefined}
       maxWidth="md"
       fullWidth
-      disableEscapeKeyDown={!canClose}
     >
       <DialogTitle>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

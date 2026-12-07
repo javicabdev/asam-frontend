@@ -154,7 +154,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   }),
               }}
             >
-              <Box display="flex" alignItems="center" gap={0.5}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <LanguageIcon />
                 <Typography
                   variant="caption"

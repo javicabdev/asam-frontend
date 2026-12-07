@@ -15,7 +15,7 @@ import {
 } from '@mui/material'
 import {
   People as PeopleIcon,
-  PersonOutline as PersonOutlineIcon,
+  PersonOutlined as PersonOutlineIcon,
   InfoOutlined as InfoIcon,
 } from '@mui/icons-material'
 import { format } from 'date-fns'

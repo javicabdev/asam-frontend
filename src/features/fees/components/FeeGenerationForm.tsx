@@ -105,10 +105,10 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
               : t('generation.form.yearHelp')
           }
           disabled={disabled}
-          inputProps={{
+          slotProps={{ htmlInput: {
             min: 2000,
             max: currentYear,
-          }}
+          } }}
         />
 
         <TextField
@@ -126,10 +126,10 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
               : t('generation.form.baseFeeAmountHelp')
           }
           disabled={disabled}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start">€</InputAdornment>,
             inputProps: { min: 0, step: 0.01 },
-          }}
+          } }}
         />
 
         <TextField
@@ -146,10 +146,10 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
               : t('generation.form.familyFeeExtraHelp')
           }
           disabled={disabled}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: <InputAdornment position="start">€</InputAdornment>,
             inputProps: { min: 0, step: 0.01 },
-          }}
+          } }}
         />
 
         {Object.keys(errors).length > 0 && (

@@ -33,7 +33,7 @@ export default function ReportsPage() {
   }
 
   return (
-    <Container maxWidth="xl" sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <Container sx={{ maxWidth: "xl", height: '100%', display: 'flex', flexDirection: 'column' }}>
       <Box sx={{ py: 2, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         {/* Header */}
         <Box

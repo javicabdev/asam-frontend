@@ -203,7 +203,7 @@ export default function RecentActivity({
       }}
     >
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography
             variant="h6"
             sx={{
@@ -229,14 +229,9 @@ export default function RecentActivity({
 
         {activities.length === 0 ? (
           <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            sx={{
-              flex: 1,
+            sx={{ display: "flex", alignItems: "center", justifyContent: "center", flex: 1,
               minHeight: 200,
-              color: 'text.secondary',
-            }}
+              color: 'text.secondary' }}
           >
             <Typography variant="body2">{t('recentActivity.viewAll')}</Typography>
           </Box>
@@ -266,10 +261,9 @@ export default function RecentActivity({
                   </Avatar>
                 </ListItemAvatar>
                 <ListItemText
-                  primaryTypographyProps={{ component: 'div' }}
-                  secondaryTypographyProps={{ component: 'div' }}
+                  slotProps={{ primary: { component: 'div' }, secondary: { component: 'div' } }}
                   primary={
-                    <Box display="flex" alignItems="center" gap={1}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Typography variant="body2" component="span">
                         {formatDescription(activity)}
                       </Typography>
@@ -295,7 +289,7 @@ export default function RecentActivity({
                     </Box>
                   }
                   secondary={
-                    <Box display="flex" alignItems="center" gap={1} mt={0.5}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
                       <Typography variant="caption" color="text.secondary">
                         {formatTime(activity.timestamp)}
                       </Typography>

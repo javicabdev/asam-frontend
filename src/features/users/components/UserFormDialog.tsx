@@ -250,10 +250,12 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
       onClose={handleClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
+      slotProps={{ paper: {
         component: 'form',
-        onSubmit: handleSubmit(onSubmit),
-      }}
+        onSubmit: (event: React.SubmitEvent<HTMLDivElement>) => {
+          void handleSubmit(onSubmit)(event)
+        },
+      } }}
     >
       <DialogTitle>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -336,7 +338,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
                 }
                 disabled={loading}
                 required={!isEditMode}
-                InputProps={{
+                slotProps={{ input: {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
@@ -347,7 +349,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
                       </IconButton>
                     </InputAdornment>
                   ),
-                }}
+                } }}
               />
             )}
           />
@@ -366,7 +368,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
                 helperText={errors.confirmPassword?.message}
                 disabled={loading}
                 required={!isEditMode}
-                InputProps={{
+                slotProps={{ input: {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
@@ -377,7 +379,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
                       </IconButton>
                     </InputAdornment>
                   ),
-                }}
+                } }}
               />
             )}
           />

@@ -11,7 +11,7 @@ export const UnauthorizedPage: React.FC = () => {
   }
 
   return (
-    <Container component="main" maxWidth="sm">
+    <Container sx={{ maxWidth: "sm" }} component="main">
       <Box
         sx={{
           marginTop: 8,

@@ -46,7 +46,7 @@ export const FeeGenerationResult: React.FC<FeeGenerationResultProps> = ({
   if (error) {
     return (
       <Box>
-        <Stack spacing={3} alignItems="center">
+        <Stack sx={{ alignItems: "center" }} spacing={3}>
           <ErrorIcon color="error" sx={{ fontSize: 64 }} />
           <Typography variant="h5">{t('generation.result.error')}</Typography>
           <Alert severity="error" sx={{ width: '100%' }}>
@@ -167,9 +167,9 @@ export const FeeGenerationResult: React.FC<FeeGenerationResultProps> = ({
                         secondary={
                           detail.error ? detail.error : formatCurrency(detail.amount)
                         }
-                        secondaryTypographyProps={{
+                        slotProps={{ secondary: {
                           color: detail.error ? 'error' : 'text.secondary',
-                        }}
+                        } }}
                       />
                     </ListItem>
                   ))}

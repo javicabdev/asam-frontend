@@ -36,7 +36,7 @@ export function AuthLayout() {
           justifyContent: 'center',
         }}
       >
-        <Container maxWidth="sm">
+        <Container sx={{ maxWidth: "sm" }}>
           <Outlet />
         </Container>
       </Box>

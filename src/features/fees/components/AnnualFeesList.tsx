@@ -164,12 +164,12 @@ export const AnnualFeesList: React.FC = () => {
                     </Box>
                   </TableCell>
                   <TableCell align="right">
-                    <Typography variant="body1" fontWeight="medium">
+                    <Typography sx={{ fontWeight: "medium" }} variant="body1">
                       {formatCurrency(fee.individualAmount)}
                     </Typography>
                   </TableCell>
                   <TableCell align="right">
-                    <Typography variant="body1" fontWeight="medium">
+                    <Typography sx={{ fontWeight: "medium" }} variant="body1">
                       {formatCurrency(fee.familyAmount)}
                     </Typography>
                   </TableCell>

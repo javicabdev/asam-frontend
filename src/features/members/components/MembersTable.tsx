@@ -151,13 +151,13 @@ function CustomToolbar({
           placeholder={t('table.toolbar.search')}
           value={searchTerm}
           onChange={handleSearchChange}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon fontSize="small" />
               </InputAdornment>
             ),
-          }}
+          } }}
           sx={{ minWidth: 200 }}
         />
         {onAddMember && (

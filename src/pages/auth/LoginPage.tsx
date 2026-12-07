@@ -103,14 +103,14 @@ export const LoginPage: React.FC = () => {
   // Show loading state while checking auth
   if (isLoading) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
+      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
         <CircularProgress />
       </Box>
     )
   }
 
   return (
-    <Container component="main" maxWidth="xs">
+    <Container sx={{ maxWidth: "xs" }} component="main">
       <Box
         sx={{
           marginTop: 8,
@@ -199,7 +199,7 @@ export const LoginPage: React.FC = () => {
               error={!!errors.password}
               helperText={errors.password?.message}
               disabled={isSubmitting}
-              InputProps={{
+              slotProps={{ input: {
                 endAdornment: (
                   <InputAdornment position="end">
                     <IconButton
@@ -212,7 +212,7 @@ export const LoginPage: React.FC = () => {
                     </IconButton>
                   </InputAdornment>
                 ),
-              }}
+              } }}
             />
 
             <Button

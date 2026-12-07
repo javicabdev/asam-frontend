@@ -209,7 +209,7 @@ export const EditMemberPage: React.FC = () => {
 
   if (!id) {
     return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "lg", py: 4 }}>
         <Alert severity="error">{t('editMemberPage.errors.invalidId')}</Alert>
       </Container>
     )
@@ -217,8 +217,8 @@ export const EditMemberPage: React.FC = () => {
 
   if (loadingMember || loadingFamily) {
     return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Box display="flex" justifyContent="center">
+      <Container sx={{ maxWidth: "lg", py: 4 }}>
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
           <CircularProgress />
         </Box>
       </Container>
@@ -227,7 +227,7 @@ export const EditMemberPage: React.FC = () => {
 
   if (memberError || !member) {
     return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "lg", py: 4 }}>
         <Alert severity="error">
           {t('editMemberPage.errors.loadError')}
         </Alert>
@@ -236,7 +236,7 @@ export const EditMemberPage: React.FC = () => {
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
+    <Container sx={{ maxWidth: "lg", py: 4 }}>
       <Box sx={{ mb: 3 }}>
         <Breadcrumbs separator={<NavigateNext fontSize="small" />} aria-label="breadcrumb">
           <Link

@@ -50,7 +50,7 @@ export default function DashboardPage() {
 
   if (loading && !backendStats) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="60vh">
+      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh" }}>
         <CircularProgress />
       </Box>
     )
@@ -58,11 +58,11 @@ export default function DashboardPage() {
 
   if (error) {
     return (
-      <Container maxWidth="lg" sx={{ mt: 4 }}>
+      <Container sx={{ maxWidth: "lg", mt: 4 }}>
         <Alert severity="error">
           <AlertTitle>{t('error.title')}</AlertTitle>
           {error?.message || 'Unknown error'}
-          <Box mt={2}>
+          <Box sx={{ mt: 2 }}>
             <Button variant="outlined" size="small" onClick={() => void refetch()}>
               {t('error.retry')}
             </Button>
@@ -73,10 +73,10 @@ export default function DashboardPage() {
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
+    <Container sx={{ maxWidth: "xl", py: 3 }}>
       {/* Header */}
-      <Box mb={4}>
-        <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+      <Box sx={{ mb: 4 }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography variant="h4" component="h1">
             {t('title')}
           </Typography>
@@ -99,7 +99,7 @@ export default function DashboardPage() {
       </Box>
 
       {/* Acciones rápidas - Priorizadas en la parte superior */}
-      <Grid container spacing={3} mb={4}>
+      <Grid sx={{ mb: 4 }} container spacing={3}>
         <Grid size={{ xs: 12 }}>
           <Paper elevation={0} sx={{ p: 3 }}>
             <QuickActions />
@@ -108,7 +108,7 @@ export default function DashboardPage() {
       </Grid>
 
       {/* Actividad reciente */}
-      <Grid container spacing={3} mb={4}>
+      <Grid sx={{ mb: 4 }} container spacing={3}>
         <Grid size={{ xs: 12 }}>
           <Paper elevation={0} sx={{ p: 3, height: '400px' }}>
             <RecentActivity activities={recentActivity ?? []} loading={loading} />
@@ -117,7 +117,7 @@ export default function DashboardPage() {
       </Grid>
 
       {/* Stats Cards - Grid mejorado para la estructura del backend */}
-      <Grid container spacing={3} mb={4}>
+      <Grid sx={{ mb: 4 }} container spacing={3}>
         {/* Primera fila - 4 cards principales */}
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <StatsCard

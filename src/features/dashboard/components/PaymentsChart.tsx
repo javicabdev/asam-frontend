@@ -115,7 +115,7 @@ export default function PaymentsChart({ data, loading = false, height = 300 }: P
       }}
     >
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
           <Typography
             variant="h6"
             sx={{
@@ -125,7 +125,7 @@ export default function PaymentsChart({ data, loading = false, height = 300 }: P
           >
             {t('charts.monthlyPayments')}
           </Typography>
-          <Box display="flex" gap={1}>
+          <Box sx={{ display: "flex", gap: 1 }}>
             <Chip
               label={`${t('charts.amount')}: ${formatCurrencyValue(totalIngresos)}`}
               size="small"

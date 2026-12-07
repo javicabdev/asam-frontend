@@ -531,9 +531,9 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                       }
                       field.onBlur()
                     }}
-                    InputProps={{
+                    slotProps={{ input: {
                       placeholder: isFamily ? t('memberForm.placeholders.numeroSocioFamily') : t('memberForm.placeholders.numeroSocioIndividual'),
-                    }}
+                    } }}
                   />
                 )}
               />

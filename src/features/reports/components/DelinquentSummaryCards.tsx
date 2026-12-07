@@ -23,7 +23,7 @@ function MetricCard({ label, value }: MetricCardProps) {
           <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.75rem' }}>
             {label}
           </Typography>
-          <Typography variant="h6" component="div" fontWeight="bold">
+          <Typography sx={{ fontWeight: "bold" }} variant="h6" component="div">
             {value}
           </Typography>
         </Box>

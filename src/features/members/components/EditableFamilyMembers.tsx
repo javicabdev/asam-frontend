@@ -58,7 +58,7 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" py={4}>
+      <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
         <CircularProgress />
       </Box>
     )
@@ -189,7 +189,7 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
       )}
 
       {operationLoading && (
-        <Box display="flex" justifyContent="center" py={2}>
+        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
           <CircularProgress size={24} />
         </Box>
       )}

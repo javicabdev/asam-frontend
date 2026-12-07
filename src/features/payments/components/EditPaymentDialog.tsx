@@ -178,10 +178,10 @@ export const EditPaymentDialog: React.FC<EditPaymentDialogProps> = ({
             onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
             fullWidth
             required
-            inputProps={{
+            slotProps={{ htmlInput: {
               min: 0,
               step: 0.01,
-            }}
+            } }}
             helperText={t('editDialog.amountHelper')}
           />
 

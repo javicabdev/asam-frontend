@@ -229,15 +229,14 @@ export const TransactionFormDialog = ({
                       type="number"
                       fullWidth
                       label={`${t('form.fields.amount')} *`}
-                      inputProps={{
+                      slotProps={{ htmlInput: {
                         step: '0.01',
                         min: '0',
                         max: '999999.99',
-                      }}
-                      InputProps={{
+                      }, input: {
                         startAdornment: hasValue ? (category === 'INGRESO' ? '+' : '-') : undefined,
                         endAdornment: '€',
-                      }}
+                      } }}
                       error={!!errors.amount}
                       helperText={errors.amount?.message}
                       onChange={(e) => {

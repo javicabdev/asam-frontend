@@ -12,7 +12,7 @@ import { esES } from '@mui/x-data-grid/locales'
 import { Box, Chip, IconButton, Tooltip, useTheme, TextField, InputAdornment } from '@mui/material'
 import {
   Visibility as VisibilityIcon,
-  CheckCircleOutline as ConfirmIcon,
+  CheckCircleOutlined as ConfirmIcon,
   Receipt as ReceiptIcon,
   Search as SearchIcon,
 } from '@mui/icons-material'
@@ -72,13 +72,13 @@ function CustomToolbar({ searchTerm = '', onSearchChange }: CustomToolbarProps) 
           placeholder={t('table.toolbar.search')}
           value={localSearchTerm}
           onChange={handleSearchChange}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon fontSize="small" />
               </InputAdornment>
             ),
-          }}
+          } }}
           sx={{ minWidth: 200 }}
         />
       </Box>

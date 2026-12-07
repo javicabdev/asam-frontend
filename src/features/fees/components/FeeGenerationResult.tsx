@@ -85,14 +85,14 @@ export const FeeGenerationResult: React.FC<FeeGenerationResultProps> = ({
             </Typography>
 
             <Grid container spacing={2}>
-              <Grid item xs={6} sm={3}>
+              <Grid size={{ xs: 6, sm: 3 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.result.totalMembers')}
                 </Typography>
                 <Typography variant="h6">{result.total_members}</Typography>
               </Grid>
 
-              <Grid item xs={6} sm={3}>
+              <Grid size={{ xs: 6, sm: 3 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.result.paymentsCreated')}
                 </Typography>
@@ -101,7 +101,7 @@ export const FeeGenerationResult: React.FC<FeeGenerationResultProps> = ({
                 </Typography>
               </Grid>
 
-              <Grid item xs={6} sm={3}>
+              <Grid size={{ xs: 6, sm: 3 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.result.paymentsExisting')}
                 </Typography>
@@ -110,7 +110,7 @@ export const FeeGenerationResult: React.FC<FeeGenerationResultProps> = ({
                 </Typography>
               </Grid>
 
-              <Grid item xs={6} sm={3}>
+              <Grid size={{ xs: 6, sm: 3 }}>
                 <Typography variant="body2" color="text.secondary">
                   {t('generation.result.totalExpectedAmount')}
                 </Typography>

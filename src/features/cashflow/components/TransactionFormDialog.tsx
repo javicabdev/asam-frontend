@@ -144,7 +144,7 @@ export const TransactionFormDialog = ({
         <DialogContent>
           <Grid container spacing={3}>
             {/* Selector Ingreso/Gasto */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <ToggleButtonGroup
                 value={category}
                 exclusive
@@ -163,7 +163,7 @@ export const TransactionFormDialog = ({
             </Grid>
 
             {/* Fecha */}
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Controller
                 name="date"
                 control={control}
@@ -188,7 +188,7 @@ export const TransactionFormDialog = ({
             </Grid>
 
             {/* Tipo de operación */}
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Controller
                 name="operationType"
                 control={control}
@@ -215,7 +215,7 @@ export const TransactionFormDialog = ({
             </Grid>
 
             {/* Importe */}
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Controller
                 name="amount"
                 control={control}
@@ -254,7 +254,7 @@ export const TransactionFormDialog = ({
             </Grid>
 
             {/* Concepto */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="detail"
                 control={control}
@@ -274,7 +274,7 @@ export const TransactionFormDialog = ({
 
             {/* Socio (condicional para repatriación) */}
             {selectedType === OperationType.GASTO_REPATRIACION && (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Controller
                   name="memberId"
                   control={control}

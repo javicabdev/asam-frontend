@@ -221,7 +221,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
         </DialogTitle>
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label={t('familyMemberForm.fields.firstName')}
@@ -230,7 +230,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label={t('familyMemberForm.fields.lastName')}
@@ -239,7 +239,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <DatePicker
                 label={t('familyMemberForm.fields.birthDate')}
                 value={fechaNacimiento}
@@ -254,7 +254,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 maxDate={new Date()}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <FormControl fullWidth>
                 <InputLabel id="tipo-documento-familiar-label">{t('familyMemberForm.fields.documentType')}</InputLabel>
                 <Select
@@ -264,7 +264,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                   onChange={(e) => {
                     setFormData((prev) => ({
                       ...prev,
-                      tipo_documento: e.target.value as DocumentType,
+                      tipo_documento: e.target.value,
                     }))
                     setDocumentError('')
                   }}
@@ -275,7 +275,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label={t('familyMemberForm.fields.dni')}
@@ -293,7 +293,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 }
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label={t('familyMemberForm.fields.email')}
@@ -304,7 +304,7 @@ export const FamilyMemberForm: React.FC<FamilyMemberFormProps> = ({
                 helperText={emailError || t('familyMemberForm.fields.emailPlaceholder')}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 select

@@ -87,7 +87,7 @@ export const RepatriationFormDialog = ({
 
           <Grid container spacing={3}>
             {/* Fecha */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="date"
                 control={control}
@@ -112,7 +112,7 @@ export const RepatriationFormDialog = ({
             </Grid>
 
             {/* Socio (obligatorio) */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="memberId"
                 control={control}
@@ -129,7 +129,7 @@ export const RepatriationFormDialog = ({
             </Grid>
 
             {/* Importe (editable) */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="amount"
                 control={control}
@@ -160,7 +160,7 @@ export const RepatriationFormDialog = ({
             </Grid>
 
             {/* Concepto (auto-rellenado) */}
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name="detail"
                 control={control}

@@ -23,7 +23,6 @@ const requiredFiles = [
 
 const optionalFiles = [
   '.env.production',
-  'public/manifest.json',
   'public/favicon.ico'
 ];
 
@@ -105,7 +104,6 @@ envVars.forEach(v => console.log(`  - ${v}`));
 // 5. Verificar archivos PWA
 console.log('\n📱 Verificando configuración PWA...');
 const pwaFiles = [
-  'public/manifest.json',
   'public/favicon.ico'
 ];
 

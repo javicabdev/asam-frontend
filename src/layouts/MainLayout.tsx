@@ -41,7 +41,6 @@ import {
 } from '@mui/icons-material'
 import { useAuth } from '@/hooks/useAuth'
 import { PageTransition, LanguageSelector, ThemeToggle, SkipLink } from '@/components/common'
-import { InstallPrompt } from '@/components/common/InstallPrompt'
 import { OfflineIndicator } from '@/components/common/OfflineIndicator'
 import { useTranslation } from 'react-i18next'
 
@@ -559,7 +558,6 @@ export const MainLayout: React.FC = () => {
 
       {/* PWA components */}
       <OfflineIndicator />
-      <InstallPrompt />
     </Box>
   )
 }

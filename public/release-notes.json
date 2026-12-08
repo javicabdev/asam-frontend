@@ -1,5 +1,26 @@
 [
   {
+    "id": 2,
+    "date": "2026-12-08",
+    "items": [
+      {
+        "es": "Ya puedes cancelar un pago pendiente desde la lista de pagos o desde el historial del socio. Hay que indicar el motivo y no se puede deshacer.",
+        "fr": "Vous pouvez désormais annuler un paiement en attente depuis la liste des paiements ou l'historique du membre. Il faut indiquer le motif et l'action est irréversible.",
+        "wo": "Léegi mën nga neenal fey bu mu des ci limu fey yi walla ci jaar-jaaru membre bi. War nga wax lu tax, te du delloo."
+      },
+      {
+        "es": "Cuando haya una versión nueva verás un aviso arriba con el botón «Actualizar». Si tiene novedades, también podrás verlas aquí.",
+        "fr": "Quand une nouvelle version sera disponible, un message apparaîtra en haut avec le bouton « Mettre à jour ». S'il y a des nouveautés, vous pourrez aussi les voir ici.",
+        "wo": "Bu yeesal bu bees amee, dinga gis ab xamle ci kaw ak bitoŋ «Yeesal». Bu amee li bees, mën nga leen gis fii itam."
+      },
+      {
+        "es": "En el pie de la pantalla de inicio de sesión y en el menú lateral puedes ver qué versión tienes instalada.",
+        "fr": "Vous pouvez voir la version installée en bas de l'écran de connexion et dans le menu latéral.",
+        "wo": "Mën nga gis yeesal bi nga am ci suufu xët bu dugg bi ak ci menu bi."
+      }
+    ]
+  },
+  {
     "id": 1,
     "date": "2026-12-08",
     "items": [

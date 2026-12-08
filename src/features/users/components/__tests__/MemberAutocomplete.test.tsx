@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing/react'
 import { MemberAutocomplete } from '../MemberAutocomplete'
 import { SEARCH_MEMBERS } from '../../api/userQueries'
-import type { Member, MembershipType, MemberStatus } from '@/graphql/generated/operations'
+import type { Member, MemberStatus } from '@/graphql/generated/operations'
 
 // Mock i18n
 vi.mock('react-i18next', () => ({
@@ -20,7 +20,7 @@ const mockMembers: Member[] = [
     numero_socio: 'A00001',
     documento_identidad: '12345678A',
     correo_electronico: 'juan@example.com',
-    estado: 'ACTIVE' as MemberStatus,
+    estado: 'ACTIVE',
     // Add other required fields with default values
     calle_numero_piso: '',
     codigo_postal: '',
@@ -33,7 +33,7 @@ const mockMembers: Member[] = [
     poblacion: 'Madrid',
     profesion: null,
     provincia: 'Madrid',
-    tipo_membresia: 'INDIVIDUAL' as MembershipType,
+    tipo_membresia: 'INDIVIDUAL',
   },
   {
     miembro_id: '2',
@@ -42,7 +42,7 @@ const mockMembers: Member[] = [
     numero_socio: 'A00002',
     documento_identidad: '87654321B',
     correo_electronico: 'maria@example.com',
-    estado: 'ACTIVE' as MemberStatus,
+    estado: 'ACTIVE',
     // Add other required fields with default values
     calle_numero_piso: '',
     codigo_postal: '',
@@ -55,7 +55,7 @@ const mockMembers: Member[] = [
     poblacion: 'Barcelona',
     profesion: null,
     provincia: 'Barcelona',
-    tipo_membresia: 'INDIVIDUAL' as MembershipType,
+    tipo_membresia: 'INDIVIDUAL',
   },
 ]
 

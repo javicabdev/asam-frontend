@@ -99,7 +99,7 @@ export const usePayments = (filters: PaymentFiltersState) => {
           familyName,
           amount: payment.amount,
           paymentDate: payment.payment_date ?? null,
-          status: payment.status as 'PENDING' | 'PAID' | 'CANCELLED',
+          status: payment.status,
           paymentMethod: payment.payment_method ?? null,
           notes: payment.notes ?? null,
           membershipFeeYear: payment.membership_fee?.year ?? null,

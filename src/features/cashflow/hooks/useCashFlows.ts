@@ -3,7 +3,7 @@ import {
   GetCashFlowsDocument,
   type OperationType as GraphQLOperationType,
 } from '@/graphql/generated/operations'
-import { CashFlowFilters, CashFlowTransaction, MemberRef } from '../types'
+import { CashFlowFilters, CashFlowTransaction } from '../types'
 
 interface UseCashFlowsResult {
   cashFlows: CashFlowTransaction[]
@@ -51,7 +51,7 @@ export const useCashFlows = (
             firstName: node.member.nombre,
             lastName: node.member.apellidos,
             memberNumber: node.member.numero_socio,
-          } as MemberRef)
+          })
         : null,
       payment: node.payment
         ? {

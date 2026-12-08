@@ -1,10 +1,10 @@
 import React from 'react'
 import { Chip } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import type { PaymentStatus } from '@/graphql/generated/schema'
 
 interface PaymentStatusChipProps {
-  status: PaymentStatus | string
+  // A PaymentStatus value; plain strings are accepted for backward compatibility
+  status: string
 }
 
 /**

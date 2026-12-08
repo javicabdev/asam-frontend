@@ -31,7 +31,7 @@ const getErrorMessage = (error: unknown): string => {
     return error.message
   }
   if (typeof error === 'object' && error !== null && 'message' in error) {
-    return String((error as { message: unknown }).message)
+    return String(error.message)
   }
   return 'Error desconocido'
 }
@@ -98,10 +98,10 @@ export const EmailVerificationPendingPage: React.FC = () => {
     }
 
     void sendInitialEmail()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     // Justificación: sendVerificationEmail es estable (mutación de Apollo Client)
     // y no debe estar en las dependencias para evitar el doble envío del email.
     // Solo queremos ejecutar este efecto cuando 'user' cambie.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user])
 
   // Handle resend verification email

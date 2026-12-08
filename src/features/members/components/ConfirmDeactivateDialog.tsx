@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next'
 import { CHANGE_MEMBER_STATUS_MUTATION } from '../api/mutations'
 import { LIST_MEMBERS_QUERY } from '../api/queries'
 import { GetMemberPaymentsDocument } from '@/features/payments/api/queries'
-import type { Member, MemberStatus } from '../types'
+import type { Member } from '../types'
 
 interface ConfirmDeactivateDialogProps {
   open: boolean
@@ -74,7 +74,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
     void changeMemberStatus({
       variables: {
         id: member.miembro_id,
-        status: 'INACTIVE' as MemberStatus,
+        status: 'INACTIVE',
       },
     })
   }

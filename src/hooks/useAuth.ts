@@ -70,7 +70,7 @@ export const useAuth = () => {
       // Verificar si es un error de autenticación real
       const isAuthError = getGraphQLErrors(userError).some(
         (e) => {
-          const extensions = e.extensions as GraphQLErrorExtensions | undefined
+          const extensions = e.extensions
           return extensions?.code === 'UNAUTHENTICATED' || e.message.includes('UNAUTHORIZED')
         }
       )
@@ -258,7 +258,7 @@ export const useAuth = () => {
         if (errors.length > 0) {
           const authError = errors.find(
             (e) => {
-              const extensions = e.extensions as GraphQLErrorExtensions | undefined
+              const extensions = e.extensions
               return extensions?.code === 'UNAUTHENTICATED' || e.message.includes('UNAUTHORIZED')
             }
           )
@@ -323,10 +323,10 @@ export const useAuth = () => {
       success: false,
       message: 'Error al enviar el email de verificación. Por favor, contacta con soporte.',
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     // Justificación: sendVerificationEmail es una mutación de Apollo Client que es estable.
     // Incluirla en las dependencias causa recreaciones innecesarias del callback y
     // puede provocar envíos duplicados de emails cuando se usa en useEffect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Verify email with token

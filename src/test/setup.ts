@@ -42,4 +42,4 @@ class MockIntersectionObserver implements IntersectionObserver {
   }
 }
 
-global.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver
+global.IntersectionObserver = MockIntersectionObserver

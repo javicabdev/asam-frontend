@@ -12,7 +12,7 @@ export function useExportDelinquent() {
   const { enqueueSnackbar } = useSnackbar()
   const [isExporting, setIsExporting] = useState(false)
 
-  const handleExportPDF = async (data: DelinquentReportResponse) => {
+  const handleExportPDF = (data: DelinquentReportResponse) => {
     try {
       setIsExporting(true)
       exportToPDF(data, t)
@@ -25,7 +25,7 @@ export function useExportDelinquent() {
     }
   }
 
-  const handleExportCSV = async (data: DelinquentReportResponse) => {
+  const handleExportCSV = (data: DelinquentReportResponse) => {
     try {
       setIsExporting(true)
       exportToCSV(data, t)

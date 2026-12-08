@@ -11,13 +11,13 @@ import {
   CircularProgress,
 } from '@mui/material'
 import { Warning as WarningIcon, ErrorOutlined as ErrorIcon } from '@mui/icons-material'
-import { useMutation } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
 
 import { CHANGE_MEMBER_STATUS_MUTATION } from '../api/mutations'
 import { LIST_MEMBERS_QUERY } from '../api/queries'
-import { useGetMemberPaymentsQuery } from '@/features/payments/api/queries'
+import { GetMemberPaymentsDocument } from '@/features/payments/api/queries'
 import type { Member, MemberStatus } from '../types'
 
 interface ConfirmDeactivateDialogProps {
@@ -37,7 +37,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
   const { enqueueSnackbar } = useSnackbar()
 
   // Check for pending payments
-  const { data: paymentsData, loading: paymentsLoading } = useGetMemberPaymentsQuery({
+  const { data: paymentsData, loading: paymentsLoading } = useQuery(GetMemberPaymentsDocument, {
     variables: { memberId: member?.miembro_id || '' },
     skip: !open || !member,
   })

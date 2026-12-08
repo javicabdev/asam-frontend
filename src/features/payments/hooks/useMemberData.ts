@@ -1,7 +1,11 @@
-import { useGetMemberQuery, useGetFamilyByOriginMemberQuery } from '@/graphql/generated/operations'
+import { useQuery } from '@apollo/client'
+import {
+  GetFamilyByOriginMemberDocument,
+  GetMemberDocument,
+} from '@/graphql/generated/operations'
 
 export const useMemberData = (memberId: string) => {
-  const { data: memberData, loading: memberLoading, error: memberError } = useGetMemberQuery({
+  const { data: memberData, loading: memberLoading, error: memberError } = useQuery(GetMemberDocument, {
     variables: { id: memberId },
     skip: !memberId,
   })
@@ -11,7 +15,7 @@ export const useMemberData = (memberId: string) => {
 
   // If it's a family membership, get the family data using the new query
   // This query finds the family by the origin member ID
-  const { data: familyData, loading: familyLoading } = useGetFamilyByOriginMemberQuery({
+  const { data: familyData, loading: familyLoading } = useQuery(GetFamilyByOriginMemberDocument, {
     variables: { memberId: member?.miembro_id || '' },
     skip: !member || !isFamily,
   })

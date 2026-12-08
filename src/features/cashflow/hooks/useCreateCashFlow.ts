@@ -1,4 +1,7 @@
-import { useCreateCashFlowMutation } from '@/graphql/generated/operations'
+import { useMutation } from '@apollo/client'
+import {
+  CreateCashFlowDocument,
+} from '@/graphql/generated/operations'
 import { useSnackbar } from 'notistack'
 import { CreateCashFlowInput } from '../types'
 
@@ -11,7 +14,7 @@ interface UseCreateCashFlowResult {
 export const useCreateCashFlow = (): UseCreateCashFlowResult => {
   const { enqueueSnackbar } = useSnackbar()
 
-  const [mutate, { loading, error }] = useCreateCashFlowMutation({
+  const [mutate, { loading, error }] = useMutation(CreateCashFlowDocument, {
     refetchQueries: ['GetCashFlows', 'GetCashFlowBalance'],
     awaitRefetchQueries: true,
     onCompleted: () => {

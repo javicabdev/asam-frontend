@@ -1,6 +1,6 @@
 import React from 'react'
 import { useParams, useNavigate } from 'react-router'
-import { useMutation } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client'
 import {
   Container,
   Typography,
@@ -19,7 +19,9 @@ import { useAuthStore } from '@/stores/authStore'
 import { MemberForm } from '@/features/members/components/MemberForm'
 import { EditableFamilyMembers } from '@/features/members/components'
 import { UPDATE_MEMBER_MUTATION } from '@/features/members/api/mutations'
-import { useGetMemberQuery } from '@/graphql/generated/operations'
+import {
+  GetMemberDocument,
+} from '@/graphql/generated/operations'
 import { MembershipType } from '@/features/members/types'
 import { useFamilyData } from '@/features/members/hooks'
 import type {
@@ -63,7 +65,7 @@ export const EditMemberPage: React.FC = () => {
     data: memberData, 
     loading: loadingMember, 
     error: memberError 
-  } = useGetMemberQuery({
+  } = useQuery(GetMemberDocument, {
     variables: { id: id || '' },
     skip: !id,
   })

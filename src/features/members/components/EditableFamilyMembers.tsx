@@ -1,3 +1,4 @@
+import { useMutation } from '@apollo/client'
 import React from 'react'
 import {
   Box,
@@ -26,10 +27,10 @@ import { FamilyMemberForm } from './FamilyMemberForm'
 import { useFamilyData } from '../hooks'
 import { MembershipType, FamilyMember, DocumentType, Parentesco, PARENTESCO_I18N_KEY } from '../types'
 import {
-  useAddFamilyMemberMutation,
-  useUpdateFamilyMemberMutation,
-  useRemoveFamilyMemberMutation,
   GetFamilyByOriginMemberDocument,
+  AddFamilyMemberDocument,
+  RemoveFamilyMemberDocument,
+  UpdateFamilyMemberDocument,
 } from '@/graphql/generated/operations'
 
 interface EditableFamilyMembersProps {
@@ -50,9 +51,9 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
     { query: GetFamilyByOriginMemberDocument, variables: { memberId } },
   ]
 
-  const [addFamilyMember] = useAddFamilyMemberMutation({ refetchQueries })
-  const [updateFamilyMember] = useUpdateFamilyMemberMutation({ refetchQueries })
-  const [removeFamilyMember] = useRemoveFamilyMemberMutation({ refetchQueries })
+  const [addFamilyMember] = useMutation(AddFamilyMemberDocument, { refetchQueries })
+  const [updateFamilyMember] = useMutation(UpdateFamilyMemberDocument, { refetchQueries })
+  const [removeFamilyMember] = useMutation(RemoveFamilyMemberDocument, { refetchQueries })
 
   if (membershipType !== MembershipType.FAMILY) return null
 

@@ -1,7 +1,10 @@
+import { useQuery } from '@apollo/client'
 import React from 'react'
 import { Alert, Box, CircularProgress } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import { useAnnualFeeGenerationOptionsQuery } from '@/graphql/generated/operations'
+import {
+  AnnualFeeGenerationOptionsDocument,
+} from '@/graphql/generated/operations'
 import { toGenerationOptions } from '../utils/generationOptions'
 import { FeeGenerationForm } from './FeeGenerationForm'
 import type { FeeGenerationFormData, FeeGenerationOptions } from '../types'
@@ -25,7 +28,7 @@ export const FeeGenerationFormStep: React.FC<FeeGenerationFormStepProps> = ({
   disabled = false,
 }) => {
   const { t } = useTranslation('fees')
-  const { data, error } = useAnnualFeeGenerationOptionsQuery({ fetchPolicy: 'network-only' })
+  const { data, error } = useQuery(AnnualFeeGenerationOptionsDocument, { fetchPolicy: 'network-only' })
 
   if (error) {
     return <Alert severity="error">{t('generation.form.optionsError')}</Alert>

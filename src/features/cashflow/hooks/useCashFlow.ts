@@ -1,4 +1,7 @@
-import { useGetCashFlowQuery } from '@/graphql/generated/operations'
+import { useQuery } from '@apollo/client'
+import {
+  GetCashFlowDocument,
+} from '@/graphql/generated/operations'
 import { CashFlowTransaction, MemberRef } from '../types'
 
 interface UseCashFlowResult {
@@ -9,7 +12,7 @@ interface UseCashFlowResult {
 }
 
 export const useCashFlow = (id: string): UseCashFlowResult => {
-  const { data, loading, error, refetch } = useGetCashFlowQuery({
+  const { data, loading, error, refetch } = useQuery(GetCashFlowDocument, {
     variables: { id },
     skip: !id,
     fetchPolicy: 'cache-and-network',

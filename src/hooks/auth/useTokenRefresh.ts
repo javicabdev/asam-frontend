@@ -1,6 +1,9 @@
+import { useMutation } from '@apollo/client'
 import { useEffect, useRef } from 'react'
 import { useAuthStore } from '@/stores/authStore'
-import { useRefreshTokenMutation } from '@/graphql/generated/operations'
+import {
+  RefreshTokenDocument,
+} from '@/graphql/generated/operations'
 import { useSnackbar } from 'notistack'
 
 /**
@@ -15,7 +18,7 @@ import { useSnackbar } from 'notistack'
  */
 export const useTokenRefresh = (enabled = true) => {
   const { accessToken, refreshToken, expiresAt, updateTokens, logout, isAuthenticated } = useAuthStore()
-  const [refreshTokenMutation] = useRefreshTokenMutation()
+  const [refreshTokenMutation] = useMutation(RefreshTokenDocument)
   const { enqueueSnackbar } = useSnackbar()
   const isRefreshing = useRef(false)
   const lastRefreshAttempt = useRef<number>(0)

@@ -4,16 +4,16 @@ import { useAuthStore } from '@/stores/authStore'
 import { apolloClient } from '@/lib/apollo-client'
 import { tokenManager } from '@/lib/apollo/tokenManager'
 import {
-  useLoginMutation,
-  useLogoutMutation,
-  useGetCurrentUserLazyQuery,
-  useSendVerificationEmailMutation,
-  useVerifyEmailMutation,
-  useRequestPasswordResetMutation,
-  useResetPasswordWithTokenMutation,
-  useChangePasswordMutation,
+  ChangePasswordDocument,
+  GetCurrentUserDocument,
+  LoginDocument,
+  LogoutDocument,
+  RequestPasswordResetDocument,
+  ResetPasswordWithTokenDocument,
+  SendVerificationEmailDocument,
+  VerifyEmailDocument,
 } from '@/graphql/generated/operations'
-import { ApolloError } from '@apollo/client'
+import { ApolloError, useLazyQuery, useMutation } from '@apollo/client'
 
 interface GraphQLErrorExtensions {
   code?: string
@@ -37,17 +37,17 @@ export const useAuth = () => {
   const fetchingUserRef = useRef(false)
 
   // GraphQL mutations
-  const [loginMutation, { loading: loginLoading }] = useLoginMutation()
-  const [logoutMutation, { loading: logoutLoading }] = useLogoutMutation()
-  const [sendVerificationEmail] = useSendVerificationEmailMutation()
-  const [verifyEmail] = useVerifyEmailMutation()
-  const [requestPasswordReset] = useRequestPasswordResetMutation()
-  const [resetPasswordWithToken] = useResetPasswordWithTokenMutation()
-  const [changePassword] = useChangePasswordMutation()
+  const [loginMutation, { loading: loginLoading }] = useMutation(LoginDocument)
+  const [logoutMutation, { loading: logoutLoading }] = useMutation(LogoutDocument)
+  const [sendVerificationEmail] = useMutation(SendVerificationEmailDocument)
+  const [verifyEmail] = useMutation(VerifyEmailDocument)
+  const [requestPasswordReset] = useMutation(RequestPasswordResetDocument)
+  const [resetPasswordWithToken] = useMutation(ResetPasswordWithTokenDocument)
+  const [changePassword] = useMutation(ChangePasswordDocument)
 
   // Lazy query para control manual
   const [getCurrentUser, { loading: userLoading, data: userData, error: userError }] = 
-    useGetCurrentUserLazyQuery({
+    useLazyQuery(GetCurrentUserDocument, {
       fetchPolicy: 'network-only', // Siempre obtener datos frescos
     })
 

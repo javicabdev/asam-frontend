@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
   return {
     build: {
       // Configuración optimizada para producción
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           // Vite handles code splitting automatically
           entryFileNames: 'js/[name]-[hash].js',
@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
       // Configuración de compatibilidad
       target: 'es2015',
       // Usar terser para mejor minificación y compatibilidad
-      minify: isProduction ? 'terser' : 'esbuild',
+      minify: isProduction ? 'terser' : 'oxc',
       terserOptions: isProduction ? {
         compress: {
           drop_console: false, // Mantener console.logs para debug
@@ -234,16 +234,16 @@ export default defineConfig(({ mode }) => {
     
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
-        '@components': path.resolve(__dirname, './src/components'),
-        '@features': path.resolve(__dirname, './src/features'),
-        '@hooks': path.resolve(__dirname, './src/hooks'),
-        '@utils': path.resolve(__dirname, './src/utils'),
-        '@lib': path.resolve(__dirname, './src/lib'),
-        '@graphql': path.resolve(__dirname, './src/graphql'),
-        '@pages': path.resolve(__dirname, './src/pages'),
-        '@types': path.resolve(__dirname, './src/types'),
-        '@stores': path.resolve(__dirname, './src/stores')
+        '@': path.resolve(import.meta.dirname, './src'),
+        '@components': path.resolve(import.meta.dirname, './src/components'),
+        '@features': path.resolve(import.meta.dirname, './src/features'),
+        '@hooks': path.resolve(import.meta.dirname, './src/hooks'),
+        '@utils': path.resolve(import.meta.dirname, './src/utils'),
+        '@lib': path.resolve(import.meta.dirname, './src/lib'),
+        '@graphql': path.resolve(import.meta.dirname, './src/graphql'),
+        '@pages': path.resolve(import.meta.dirname, './src/pages'),
+        '@types': path.resolve(import.meta.dirname, './src/types'),
+        '@stores': path.resolve(import.meta.dirname, './src/stores')
       }
     },
     

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuthStore } from '@/stores/authStore'
 import { useSnackbar } from 'notistack'
 
@@ -25,29 +25,17 @@ export const useIdleTimeout = (
 
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null)
   const warningTimerRef = useRef<NodeJS.Timeout | null>(null)
-  const lastActivityRef = useRef<number>(Date.now())
   const warningSnackbarRef = useRef<string | number | null>(null)
   const [showWarning, setShowWarning] = useState(false)
 
-  // Reset the idle timer
-  const resetIdleTimer = () => {
-    lastActivityRef.current = Date.now()
-
+  // (Re)start the warning and logout timers
+  const startIdleTimers = useCallback(() => {
     // Clear existing timers
     if (idleTimerRef.current) {
       clearTimeout(idleTimerRef.current)
     }
     if (warningTimerRef.current) {
       clearTimeout(warningTimerRef.current)
-    }
-
-    // Clear warning if showing
-    if (showWarning) {
-      setShowWarning(false)
-      if (warningSnackbarRef.current) {
-        closeSnackbar(warningSnackbarRef.current)
-        warningSnackbarRef.current = null
-      }
     }
 
     // Set warning timer (fires before logout)
@@ -90,7 +78,18 @@ export const useIdleTimeout = (
       // Logout user
       logout()
     }, idleTimeoutMs)
-  }
+  }, [idleTimeoutMs, warningTimeMs, enqueueSnackbar, closeSnackbar, logout])
+
+  // Reset the idle timer after user activity, dismissing the warning if it is showing.
+  // Reads the snackbar ref (not the showWarning state) so the debounced handler never sees a stale value.
+  const resetIdleTimer = useCallback(() => {
+    if (warningSnackbarRef.current) {
+      closeSnackbar(warningSnackbarRef.current)
+      warningSnackbarRef.current = null
+      setShowWarning(false)
+    }
+    startIdleTimers()
+  }, [closeSnackbar, startIdleTimers])
 
   // Debounced activity handler to avoid excessive resets
   const handleActivity = useRef<(() => void) | undefined>(undefined)
@@ -108,7 +107,7 @@ export const useIdleTimeout = (
         resetIdleTimer()
       }, DEBOUNCE_MS)
     }
-  }, [idleTimeoutMs, warningTimeMs])
+  }, [resetIdleTimer])
 
   useEffect(() => {
     if (!enabled || !isAuthenticated) {
@@ -148,7 +147,7 @@ export const useIdleTimeout = (
     })
 
     // Start the initial timer
-    resetIdleTimer()
+    startIdleTimers()
 
     // Cleanup
     return () => {
@@ -166,7 +165,7 @@ export const useIdleTimeout = (
         closeSnackbar(warningSnackbarRef.current)
       }
     }
-  }, [enabled, isAuthenticated, idleTimeoutMs, warningTimeMs, logout, enqueueSnackbar, closeSnackbar])
+  }, [enabled, isAuthenticated, idleTimeoutMs, startIdleTimers, closeSnackbar])
 
   return {
     resetTimer: resetIdleTimer,

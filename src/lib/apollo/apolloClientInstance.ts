@@ -1,15 +1,15 @@
-import { ApolloClient, NormalizedCacheObject } from '@apollo/client'
+import type { ApolloClient } from '@apollo/client'
 
 /**
  * Singleton instance of Apollo Client
  * This is separated to avoid circular dependencies
  */
-let apolloClientInstance: ApolloClient<NormalizedCacheObject> | null = null
+let apolloClientInstance: ApolloClient | null = null
 
 /**
  * Set the Apollo Client instance
  */
-export function setApolloClientInstance(client: ApolloClient<NormalizedCacheObject>): void {
+export function setApolloClientInstance(client: ApolloClient): void {
   apolloClientInstance = client
 }
 
@@ -17,7 +17,7 @@ export function setApolloClientInstance(client: ApolloClient<NormalizedCacheObje
  * Get the Apollo Client instance
  * @throws Error if client is not initialized
  */
-export function getApolloClientInstance(): ApolloClient<NormalizedCacheObject> {
+export function getApolloClientInstance(): ApolloClient {
   if (!apolloClientInstance) {
     throw new Error('Apollo Client not initialized. Make sure to call initializeApollo() first.')
   }

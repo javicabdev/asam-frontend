@@ -3,8 +3,6 @@ import { useUIStore } from '@/stores/uiStore'
 import { apolloClient } from '../apollo-client'
 import {
   RefreshTokenDocument,
-  RefreshTokenMutation,
-  RefreshTokenMutationVariables,
 } from '@/graphql/generated/operations'
 
 class TokenManager {
@@ -189,10 +187,7 @@ class TokenManager {
     try {
       console.log('[TokenManager] Performing token refresh...')
 
-      const { data } = await apolloClient.mutate<
-        RefreshTokenMutation,
-        RefreshTokenMutationVariables
-      >({
+      const { data } = await apolloClient.mutate({
         mutation: RefreshTokenDocument,
         variables: {
           input: { refreshToken },

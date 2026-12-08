@@ -1,4 +1,4 @@
-import { useMutation } from '@apollo/client'
+import { useMutation } from '@apollo/client/react'
 import { useEffect, useRef } from 'react'
 import { useAuthStore } from '@/stores/authStore'
 import {

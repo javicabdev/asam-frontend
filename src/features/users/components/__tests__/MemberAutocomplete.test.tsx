@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
-import { MockedProvider } from '@apollo/client/testing'
+import { MockedProvider } from '@apollo/client/testing/react'
 import { MemberAutocomplete } from '../MemberAutocomplete'
 import { SEARCH_MEMBERS } from '../../api/userQueries'
 import type { Member, MembershipType, MemberStatus } from '@/graphql/generated/operations'
@@ -78,7 +78,7 @@ describe('MemberAutocomplete', () => {
     ]
 
     render(
-      <MockedProvider mocks={mocks} addTypename={false}>
+      <MockedProvider mocks={mocks}>
         <MemberAutocomplete
           value={null}
           onChange={mockOnChange}
@@ -126,7 +126,7 @@ describe('MemberAutocomplete', () => {
     ]
 
     render(
-      <MockedProvider mocks={mocks} addTypename={false}>
+      <MockedProvider mocks={mocks}>
         <MemberAutocomplete
           value={null}
           onChange={vi.fn()}
@@ -151,7 +151,7 @@ describe('MemberAutocomplete', () => {
 
   it('should require at least 2 characters to search', () => {
     render(
-      <MockedProvider mocks={[]} addTypename={false}>
+      <MockedProvider mocks={[]}>
         <MemberAutocomplete
           value={null}
           onChange={vi.fn()}
@@ -202,7 +202,7 @@ describe('MemberAutocomplete', () => {
     ]
 
     render(
-      <MockedProvider mocks={mocks} addTypename={false}>
+      <MockedProvider mocks={mocks}>
         <MemberAutocomplete
           value={null}
           onChange={mockOnChange}

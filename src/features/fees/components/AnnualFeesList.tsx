@@ -13,7 +13,8 @@ import {
   CircularProgress,
   Alert,
 } from '@mui/material'
-import { useQuery } from '@apollo/client'
+import type { TypedDocumentNode } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -39,11 +40,13 @@ interface ListAnnualFeesQueryResponse {
   listAnnualFees: AnnualFee[]
 }
 
+const listAnnualFeesQuery: TypedDocumentNode<ListAnnualFeesQueryResponse> = LIST_ANNUAL_FEES_QUERY
+
 export const AnnualFeesList: React.FC = () => {
   const { t } = useTranslation('fees')
 
-  const { data, loading, error } = useQuery<ListAnnualFeesQueryResponse>(
-    LIST_ANNUAL_FEES_QUERY,
+  const { data, loading, error } = useQuery(
+    listAnnualFeesQuery,
     {
       fetchPolicy: 'cache-and-network',
     }

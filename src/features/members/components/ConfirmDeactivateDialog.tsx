@@ -11,7 +11,7 @@ import {
   CircularProgress,
 } from '@mui/material'
 import { Warning as WarningIcon, ErrorOutlined as ErrorIcon } from '@mui/icons-material'
-import { useMutation, useQuery } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client/react'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
 

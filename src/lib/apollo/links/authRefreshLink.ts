@@ -1,5 +1,5 @@
-import { ApolloLink, Observable, Operation, FetchResult, NextLink } from '@apollo/client'
-import { ApolloError } from '@apollo/client/errors'
+import { ApolloLink, CombinedGraphQLErrors, ServerError } from '@apollo/client'
+import { Observable } from 'rxjs'
 import type { GraphQLFormattedError } from 'graphql'
 import { useAuthStore } from '@/stores/authStore'
 import { getApolloClientInstance } from '../apolloClientInstance'
@@ -38,17 +38,6 @@ const isAuthenticationError = (error: GraphQLFormattedError): boolean => {
 }
 
 /**
- * Result type for the refresh token mutation
- */
-interface RefreshTokenResult {
-  refreshToken: {
-    accessToken: string
-    refreshToken: string
-    expiresAt: string
-  }
-}
-
-/**
  * Execute the refresh token mutation
  */
 const executeTokenRefresh = async (): Promise<boolean> => {
@@ -66,7 +55,7 @@ const executeTokenRefresh = async (): Promise<boolean> => {
 
     console.log('AuthRefreshLink: Attempting to refresh token')
 
-    const { data } = await apolloClient.mutate<RefreshTokenResult>({
+    const { data } = await apolloClient.mutate({
       mutation: RefreshTokenDocument,
       variables: {
         input: { refreshToken },
@@ -105,16 +94,16 @@ const executeTokenRefresh = async (): Promise<boolean> => {
  * Auth Refresh Link - Automatically refreshes expired tokens
  */
 export const createAuthRefreshLink = (): ApolloLink => {
-  return new ApolloLink((operation: Operation, forward: NextLink) => {
+  return new ApolloLink((operation, forward) => {
     // Skip refresh for certain operations or when explicitly requested
     if (
-      SKIP_REFRESH_OPERATIONS.includes(operation.operationName) ||
+      SKIP_REFRESH_OPERATIONS.includes(operation.operationName ?? '') ||
       operation.getContext().skipAuthRefreshLink
     ) {
       return forward(operation)
     }
 
-    return new Observable<FetchResult>((observer) => {
+    return new Observable<ApolloLink.Result>((observer) => {
       // Using any for subscription as the exact type varies between Observable implementations
       let subscription: { unsubscribe: () => void } | null = null
       let didRefresh = false
@@ -128,14 +117,13 @@ export const createAuthRefreshLink = (): ApolloLink => {
           next: (result) => {
             observer.next(result)
           },
-          error: (error: ApolloError) => {
+          error: (error: unknown) => {
             // Check if we have GraphQL errors with authentication issues
-            const hasAuthError = error.graphQLErrors?.some(isAuthenticationError)
-            
-            // Also check for Network errors with 401 status (from middleware)
-            const isNetworkAuthError = error.networkError && 
-              'statusCode' in error.networkError && 
-              error.networkError.statusCode === 401
+            const hasAuthError =
+              CombinedGraphQLErrors.is(error) && error.errors.some(isAuthenticationError)
+
+            // Also check for HTTP 401 responses (from middleware)
+            const isNetworkAuthError = ServerError.is(error) && error.statusCode === 401
 
             if ((hasAuthError || isNetworkAuthError) && !didRefresh && !refreshAttempts.get(operationKey)) {
               console.log(`AuthRefreshLink: Auth error detected for ${operation.operationName}`)
@@ -170,7 +158,7 @@ export const createAuthRefreshLink = (): ApolloLink => {
                       next: (result) => {
                         observer.next(result)
                       },
-                      error: (retryError: ApolloError) => {
+                      error: (retryError: unknown) => {
                         console.error('AuthRefreshLink: Retry failed:', retryError)
                         observer.error(retryError)
                       },

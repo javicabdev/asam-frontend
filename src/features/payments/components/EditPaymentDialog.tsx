@@ -20,7 +20,7 @@ import { Edit as EditIcon, Close as CloseIcon } from '@mui/icons-material'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
 
-import { useMutation } from '@apollo/client'
+import { useMutation } from '@apollo/client/react'
 import { UpdatePaymentDocument } from '../api/mutations'
 import type { PaymentListItem } from '../types'
 

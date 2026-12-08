@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router'
-import { useMutation, useLazyQuery, ApolloError, FetchResult } from '@apollo/client'
+import { CombinedGraphQLErrors } from '@apollo/client'
+import { useMutation, useLazyQuery } from '@apollo/client/react'
 import {
   Container,
   Typography,
@@ -23,13 +24,8 @@ import { MemberForm } from '@/features/members/components/MemberForm'
 import { CREATE_MEMBER_MUTATION, SEARCH_MEMBERS_QUERY } from '@/features/members/api/queries'
 import { CREATE_FAMILY_MUTATION } from '@/features/members/api/mutations'
 import { MembershipType, Parentesco } from '@/features/members/types'
+import { getGraphQLErrors, isNetworkError } from '@/lib/apollo/errors'
 import type {
-  CreateMemberMutation,
-  CreateMemberMutationVariables,
-  CreateFamilyMutation,
-  CreateFamilyMutationVariables,
-  SearchMembersQuery,
-  SearchMembersQueryVariables,
   MembershipType as GraphQLMembershipType,
 } from '@/graphql/generated/operations'
 
@@ -99,20 +95,9 @@ export const NewMemberPage: React.FC = () => {
     return []
   }
 
-  const [createMember] = useMutation<
-    CreateMemberMutation,
-    CreateMemberMutationVariables
-  >(CREATE_MEMBER_MUTATION)
-  
-  const [createFamily] = useMutation<
-    CreateFamilyMutation,
-    CreateFamilyMutationVariables
-  >(CREATE_FAMILY_MUTATION)
-  
-  const [searchMembers] = useLazyQuery<
-    SearchMembersQuery,
-    SearchMembersQueryVariables
-  >(SEARCH_MEMBERS_QUERY)
+  const [createMember] = useMutation(CREATE_MEMBER_MUTATION)
+  const [createFamily] = useMutation(CREATE_FAMILY_MUTATION)
+  const [searchMembers] = useLazyQuery(SEARCH_MEMBERS_QUERY)
 
   const handleCancel = () => {
     void navigate('/members')
@@ -167,15 +152,23 @@ export const NewMemberPage: React.FC = () => {
 
         console.log('Creating individual member with input:', memberInput)
 
-        const memberResult: FetchResult<CreateMemberMutation> = await createMember({
+        const memberResult = await createMember({
           variables: { input: memberInput },
+          // Inspect GraphQL errors from the result (Apollo Client 3 behaviour)
+          errorPolicy: 'all',
         })
 
         console.log('Individual member creation result:', memberResult)
 
         // Check for GraphQL errors
-        if (memberResult.errors && memberResult.errors.length > 0) {
-          const graphQLError = memberResult.errors[0]
+        // Network errors still go to the catch block
+        if (memberResult.error && !CombinedGraphQLErrors.is(memberResult.error)) {
+          throw memberResult.error
+        }
+        const memberResultErrors = getGraphQLErrors(memberResult.error)
+
+        if (memberResultErrors.length > 0) {
+          const graphQLError = memberResultErrors[0]
 
           // Extract field-specific errors
           const extractedFieldErrors = extractFieldErrors(graphQLError)
@@ -283,15 +276,23 @@ export const NewMemberPage: React.FC = () => {
       console.log('Creating family atomically with input:', familyInput)
 
       // 🎯 ONE ATOMIC CALL
-      const familyResult: FetchResult<CreateFamilyMutation> = await createFamily({
+      const familyResult = await createFamily({
         variables: { input: familyInput },
+        // Inspect GraphQL errors from the result (Apollo Client 3 behaviour)
+        errorPolicy: 'all',
       })
 
       console.log('Family creation result:', familyResult)
 
       // Check for GraphQL errors
-      if (familyResult.errors && familyResult.errors.length > 0) {
-        const graphQLError = familyResult.errors[0]
+      // Network errors still go to the catch block
+      if (familyResult.error && !CombinedGraphQLErrors.is(familyResult.error)) {
+        throw familyResult.error
+      }
+      const familyResultErrors = getGraphQLErrors(familyResult.error)
+
+      if (familyResultErrors.length > 0) {
+        const graphQLError = familyResultErrors[0]
 
         // Extract field-specific errors
         const extractedFieldErrors = extractFieldErrors(graphQLError)
@@ -401,11 +402,10 @@ export const NewMemberPage: React.FC = () => {
       // Better error handling with specific messages
       let errorMessage = t('newMemberPage.errors.genericError')
 
-      if (err instanceof ApolloError) {
+      if (CombinedGraphQLErrors.is(err) || isNetworkError(err)) {
+        const apolloError = err as Error
         // Check for specific error types
-        const firstGraphQLError = err.graphQLErrors && err.graphQLErrors.length > 0
-          ? err.graphQLErrors[0]
-          : null
+        const firstGraphQLError = getGraphQLErrors(err)[0] ?? null
 
         const graphQLErrorMessage = firstGraphQLError?.message || ''
         const graphQLErrorCode = firstGraphQLError?.extensions?.code as string | undefined
@@ -436,12 +436,12 @@ export const NewMemberPage: React.FC = () => {
           errorMessage = t('newMemberPage.errors.duplicateNumber', { numeroSocio: data.numero_socio })
         } else if (graphQLErrorMessage) {
           errorMessage = graphQLErrorMessage
-        } else if (err.networkError) {
+        } else if (isNetworkError(err)) {
           errorMessage = t('newMemberPage.errors.networkError')
-        } else if (err.message.toLowerCase().includes('internal server error')) {
+        } else if (apolloError.message.toLowerCase().includes('internal server error')) {
           errorMessage = t('newMemberPage.errors.internalServerError')
-        } else if (err.message) {
-          errorMessage = err.message
+        } else if (apolloError.message) {
+          errorMessage = apolloError.message
         }
       } else if (err instanceof Error) {
         errorMessage = err.message

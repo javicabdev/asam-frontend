@@ -1,6 +1,7 @@
 import React from 'react'
 import { useParams, useNavigate } from 'react-router'
-import { useMutation, useQuery } from '@apollo/client'
+import { CombinedGraphQLErrors } from '@apollo/client'
+import { useMutation, useQuery } from '@apollo/client/react'
 import {
   Container,
   Typography,
@@ -24,10 +25,7 @@ import {
 } from '@/graphql/generated/operations'
 import { MembershipType } from '@/features/members/types'
 import { useFamilyData } from '@/features/members/hooks'
-import type {
-  UpdateMemberMutation,
-  UpdateMemberMutationVariables,
-} from '@/graphql/generated/operations'
+import { getGraphQLErrors } from '@/lib/apollo/errors'
 
 interface MemberFormSubmitData {
   numero_socio: string
@@ -107,10 +105,7 @@ export const EditMemberPage: React.FC = () => {
     return []
   }
 
-  const [updateMember] = useMutation<
-    UpdateMemberMutation,
-    UpdateMemberMutationVariables
-  >(UPDATE_MEMBER_MUTATION)
+  const [updateMember] = useMutation(UPDATE_MEMBER_MUTATION)
 
   const handleCancel = () => {
     void navigate(`/members/${id}`)
@@ -157,13 +152,21 @@ export const EditMemberPage: React.FC = () => {
 
       const result = await updateMember({
         variables: { input: memberInput },
+        // Inspect GraphQL errors from the result (Apollo Client 3 behaviour)
+        errorPolicy: 'all',
       })
 
       console.log('Member update result:', result)
 
       // Check for GraphQL errors
-      if (result.errors && result.errors.length > 0) {
-        const graphQLError = result.errors[0]
+      // Network errors still go to the catch block
+      if (result.error && !CombinedGraphQLErrors.is(result.error)) {
+        throw result.error
+      }
+      const resultErrors = getGraphQLErrors(result.error)
+
+      if (resultErrors.length > 0) {
+        const graphQLError = resultErrors[0]
         
         const extractedFieldErrors = extractFieldErrors(graphQLError)
         setFieldErrors(extractedFieldErrors)

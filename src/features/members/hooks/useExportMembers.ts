@@ -1,9 +1,7 @@
 import { useState, useCallback } from 'react'
-import { useLazyQuery } from '@apollo/client'
+import { useLazyQuery } from '@apollo/client/react'
 import {
   ListMembersDocument,
-  ListMembersQuery,
-  ListMembersQueryVariables,
   Member,
   MemberFilter,
 } from '@/graphql/generated/operations'
@@ -28,7 +26,7 @@ export const useExportMembers = (options: UseExportMembersOptions = {}) => {
   const [isExporting, setIsExporting] = useState(false)
   const [exportProgress, setExportProgress] = useState(0)
 
-  const [fetchMembers] = useLazyQuery<ListMembersQuery, ListMembersQueryVariables>(
+  const [fetchMembers] = useLazyQuery(
     ListMembersDocument,
     {
       fetchPolicy: 'network-only', // Always get fresh data for export

@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
-import { useMutation } from '@apollo/client'
+import { useMutation } from '@apollo/client/react'
 import { ConfirmPaymentDocument, type ConfirmPaymentMutation } from '../api/mutations'
-import type { ApolloError } from '@apollo/client'
+import type { ErrorLike } from '@apollo/client'
 
 type ConfirmedPayment = ConfirmPaymentMutation['confirmPayment']
 
@@ -14,7 +14,7 @@ interface UseConfirmPaymentResult {
     amount?: number | null
   ) => Promise<ConfirmedPayment | null>
   loading: boolean
-  error: ApolloError | undefined
+  error: ErrorLike | undefined
 }
 
 /**

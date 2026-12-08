@@ -1,9 +1,7 @@
-import { useQuery, ApolloError } from '@apollo/client'
+import type { ErrorLike } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import {
-  GetDashboardStatsQuery,
   GetDashboardStatsDocument,
-  GetRecentActivityQuery,
-  GetRecentActivityQueryVariables,
   GetRecentActivityDocument,
 } from '@/graphql/generated/operations'
 import {
@@ -23,7 +21,7 @@ interface UseDashboardStatsResult {
   monthlyStats: MonthlyStats[]
   recentActivity: RecentActivity[]
   loading: boolean
-  error: ApolloError | undefined
+  error: ErrorLike | undefined
   refetch: () => Promise<void>
 }
 
@@ -42,7 +40,7 @@ export function useDashboardStats(
     loading: statsLoading,
     error: statsError,
     refetch: refetchStats,
-  } = useQuery<GetDashboardStatsQuery>(GetDashboardStatsDocument, {
+  } = useQuery(GetDashboardStatsDocument, {
     skip,
     pollInterval,
     fetchPolicy: 'cache-and-network',
@@ -55,7 +53,7 @@ export function useDashboardStats(
     loading: activityLoading,
     error: activityError,
     refetch: refetchActivity,
-  } = useQuery<GetRecentActivityQuery, GetRecentActivityQueryVariables>(
+  } = useQuery(
     GetRecentActivityDocument,
     {
       variables: { limit: 10 },
@@ -158,7 +156,7 @@ export function useDashboardStats(
 //     loading,
 //     error,
 //     refetch,
-//   } = useQuery<GetDashboardStatsQuery>(GetDashboardStatsDocument, {
+//   } = useQuery(GetDashboardStatsDocument, {
 //     skip,
 //     pollInterval,
 //     fetchPolicy: 'cache-and-network',
@@ -193,7 +191,7 @@ export function useDashboardStats(
 // ): {
 //   activities: RecentActivity[]
 //   loading: boolean
-//   error: ApolloError | undefined
+//   error: ErrorLike | undefined
 //   refetch: () => Promise<void>
 // } {
 //   const { data, loading, error, refetch } = useQuery<
@@ -246,7 +244,7 @@ export function useDashboardStats(
 // ): {
 //   stats: ReturnType<typeof mapBackendToLegacyStats> | null
 //   loading: boolean
-//   error: ApolloError | undefined
+//   error: ErrorLike | undefined
 //   refetch: () => Promise<void>
 // } {
 //   const { stats: backendStats, loading, error, refetch } = useDashboardStatsOnly(options)

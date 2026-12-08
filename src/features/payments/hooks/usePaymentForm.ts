@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ApolloError } from '@apollo/client'
+import { CombinedGraphQLErrors, ServerError } from '@apollo/client'
+import { isNetworkError } from '@/lib/apollo/errors'
 import { useConfirmPayment } from './useConfirmPayment'
 import type { InitialPaymentFormData } from '../types'
 import type { ConfirmPaymentMutation } from '../api/mutations'
@@ -10,28 +11,25 @@ type ConfirmedPayment = ConfirmPaymentMutation['confirmPayment']
  * Parse and extract meaningful error messages from various error types
  */
 const parseErrorMessage = (error: unknown): string => {
-  // Handle ApolloError with specific error types
-  if (error instanceof ApolloError) {
-    // Network errors (connection issues, timeouts)
-    if (error.networkError) {
-      const networkError = error.networkError
-      
-      // Check for timeout
-      if ('statusCode' in networkError && networkError.statusCode === 408) {
-        return 'Tiempo de espera agotado. Por favor, verifica tu conexión e inténtalo de nuevo.'
-      }
-      
-      // Check for server unavailable
-      if ('statusCode' in networkError && networkError.statusCode >= 500) {
-        return 'El servidor no está disponible. Por favor, inténtalo más tarde.'
-      }
-      
-      return 'Error de conexión. Por favor, verifica tu conexión a internet e inténtalo de nuevo.'
+  // Network errors (connection issues, timeouts)
+  if (isNetworkError(error)) {
+    // Check for timeout
+    if (ServerError.is(error) && error.statusCode === 408) {
+      return 'Tiempo de espera agotado. Por favor, verifica tu conexión e inténtalo de nuevo.'
     }
-    
-    // GraphQL errors with extensions (validation errors, business logic errors)
-    if (error.graphQLErrors && error.graphQLErrors.length > 0) {
-      const graphQLError = error.graphQLErrors[0]
+
+    // Check for server unavailable
+    if (ServerError.is(error) && error.statusCode >= 500) {
+      return 'El servidor no está disponible. Por favor, inténtalo más tarde.'
+    }
+
+    return 'Error de conexión. Por favor, verifica tu conexión a internet e inténtalo de nuevo.'
+  }
+
+  // GraphQL errors with extensions (validation errors, business logic errors)
+  if (CombinedGraphQLErrors.is(error)) {
+    if (error.errors.length > 0) {
+      const graphQLError = error.errors[0]
       
       // Check for field-specific validation errors
       if (graphQLError.extensions?.fields) {

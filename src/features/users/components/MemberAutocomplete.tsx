@@ -7,7 +7,8 @@ import {
   Chip,
   CircularProgress,
 } from '@mui/material'
-import { useLazyQuery } from '@apollo/client'
+import type { TypedDocumentNode } from '@apollo/client'
+import { useLazyQuery } from '@apollo/client/react'
 import { SEARCH_MEMBERS, SEARCH_MEMBERS_FOR_USER_ASSOCIATION } from '../api/userQueries'
 import type { Member } from '@/graphql/generated/operations'
 import { useTranslation } from 'react-i18next'
@@ -77,14 +78,14 @@ export const MemberAutocomplete: React.FC<MemberAutocompleteProps> = ({
   const [options, setOptions] = useState<Member[]>([])
   
   // Use the appropriate query based on the prop
-  const query = excludeMembersWithUser 
-    ? SEARCH_MEMBERS_FOR_USER_ASSOCIATION 
-    : SEARCH_MEMBERS
-    
+  const query: TypedDocumentNode<
+    SearchMembersResponse | SearchMembersWithoutUserResponse,
+    { criteria: string }
+  > = excludeMembersWithUser ? SEARCH_MEMBERS_FOR_USER_ASSOCIATION : SEARCH_MEMBERS
   const [searchMembers, { 
     loading, 
     data 
-  }] = useLazyQuery<SearchMembersResponse | SearchMembersWithoutUserResponse>(query)
+  }] = useLazyQuery(query)
 
   // Search function
   const performSearch = useCallback((searchTerm: string) => {

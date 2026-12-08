@@ -1,4 +1,4 @@
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import { useEffect } from 'react'
 import {
   GetMemberPaymentsDocument,
@@ -57,14 +57,6 @@ export function useMemberPayments(
     skip: skip || !memberId || membershipType !== 'INDIVIDUAL',
     fetchPolicy: 'network-only', // Always fetch fresh data to avoid cache issues
     pollInterval: 1000, // Poll every 1 second to handle backend async payment creation
-    onCompleted: (data) => {
-      console.log('✅ [useMemberPayments] Individual payments loaded:', JSON.stringify(data, null, 2))
-      console.log('   getMemberPayments array:', data?.getMemberPayments)
-      console.log('   Array length:', data?.getMemberPayments?.length)
-    },
-    onError: (error) => {
-      console.error('❌ [useMemberPayments] Error loading individual payments:', error)
-    },
   })
 
   // For FAMILY members: first get the family ID
@@ -76,12 +68,6 @@ export function useMemberPayments(
     variables: { memberId },
     skip: skip || !memberId || membershipType !== 'FAMILY',
     fetchPolicy: 'network-only', // Always fetch fresh data to avoid cache issues
-    onCompleted: (data) => {
-      console.log('✅ [useMemberPayments] Family data loaded:', data)
-    },
-    onError: (error) => {
-      console.error('❌ [useMemberPayments] Error loading family data:', error)
-    },
   })
 
   const familyId = familyData?.getFamilyByOriginMember?.id
@@ -99,12 +85,6 @@ export function useMemberPayments(
     skip: skip || !familyId || membershipType !== 'FAMILY',
     fetchPolicy: 'network-only', // Always fetch fresh data to avoid cache issues
     pollInterval: 1000, // Poll every 1 second to handle backend async payment creation
-    onCompleted: (data) => {
-      console.log('✅ [useMemberPayments] Family payments loaded:', data)
-    },
-    onError: (error) => {
-      console.error('❌ [useMemberPayments] Error loading family payments:', error)
-    },
   })
 
   // Determine which data to use based on membership type

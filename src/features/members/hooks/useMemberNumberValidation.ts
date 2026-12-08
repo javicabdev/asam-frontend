@@ -1,8 +1,6 @@
 import { useState, useCallback, useRef } from 'react'
-import { useLazyQuery } from '@apollo/client'
+import { useLazyQuery } from '@apollo/client/react'
 import {
-  CheckMemberNumberExistsQuery,
-  CheckMemberNumberExistsQueryVariables,
   CheckMemberNumberExistsDocument
 } from '@/graphql/generated/operations'
 
@@ -26,10 +24,7 @@ export function useMemberNumberValidation(): UseMemberNumberValidationResult {
   // Use a ref to store the timeout for debouncing
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  const [checkExists] = useLazyQuery<
-    CheckMemberNumberExistsQuery,
-    CheckMemberNumberExistsQueryVariables
-  >(CheckMemberNumberExistsDocument, {
+  const [checkExists] = useLazyQuery(CheckMemberNumberExistsDocument, {
     fetchPolicy: 'no-cache',
     errorPolicy: 'all',
   })

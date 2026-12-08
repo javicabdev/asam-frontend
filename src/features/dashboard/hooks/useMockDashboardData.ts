@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import type { ApolloError } from '@apollo/client'
+import type { ErrorLike } from '@apollo/client'
 import type { DashboardStats, MonthlyStats, RecentActivity } from '../types'
 
 interface UseMockDashboardDataResult {
@@ -7,7 +7,7 @@ interface UseMockDashboardDataResult {
   monthlyData: MonthlyStats[]
   recentActivity: RecentActivity[]
   loading: boolean
-  error: ApolloError | undefined
+  error: ErrorLike | undefined
 }
 
 /**

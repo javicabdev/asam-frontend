@@ -110,14 +110,16 @@ export const createApolloClient = () => {
       watchQuery: {
         fetchPolicy: 'cache-and-network',
         errorPolicy: 'all',
+        // Apollo Client 4 defaults to true; keep v3 behaviour so polling and
+        // refetches don't flip `loading` (useMemberPayments polls every second)
+        notifyOnNetworkStatusChange: false,
       },
       query: {
         fetchPolicy: 'network-only',
         errorPolicy: 'all',
       },
-      mutate: {
-        errorPolicy: 'all',
-      },
+      // Mutations keep the default errorPolicy 'none': in Apollo Client 4 'all'
+      // would also resolve network errors instead of rejecting them.
     },
     // Apollo Client automatically connects to DevTools in development
     // The connectToDevTools option is deprecated and no longer needed

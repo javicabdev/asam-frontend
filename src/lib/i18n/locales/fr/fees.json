@@ -37,17 +37,14 @@
       "amountConfig": "Configuration des Montants",
       "baseFeeAmount": "Cotisation de Base",
       "familyFeeExtra": "Supplément Familial",
-      "paymentsEstimate": "Estimation des Paiements",
-      "individualMembers": "Membres Individuels",
-      "familyMembers": "Membres Familiaux",
-      "totalMembers": "Total des Membres",
-      "totalExpected": "Total Attendu",
       "confirmMessage": "En confirmant, des paiements en attente seront générés pour les membres actifs inscrits cette année-là ou avant.",
       "amountsChangeTitle": "Vous allez modifier les montants de {{year}}",
-      "amountsChangeBody": "Toutes les cotisations en attente de cette année seront mises à jour.",
       "amountsChangeConfirm": "Je comprends que les montants des cotisations en attente vont changer",
       "confirmCreate": "Générer les cotisations {{year}}",
-      "confirmUpdate": "Corriger / compléter les cotisations {{year}}"
+      "confirmUpdate": "Corriger / compléter les cotisations {{year}}",
+      "amountsChangeBody_one": "{{count}} cotisation en attente de cette année sera mise à jour. Celles déjà encaissées ne changent pas.",
+      "amountsChangeBody_other": "{{count}} cotisations en attente de cette année seront mises à jour. Celles déjà encaissées ne changent pas.",
+      "familyTotal": "Cotisation familiale totale (base + supplément) : {{amount}}"
     },
     "generating": {
       "title": "Génération des cotisations...",

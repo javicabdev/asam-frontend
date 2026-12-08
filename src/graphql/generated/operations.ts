@@ -32,6 +32,7 @@ export type AnnualFeeGenerationOptions = {
   base_fee_amount: Scalars['Float']['output'];
   family_fee_extra: Scalars['Float']['output'];
   fee_exists: Scalars['Boolean']['output'];
+  pending_payments: Scalars['Int']['output'];
   year: Scalars['Int']['output'];
 };
 
@@ -1297,7 +1298,7 @@ export type ListAnnualFeesQuery = { __typename?: 'Query', listAnnualFees: Array<
 export type AnnualFeeGenerationOptionsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type AnnualFeeGenerationOptionsQuery = { __typename?: 'Query', annualFeeGenerationOptions: { __typename?: 'AnnualFeeGenerationOptions', year: number, fee_exists: boolean, amounts_locked: boolean, base_fee_amount: number, family_fee_extra: number } };
+export type AnnualFeeGenerationOptionsQuery = { __typename?: 'Query', annualFeeGenerationOptions: { __typename?: 'AnnualFeeGenerationOptions', year: number, fee_exists: boolean, amounts_locked: boolean, pending_payments: number, base_fee_amount: number, family_fee_extra: number } };
 
 export type GenerateAnnualFeesMutationVariables = Exact<{
   input: GenerateAnnualFeesInput;
@@ -3066,6 +3067,7 @@ export const AnnualFeeGenerationOptionsDocument = gql`
     year
     fee_exists
     amounts_locked
+    pending_payments
     base_fee_amount
     family_fee_extra
   }

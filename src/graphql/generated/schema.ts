@@ -29,6 +29,7 @@ export type AnnualFeeGenerationOptions = {
   base_fee_amount: Scalars['Float']['output'];
   family_fee_extra: Scalars['Float']['output'];
   fee_exists: Scalars['Boolean']['output'];
+  pending_payments: Scalars['Int']['output'];
   year: Scalars['Int']['output'];
 };
 

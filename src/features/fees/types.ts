@@ -18,10 +18,11 @@ export interface FeeAmounts {
 /**
  * Whether the allowed year already has a fee. A locked year has collected
  * payments, so its amounts can't change (only missing members are added).
+ * pendingPayments are the payments a change of amounts would update.
  */
 export type FeeYearStatus =
   | { kind: 'new' }
-  | { kind: 'existing'; amountsLocked: boolean }
+  | { kind: 'existing'; amountsLocked: boolean; pendingPayments: number }
 
 /**
  * What the generation dialog may do right now, as decided by the backend
@@ -60,11 +61,6 @@ export interface FeeGenerationPreview {
   year: number
   baseFeeAmount: number
   familyFeeExtra: number
-  // Note: estimations are calculated client-side or could come from a preview query
-  estimatedTotalMembers: number
-  estimatedIndividualMembers: number
-  estimatedFamilyMembers: number
-  estimatedTotalAmount: number
   yearStatus: FeeYearStatus
   // Stored amounts that this run will overwrite; null when nothing changes
   previousAmounts: FeeAmounts | null

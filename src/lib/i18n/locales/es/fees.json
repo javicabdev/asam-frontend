@@ -37,17 +37,14 @@
       "amountConfig": "Configuración de Montos",
       "baseFeeAmount": "Cuota Base",
       "familyFeeExtra": "Extra Familiar",
-      "paymentsEstimate": "Estimación de Pagos",
-      "individualMembers": "Socios Individuales",
-      "familyMembers": "Socios Familiares",
-      "totalMembers": "Total de Socios",
-      "totalExpected": "Total Esperado",
       "confirmMessage": "Al confirmar, se generarán pagos pendientes para los socios activos dados de alta ese año o antes.",
       "amountsChangeTitle": "Vas a cambiar los importes de {{year}}",
-      "amountsChangeBody": "Se actualizarán todas las cuotas pendientes de ese año.",
       "amountsChangeConfirm": "Entiendo que cambiarán los importes de las cuotas pendientes",
       "confirmCreate": "Generar cuotas {{year}}",
-      "confirmUpdate": "Corregir / completar cuotas {{year}}"
+      "confirmUpdate": "Corregir / completar cuotas {{year}}",
+      "amountsChangeBody_one": "Se actualizará {{count}} cuota pendiente de ese año. Las ya cobradas no cambian.",
+      "amountsChangeBody_other": "Se actualizarán {{count}} cuotas pendientes de ese año. Las ya cobradas no cambian.",
+      "familyTotal": "Cuota familiar total (base + extra): {{amount}}"
     },
     "generating": {
       "title": "Generando cuotas...",

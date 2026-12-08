@@ -5,6 +5,7 @@ const raw = {
   year: 2027,
   fee_exists: false,
   amounts_locked: false,
+  pending_payments: 0,
   base_fee_amount: 30,
   family_fee_extra: 20,
 }
@@ -19,9 +20,12 @@ describe('toGenerationOptions', () => {
   })
 
   it('maps an existing year with its lock', () => {
-    expect(toGenerationOptions({ ...raw, fee_exists: true, amounts_locked: true }).yearStatus).toEqual({
+    expect(
+      toGenerationOptions({ ...raw, fee_exists: true, amounts_locked: true, pending_payments: 6 }).yearStatus
+    ).toEqual({
       kind: 'existing',
       amountsLocked: true,
+      pendingPayments: 6,
     })
   })
 

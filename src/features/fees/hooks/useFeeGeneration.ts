@@ -54,17 +54,10 @@ export const useFeeGeneration = () => {
       try {
         setState((prev) => ({ ...prev, step: 'preview' }))
 
-        // TODO: In the future, we could query the backend for actual member counts
-        // For now, we'll show a simplified preview
         const preview: FeeGenerationPreview = {
           year: formData.year,
           baseFeeAmount: formData.baseFeeAmount,
           familyFeeExtra: formData.familyFeeExtra,
-          // These are placeholders - in reality would come from a query
-          estimatedTotalMembers: 0,
-          estimatedIndividualMembers: 0,
-          estimatedFamilyMembers: 0,
-          estimatedTotalAmount: 0,
           yearStatus: options.yearStatus,
           previousAmounts:
             options.yearStatus.kind === 'existing' && amountsChanged(options.amounts, formData)

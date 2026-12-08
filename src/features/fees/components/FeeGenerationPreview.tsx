@@ -58,14 +58,20 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
               <Typography variant="subtitle2">
                 {t('generation.preview.amountsChangeTitle', { year: preview.year })}
               </Typography>
+              {previousAmounts.baseFeeAmount !== preview.baseFeeAmount && (
+                <Typography variant="body2">
+                  {t('generation.preview.baseFeeAmount')}: {formatCurrency(previousAmounts.baseFeeAmount)} → {formatCurrency(preview.baseFeeAmount)}
+                </Typography>
+              )}
+              {previousAmounts.familyFeeExtra !== preview.familyFeeExtra && (
+                <Typography variant="body2">
+                  {t('generation.preview.familyFeeExtra')}: {formatCurrency(previousAmounts.familyFeeExtra)} → {formatCurrency(preview.familyFeeExtra)}
+                </Typography>
+              )}
               <Typography variant="body2">
-                {t('generation.preview.baseFeeAmount')}: {formatCurrency(previousAmounts.baseFeeAmount)} → {formatCurrency(preview.baseFeeAmount)}
-              </Typography>
-              <Typography variant="body2">
-                {t('generation.preview.familyFeeExtra')}: {formatCurrency(previousAmounts.familyFeeExtra)} → {formatCurrency(preview.familyFeeExtra)}
-              </Typography>
-              <Typography variant="body2">
-                {t('generation.preview.amountsChangeBody')}
+                {t('generation.preview.amountsChangeBody', {
+                  count: yearStatus.kind === 'existing' ? yearStatus.pendingPayments : 0,
+                })}
               </Typography>
               <FormControlLabel
                 control={
@@ -109,49 +115,11 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
 
             <Divider />
 
-            <Typography variant="subtitle2" color="text.secondary">
-              {t('generation.preview.paymentsEstimate')}
+            <Typography variant="body2" color="text.secondary">
+              {t('generation.preview.familyTotal', {
+                amount: formatCurrency(preview.baseFeeAmount + preview.familyFeeExtra),
+              })}
             </Typography>
-
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.individualMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedIndividualMembers}
-                </Typography>
-              </Grid>
-
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.familyMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedFamilyMembers}
-                </Typography>
-              </Grid>
-
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.totalMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedTotalMembers}
-                </Typography>
-              </Grid>
-            </Grid>
-
-            <Divider />
-
-            <Box>
-              <Typography variant="body2" color="text.secondary">
-                {t('generation.preview.totalExpected')}
-              </Typography>
-              <Typography variant="h4" color="primary">
-                {formatCurrency(preview.estimatedTotalAmount)}
-              </Typography>
-            </Box>
           </Stack>
         </Paper>
 

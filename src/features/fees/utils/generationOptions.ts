@@ -17,7 +17,7 @@ export const toGenerationOptions = (raw: RawGenerationOptions): FeeGenerationOpt
     familyFeeExtra: raw.family_fee_extra,
   },
   yearStatus: raw.fee_exists
-    ? { kind: 'existing', amountsLocked: raw.amounts_locked }
+    ? { kind: 'existing', amountsLocked: raw.amounts_locked, pendingPayments: raw.pending_payments }
     : { kind: 'new' },
 })
 

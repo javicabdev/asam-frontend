@@ -34,14 +34,14 @@ describe('FeeGenerationForm', () => {
   })
 
   it('lets an existing, unpaid year be corrected', () => {
-    renderForm(options({ kind: 'existing', amountsLocked: false }))
+    renderForm(options({ kind: 'existing', amountsLocked: false, pendingPayments: 6 }))
 
     expect(screen.getByText('generation.form.existingInfo')).toBeInTheDocument()
     expect(screen.getByLabelText(/generation.form.baseFeeAmount/)).toBeEnabled()
   })
 
   it('locks the amounts of a year with collected payments', () => {
-    renderForm(options({ kind: 'existing', amountsLocked: true }))
+    renderForm(options({ kind: 'existing', amountsLocked: true, pendingPayments: 5 }))
 
     expect(screen.getByText('generation.form.lockedWarning')).toBeInTheDocument()
     expect(screen.getByLabelText(/generation.form.baseFeeAmount/)).toBeDisabled()

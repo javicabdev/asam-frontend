@@ -13,6 +13,19 @@ query ListAnnualFees {
   }
 }
 
+# The only year the generation dialog may generate now, decided by the backend,
+# with its proposed amounts and whether they can still change
+query AnnualFeeGenerationOptions {
+  annualFeeGenerationOptions {
+    year
+    fee_exists
+    amounts_locked
+    pending_payments
+    base_fee_amount
+    family_fee_extra
+  }
+}
+
 # ============================================
 # MUTATIONS - Annual Membership Fees
 # ============================================
@@ -38,3 +51,4 @@ mutation GenerateAnnualFees($input: GenerateAnnualFeesInput!) {
     }
   }
 }
+

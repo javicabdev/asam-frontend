@@ -20,13 +20,16 @@
     "form": {
       "description": "Configurez les montants pour les cotisations annuelles de l'année sélectionnée.",
       "year": "Année",
-      "yearHelp": "Année pour laquelle les cotisations seront générées",
+      "yearHelp": "Calculée par le système : c'est la seule année qui peut être générée maintenant",
       "baseFeeAmount": "Cotisation de Base",
       "baseFeeAmountHelp": "Montant de base de la cotisation annuelle",
       "familyFeeExtra": "Supplément Familial",
       "familyFeeExtraHelp": "Montant supplémentaire pour les adhésions familiales",
       "continue": "Continuer",
-      "validationError": "Veuillez corriger les erreurs avant de continuer"
+      "validationError": "Veuillez corriger les erreurs avant de continuer",
+      "existingInfo": "Les cotisations {{year}} existent déjà. Vous pouvez corriger les montants tant que personne n'a payé, ou continuer pour créer celles des membres manquants.",
+      "lockedWarning": "Des paiements {{year}} ont déjà été encaissés : leurs montants ne peuvent plus être modifiés. En cas d'erreur, prévenez l'administrateur. Vous pouvez continuer pour créer les cotisations des membres manquants.",
+      "optionsError": "Impossible de savoir quelle année peut être générée. Réessayez plus tard."
     },
     "preview": {
       "title": "Aperçu - Année {{year}}",
@@ -34,13 +37,14 @@
       "amountConfig": "Configuration des Montants",
       "baseFeeAmount": "Cotisation de Base",
       "familyFeeExtra": "Supplément Familial",
-      "paymentsEstimate": "Estimation des Paiements",
-      "individualMembers": "Membres Individuels",
-      "familyMembers": "Membres Familiaux",
-      "totalMembers": "Total des Membres",
-      "totalExpected": "Total Attendu",
       "confirmMessage": "En confirmant, des paiements en attente seront générés pour les membres actifs inscrits cette année-là ou avant.",
-      "confirm": "Confirmer et Générer"
+      "amountsChangeTitle": "Vous allez modifier les montants de {{year}}",
+      "amountsChangeConfirm": "Je comprends que les montants des cotisations en attente vont changer",
+      "confirmCreate": "Générer les cotisations {{year}}",
+      "confirmUpdate": "Corriger / compléter les cotisations {{year}}",
+      "amountsChangeBody_one": "{{count}} cotisation en attente de cette année sera mise à jour. Celles déjà encaissées ne changent pas.",
+      "amountsChangeBody_other": "{{count}} cotisations en attente de cette année seront mises à jour. Celles déjà encaissées ne changent pas.",
+      "familyTotal": "Cotisation familiale totale (base + supplément) : {{amount}}"
     },
     "generating": {
       "title": "Génération des cotisations...",

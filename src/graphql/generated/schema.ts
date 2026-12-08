@@ -23,6 +23,16 @@ export type ActivityType =
   | 'PAYMENT_RECEIVED'
   | 'TRANSACTION_RECORDED';
 
+export type AnnualFeeGenerationOptions = {
+  __typename?: 'AnnualFeeGenerationOptions';
+  amounts_locked: Scalars['Boolean']['output'];
+  base_fee_amount: Scalars['Float']['output'];
+  family_fee_extra: Scalars['Float']['output'];
+  fee_exists: Scalars['Boolean']['output'];
+  pending_payments: Scalars['Int']['output'];
+  year: Scalars['Int']['output'];
+};
+
 export type AuthResponse = {
   __typename?: 'AuthResponse';
   accessToken: Scalars['JWT']['output'];
@@ -740,6 +750,7 @@ export type PendingPayment = {
 
 export type Query = {
   __typename?: 'Query';
+  annualFeeGenerationOptions: AnnualFeeGenerationOptions;
   cashFlowBalance: CashFlowBalance;
   cashFlowStats: CashFlowStats;
   checkDocumentValidity: DocumentValidationResult;

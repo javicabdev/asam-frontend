@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
   Box,
   Button,
@@ -8,6 +8,8 @@ import {
   Paper,
   Grid,
   Divider,
+  Checkbox,
+  FormControlLabel,
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { FeeGenerationPreview } from '../types'
@@ -26,6 +28,9 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
   loading = false,
 }) => {
   const { t } = useTranslation('fees')
+  const [changeAcknowledged, setChangeAcknowledged] = useState(false)
+  const { previousAmounts, yearStatus } = preview
+  const canConfirm = previousAmounts === null || changeAcknowledged
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('es-ES', {
@@ -41,9 +46,44 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
           {t('generation.preview.title', { year: preview.year })}
         </Typography>
 
-        {preview.feeExists && (
+        {yearStatus.kind === 'existing' && previousAmounts === null && (
           <Alert severity="warning">
             {t('generation.preview.alreadyExistsWarning')}
+          </Alert>
+        )}
+
+        {previousAmounts !== null && (
+          <Alert severity="error">
+            <Stack spacing={1}>
+              <Typography variant="subtitle2">
+                {t('generation.preview.amountsChangeTitle', { year: preview.year })}
+              </Typography>
+              {previousAmounts.baseFeeAmount !== preview.baseFeeAmount && (
+                <Typography variant="body2">
+                  {t('generation.preview.baseFeeAmount')}: {formatCurrency(previousAmounts.baseFeeAmount)} → {formatCurrency(preview.baseFeeAmount)}
+                </Typography>
+              )}
+              {previousAmounts.familyFeeExtra !== preview.familyFeeExtra && (
+                <Typography variant="body2">
+                  {t('generation.preview.familyFeeExtra')}: {formatCurrency(previousAmounts.familyFeeExtra)} → {formatCurrency(preview.familyFeeExtra)}
+                </Typography>
+              )}
+              <Typography variant="body2">
+                {t('generation.preview.amountsChangeBody', {
+                  count: yearStatus.kind === 'existing' ? yearStatus.pendingPayments : 0,
+                })}
+              </Typography>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={changeAcknowledged}
+                    onChange={(e) => setChangeAcknowledged(e.target.checked)}
+                    disabled={loading}
+                  />
+                }
+                label={t('generation.preview.amountsChangeConfirm')}
+              />
+            </Stack>
           </Alert>
         )}
 
@@ -75,49 +115,11 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
 
             <Divider />
 
-            <Typography variant="subtitle2" color="text.secondary">
-              {t('generation.preview.paymentsEstimate')}
+            <Typography variant="body2" color="text.secondary">
+              {t('generation.preview.familyTotal', {
+                amount: formatCurrency(preview.baseFeeAmount + preview.familyFeeExtra),
+              })}
             </Typography>
-
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.individualMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedIndividualMembers}
-                </Typography>
-              </Grid>
-
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.familyMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedFamilyMembers}
-                </Typography>
-              </Grid>
-
-              <Grid size={{ xs: 4 }}>
-                <Typography variant="body2" color="text.secondary">
-                  {t('generation.preview.totalMembers')}
-                </Typography>
-                <Typography variant="h6">
-                  {preview.estimatedTotalMembers}
-                </Typography>
-              </Grid>
-            </Grid>
-
-            <Divider />
-
-            <Box>
-              <Typography variant="body2" color="text.secondary">
-                {t('generation.preview.totalExpected')}
-              </Typography>
-              <Typography variant="h4" color="primary">
-                {formatCurrency(preview.estimatedTotalAmount)}
-              </Typography>
-            </Box>
           </Stack>
         </Paper>
 
@@ -132,10 +134,12 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
           <Button
             variant="contained"
             onClick={onConfirm}
-            disabled={loading}
+            disabled={loading || !canConfirm}
             size="large"
           >
-            {t('generation.preview.confirm')}
+            {yearStatus.kind === 'new'
+              ? t('generation.preview.confirmCreate', { year: preview.year })
+              : t('generation.preview.confirmUpdate', { year: preview.year })}
           </Button>
         </Box>
       </Stack>

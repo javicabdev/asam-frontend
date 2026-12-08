@@ -26,6 +26,16 @@ export type ActivityType =
   | 'PAYMENT_RECEIVED'
   | 'TRANSACTION_RECORDED';
 
+export type AnnualFeeGenerationOptions = {
+  __typename?: 'AnnualFeeGenerationOptions';
+  amounts_locked: Scalars['Boolean']['output'];
+  base_fee_amount: Scalars['Float']['output'];
+  family_fee_extra: Scalars['Float']['output'];
+  fee_exists: Scalars['Boolean']['output'];
+  pending_payments: Scalars['Int']['output'];
+  year: Scalars['Int']['output'];
+};
+
 export type AuthResponse = {
   __typename?: 'AuthResponse';
   accessToken: Scalars['JWT']['output'];
@@ -738,6 +748,7 @@ export type PendingPayment = {
 
 export type Query = {
   __typename?: 'Query';
+  annualFeeGenerationOptions: AnnualFeeGenerationOptions;
   cashFlowBalance: CashFlowBalance;
   cashFlowStats: CashFlowStats;
   checkDocumentValidity: DocumentValidationResult;
@@ -1283,6 +1294,11 @@ export type ListAnnualFeesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type ListAnnualFeesQuery = { __typename?: 'Query', listAnnualFees: Array<{ __typename?: 'MembershipFee', id: string, year: number, base_fee_amount: number, family_fee_extra: number, due_date: string }> };
+
+export type AnnualFeeGenerationOptionsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type AnnualFeeGenerationOptionsQuery = { __typename?: 'Query', annualFeeGenerationOptions: { __typename?: 'AnnualFeeGenerationOptions', year: number, fee_exists: boolean, amounts_locked: boolean, pending_payments: number, base_fee_amount: number, family_fee_extra: number } };
 
 export type GenerateAnnualFeesMutationVariables = Exact<{
   input: GenerateAnnualFeesInput;
@@ -3045,6 +3061,50 @@ export type ListAnnualFeesQueryHookResult = ReturnType<typeof useListAnnualFeesQ
 export type ListAnnualFeesLazyQueryHookResult = ReturnType<typeof useListAnnualFeesLazyQuery>;
 export type ListAnnualFeesSuspenseQueryHookResult = ReturnType<typeof useListAnnualFeesSuspenseQuery>;
 export type ListAnnualFeesQueryResult = Apollo.QueryResult<ListAnnualFeesQuery, ListAnnualFeesQueryVariables>;
+export const AnnualFeeGenerationOptionsDocument = gql`
+    query AnnualFeeGenerationOptions {
+  annualFeeGenerationOptions {
+    year
+    fee_exists
+    amounts_locked
+    pending_payments
+    base_fee_amount
+    family_fee_extra
+  }
+}
+    `;
+
+/**
+ * __useAnnualFeeGenerationOptionsQuery__
+ *
+ * To run a query within a React component, call `useAnnualFeeGenerationOptionsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAnnualFeeGenerationOptionsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAnnualFeeGenerationOptionsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useAnnualFeeGenerationOptionsQuery(baseOptions?: Apollo.QueryHookOptions<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>(AnnualFeeGenerationOptionsDocument, options);
+      }
+export function useAnnualFeeGenerationOptionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>(AnnualFeeGenerationOptionsDocument, options);
+        }
+export function useAnnualFeeGenerationOptionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>(AnnualFeeGenerationOptionsDocument, options);
+        }
+export type AnnualFeeGenerationOptionsQueryHookResult = ReturnType<typeof useAnnualFeeGenerationOptionsQuery>;
+export type AnnualFeeGenerationOptionsLazyQueryHookResult = ReturnType<typeof useAnnualFeeGenerationOptionsLazyQuery>;
+export type AnnualFeeGenerationOptionsSuspenseQueryHookResult = ReturnType<typeof useAnnualFeeGenerationOptionsSuspenseQuery>;
+export type AnnualFeeGenerationOptionsQueryResult = Apollo.QueryResult<AnnualFeeGenerationOptionsQuery, AnnualFeeGenerationOptionsQueryVariables>;
 export const GenerateAnnualFeesDocument = gql`
     mutation GenerateAnnualFees($input: GenerateAnnualFeesInput!) {
   generateAnnualFees(input: $input) {

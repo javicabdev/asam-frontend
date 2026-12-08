@@ -89,6 +89,11 @@
     "installMessage": "Accédez plus rapidement et utilisez-la hors ligne",
     "dontShowAgain": "Ne plus afficher",
     "close": "Fermer",
+    "update": {
+      "message": "Nouvelle version disponible",
+      "action": "Mettre à jour",
+      "dismiss": "Plus tard"
+    },
     "offline": {
       "title": "Hors ligne",
       "message": "Vous naviguez hors ligne. Certaines fonctionnalités peuvent ne pas être disponibles.",

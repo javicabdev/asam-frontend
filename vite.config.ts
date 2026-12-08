@@ -43,8 +43,8 @@ export default defineConfig(({ mode }) => {
       react(),
       
       VitePWA({
-        registerType: 'autoUpdate',
-        injectRegister: 'auto',
+        registerType: 'prompt',
+        injectRegister: false,
         devOptions: {
           enabled: true,
           type: 'module'

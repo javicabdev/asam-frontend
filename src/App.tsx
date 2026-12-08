@@ -13,7 +13,7 @@ import { apolloClient } from '@/lib/apollo-client'
 import { createAppTheme } from '@/lib/theme'
 import i18n from '@/lib/i18n'
 import { AppRoutes } from './routes'
-import { InstallPrompt } from '@/components/pwa'
+import { InstallPrompt, UpdatePrompt } from '@/components/pwa'
 import { ErrorBoundary, LoadingOverlay } from '@/components/common'
 import { AppContent } from '@/components/app'
 import { useSettingsStore } from '@/stores/settingsStore'
@@ -91,6 +91,7 @@ function App() {
                   <AppContent>
                     <AppRoutes />
                     <InstallPrompt />
+                    <UpdatePrompt />
                     <LoadingOverlay />
                   </AppContent>
                 </BrowserRouter>

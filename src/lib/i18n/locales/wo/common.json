@@ -89,6 +89,11 @@
     "installMessage": "Dugg gaaw te jëfandikoo bu amul internet",
     "dontShowAgain": "Bul wone tuuti",
     "close": "Tëj",
+    "update": {
+      "message": "Am na yeesal bu bees",
+      "action": "Yeesal",
+      "dismiss": "Léegi déet"
+    },
     "offline": {
       "title": "Amul jokkoo",
       "message": "Danga jokkoo te amul internet. Yeen yépp du nekk.",

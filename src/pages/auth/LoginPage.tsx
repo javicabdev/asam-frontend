@@ -246,6 +246,9 @@ export const LoginPage: React.FC = () => {
           © {new Date().getFullYear()} Mutua ASAM.{' '}
           {t('common:footer.rights', { defaultValue: 'Todos los derechos reservados.' })}
         </Typography>
+        <Typography variant="caption" color="text.disabled" align="center" component="p">
+          {__APP_VERSION__}
+        </Typography>
       </Box>
     </Container>
   )

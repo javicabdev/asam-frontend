@@ -2,13 +2,20 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
+import pkg from './package.json' with { type: 'json' }
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const isProduction = mode === 'production'
 
+  // Netlify exposes the deployed commit as COMMIT_REF; local builds show "dev".
+  const commit = (process.env.COMMIT_REF ?? 'dev').slice(0, 7)
+
   return {
+    define: {
+      __APP_VERSION__: JSON.stringify(`v${pkg.version} · ${commit}`),
+    },
     build: {
       // Configuración optimizada para producción
       rolldownOptions: {

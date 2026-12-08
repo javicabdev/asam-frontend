@@ -89,6 +89,12 @@
       usb=()
     """
 
+# Release notes are fetched by older bundles to announce a new version: never cache them
+[[headers]]
+  for = "/release-notes.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 # Headers específicos para el Service Worker
 [[headers]]
   for = "/sw.js"

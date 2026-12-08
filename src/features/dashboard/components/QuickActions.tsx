@@ -15,7 +15,7 @@ interface QuickAction {
   description: string
   icon: React.ReactNode
   path: string
-  state?: any // Optional navigation state
+  state?: unknown // Optional navigation state
   color: 'primary' | 'secondary' | 'success' | 'warning' | 'info'
 }
 

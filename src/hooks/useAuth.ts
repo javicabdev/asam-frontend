@@ -250,7 +250,8 @@ export const useAuth = () => {
 
         // Network errors still go to the catch block, as in Apollo Client 3
         if (error && !CombinedGraphQLErrors.is(error)) {
-          throw error
+          // Apollo Client 4 normalizes every error to an Error instance
+          throw error as Error
         }
 
         // Check for GraphQL errors

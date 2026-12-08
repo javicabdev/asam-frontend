@@ -15,6 +15,7 @@ import {
 import {
   DataGrid,
   GridColDef,
+  GridRenderCellParams,
   GridToolbarContainer,
   GridToolbarColumnsButton,
   GridToolbarFilterButton,
@@ -295,14 +296,14 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
               headerName: t('table.columns.associatedMember'),
               width: 250,
               sortable: false,
-              renderCell: (params: any) =>
-                params.value ? (
+              renderCell: (params: GridRenderCellParams<User>) =>
+                params.row.member ? (
                   <Box>
                     <Typography variant="body2">
-                      {params.value.nombre} {params.value.apellidos}
+                      {params.row.member.nombre} {params.row.member.apellidos}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      {t('table.memberStatus.memberNumber')} {params.value.numero_socio}
+                      {t('table.memberStatus.memberNumber')} {params.row.member.numero_socio}
                     </Typography>
                   </Box>
                 ) : (
@@ -346,10 +347,10 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
         headerName: t('table.columns.lastLogin'),
         width: 170,
         sortable: true,
-        renderCell: (params) =>
-          params.value ? (
+        renderCell: (params: GridRenderCellParams<User>) =>
+          params.row.lastLogin ? (
             <Typography variant="body2">
-              {new Date(params.value).toLocaleString('es-ES', {
+              {new Date(params.row.lastLogin).toLocaleString('es-ES', {
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric',

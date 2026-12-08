@@ -163,7 +163,7 @@ export const InitialPaymentPage: React.FC = () => {
 
     if (wasRegistered === 'true' && storedPaymentData) {
       try {
-        const payment = JSON.parse(storedPaymentData)
+        const payment = JSON.parse(storedPaymentData) as ConfirmedPayment
         setPaymentData(payment)
         setPaymentRegistered(true)
       } catch (error) {

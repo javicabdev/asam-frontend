@@ -49,8 +49,10 @@ export const InstallPrompt: React.FC = () => {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
 
     // Check if already installed (iOS doesn't fire beforeinstallprompt)
-    if ('navigator' in window && 'standalone' in (window.navigator as any)) {
-      const isInstalled = (window.navigator as any).standalone === true
+    // iOS Safari exposes the non-standard navigator.standalone flag
+    const iosNavigator = window.navigator as Navigator & { standalone?: boolean }
+    if ('navigator' in window && 'standalone' in iosNavigator) {
+      const isInstalled = iosNavigator.standalone === true
       if (!isInstalled) {
         // For iOS, show a simpler message
         setTimeout(() => {

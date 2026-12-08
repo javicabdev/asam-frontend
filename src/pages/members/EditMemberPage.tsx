@@ -15,6 +15,7 @@ import {
 } from '@mui/material'
 import { NavigateNext } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
+import type { GraphQLFormattedError } from 'graphql'
 import { useAuthStore } from '@/stores/authStore'
 
 import { MemberForm } from '@/features/members/components/MemberForm'
@@ -22,6 +23,7 @@ import { EditableFamilyMembers } from '@/features/members/components'
 import { UPDATE_MEMBER_MUTATION } from '@/features/members/api/mutations'
 import {
   GetMemberDocument,
+  type DocumentType,
 } from '@/graphql/generated/operations'
 import { MembershipType } from '@/features/members/types'
 import { useFamilyData } from '@/features/members/hooks'
@@ -94,7 +96,7 @@ export const EditMemberPage: React.FC = () => {
   }, [member, family, familiares])
 
   // Helper to extract field errors
-  const extractFieldErrors = (graphQLError: any): Array<{field: string, message: string}> => {
+  const extractFieldErrors = (graphQLError: GraphQLFormattedError): Array<{field: string, message: string}> => {
     if (graphQLError.extensions?.fields) {
       const fields = graphQLError.extensions.fields as Record<string, string>
       return Object.entries(fields).map(([field, message]) => ({
@@ -141,7 +143,7 @@ export const EditMemberPage: React.FC = () => {
         provincia: data.provincia,
         pais: data.pais || 'España',
         correo_electronico: data.correo_electronico || null,
-        document_type: data.document_type as any,
+        document_type: data.document_type as DocumentType | null | undefined,
         documento_identidad: data.documento_identidad || null,
         profesion: data.profesion || null,
         observaciones: data.observaciones || null,
@@ -161,7 +163,7 @@ export const EditMemberPage: React.FC = () => {
       // Check for GraphQL errors
       // Network errors still go to the catch block
       if (result.error && !CombinedGraphQLErrors.is(result.error)) {
-        throw result.error
+        throw result.error as Error
       }
       const resultErrors = getGraphQLErrors(result.error)
 

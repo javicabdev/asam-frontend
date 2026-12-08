@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react'
 import { useMemo } from 'react'
 import {
   ListPaymentsDocument,
+  type PaymentFilter,
 } from '@/graphql/generated/operations'
 import { useAuthStore } from '@/stores/authStore'
 import type { PaymentFiltersState, PaymentListItem } from '../types'
@@ -18,7 +19,7 @@ export const usePayments = (filters: PaymentFiltersState) => {
 
   // Build GraphQL variables from filters
   const variables = useMemo(() => {
-    const filter: Record<string, any> = {
+    const filter: PaymentFilter = {
       pagination: {
         page: filters.page,
         pageSize: filters.pageSize,

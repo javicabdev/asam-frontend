@@ -112,7 +112,7 @@ export const MainLayout: React.FC = () => {
   // Drawer collapsed state with localStorage persistence
   const [collapsed, setCollapsed] = useState(() => {
     const saved = localStorage.getItem('drawer-collapsed')
-    return saved ? JSON.parse(saved) : false
+    return saved ? (JSON.parse(saved) as boolean) : false
   })
 
   // Persist collapsed state to localStorage

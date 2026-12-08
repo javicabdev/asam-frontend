@@ -95,7 +95,7 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
     apellidos: member.apellidos,
     fecha_nacimiento: formatDateToRFC3339(member.fecha_nacimiento),
     dni_nie: member.dni_nie || null,
-    document_type: (member.tipo_documento as any) || null,
+    document_type: member.tipo_documento || null,
     correo_electronico: member.correo_electronico || null,
     parentesco: member.parentesco || Parentesco.HIJO,
   })

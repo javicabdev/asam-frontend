@@ -3,13 +3,15 @@ import { useState, useMemo } from 'react'
 import {
   GetDelinquentReportDocument,
 } from '@/graphql/generated/operations'
-import type { DelinquentReportInput, SortBy, DelinquentSummary } from '../types'
+import type { Debtor, DelinquentReportInput, SortBy, DelinquentSummary } from '../types'
 
 /**
  * Recalcula el summary basándose en los deudores filtrados
  * Esto asegura que las estadísticas coincidan con lo que se muestra en la tabla
  */
-function calculateSummaryFromDebtors(debtors: any[]): DelinquentSummary {
+function calculateSummaryFromDebtors(
+  debtors: ReadonlyArray<Pick<Debtor, 'type' | 'totalDebt' | 'oldestDebtDays'>>
+): DelinquentSummary {
   const totalDebtors = debtors.length
   const individualDebtors = debtors.filter(d => d.type === 'INDIVIDUAL').length
   const familyDebtors = debtors.filter(d => d.type === 'FAMILY').length

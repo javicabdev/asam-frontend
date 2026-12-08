@@ -4,6 +4,7 @@ import {
   DataGrid,
   GridColDef,
   GridPaginationModel,
+  GridRowParams,
   GridSortModel,
   GridToolbarContainer,
   GridToolbarDensitySelector,
@@ -198,7 +199,7 @@ export function PaymentsTable({
       headerAlign: 'right',
       renderCell: (params) => (
         <Box sx={{ fontWeight: 600, color: theme.palette.success.main }}>
-          {formatCurrency(params.value)}
+          {formatCurrency(params.row.amount)}
         </Box>
       ),
     },
@@ -217,7 +218,7 @@ export function PaymentsTable({
       headerName: t('table.status'),
       width: 130,
       sortable: true,
-      renderCell: (params) => <PaymentStatusChip status={params.value} />,
+      renderCell: (params) => <PaymentStatusChip status={params.row.status} />,
     },
     {
       field: 'actions',
@@ -325,7 +326,7 @@ export function PaymentsTable({
   }
 
   // Handle row click
-  const handleRowClick = (params: any) => {
+  const handleRowClick = (params: GridRowParams<PaymentListItem>) => {
     onRowClick?.(params.row)
   }
 

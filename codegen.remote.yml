@@ -1,0 +1,39 @@
+overwrite: true
+schema:
+  # Esquema SDL publicado en la rama main del backend (no requiere backend local)
+  - https://raw.githubusercontent.com/javicabdev/asam-backend/main/internal/adapters/gql/schema/schema.graphql
+documents:
+  # Solo buscar en archivos .graphql para evitar duplicados
+  - src/graphql/operations/**/*.graphql
+  - src/graphql/fragments/**/*.graphql
+generates:
+  # Generar tipos del schema
+  src/graphql/generated/schema.ts:
+    plugins:
+      - typescript
+    config:
+      enumsAsTypes: true
+      scalars:
+        Time: string
+        JWT: string
+        ID: string
+  
+  # Generar tipos de operaciones y documentos tipados (TypedDocumentNode) para useQuery/useMutation de Apollo
+  # typescript-operations v7 ya no genera los tipos objeto del schema (Member, Family...):
+  # se reexportan desde schema.ts; los Input/Enum locales tienen prioridad sobre el export *.
+  src/graphql/generated/operations.ts:
+    plugins:
+      - add:
+          content: "export * from './schema'"
+      - typescript-operations
+      - typed-document-node
+    config:
+      scalars:
+        Time: string
+        JWT: string
+        ID: string
+  
+  # Generar archivo de introspección para herramientas
+  src/graphql/schema.json:
+    plugins:
+      - introspection

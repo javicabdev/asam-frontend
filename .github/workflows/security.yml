@@ -59,6 +59,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run unit tests
+        run: npx vitest run
+
       - name: Build production
         run: npm run build:nobackend
         env:
@@ -85,4 +88,5 @@ jobs:
           echo "✅ npm audit: Dependency vulnerabilities checked" >> $GITHUB_STEP_SUMMARY
           echo "✅ ESLint: Code security rules validated" >> $GITHUB_STEP_SUMMARY
           echo "✅ TypeScript: Type safety verified" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Tests: Vitest unit tests passed" >> $GITHUB_STEP_SUMMARY
           echo "✅ Build: Production build successful" >> $GITHUB_STEP_SUMMARY

@@ -1,190 +1,173 @@
-import React, { useEffect, useState } from 'react'
-import { Alert, AlertTitle, Button, Snackbar, IconButton, Box } from '@mui/material'
-import {
-  Close as CloseIcon,
-  GetApp as InstallIcon,
-  PhoneIphone as PhoneIcon,
-} from '@mui/icons-material'
+import React, { useState, useEffect } from 'react'
+import { Alert, Button, IconButton, Collapse, Box } from '@mui/material'
+import { Close as CloseIcon, GetApp as InstallIcon } from '@mui/icons-material'
+import { useTranslation } from 'react-i18next'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-declare global {
-  interface WindowEventMap {
-    beforeinstallprompt: BeforeInstallPromptEvent
-    appinstalled: Event
-  }
-}
-
+/**
+ * Component that shows a discreet banner prompting users to install the PWA
+ * Only shows if:
+ * - App is not already installed
+ * - Browser supports PWA installation
+ * - User hasn't dismissed it permanently
+ */
 export const InstallPrompt: React.FC = () => {
+  const { t } = useTranslation('common')
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [showPrompt, setShowPrompt] = useState(false)
-  const [isInstalled, setIsInstalled] = useState(
-    () => window.matchMedia('(display-mode: standalone)').matches
-  )
-  const [showIOSInstructions, setShowIOSInstructions] = useState(false)
 
   useEffect(() => {
-    // Nothing to offer when the app already runs installed (standalone)
-    if (isInstalled) {
+    // Check if user has dismissed the prompt permanently
+    const dismissed = localStorage.getItem('pwa-install-dismissed')
+    if (dismissed === 'true') {
       return
     }
 
-    // Check if it's iOS
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-
-    // Check if user has dismissed the prompt before
-    const promptDismissed = localStorage.getItem('pwa-prompt-dismissed')
-    const dismissedDate = promptDismissed ? new Date(promptDismissed) : null
-    const daysSinceDismissed = dismissedDate
-      ? (Date.now() - dismissedDate.getTime()) / (1000 * 60 * 60 * 24)
-      : Infinity
-
-    // Show prompt again after 30 days
-    if (promptDismissed && daysSinceDismissed < 30) {
-      return
+    // Check if app is already installed
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      return // App is already installed
     }
 
-    const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
-      // Prevent the mini-infobar from appearing on mobile
+    // Listen for beforeinstallprompt event
+    const handleBeforeInstallPrompt = (e: Event) => {
+      // Prevent the default mini-infobar from appearing
       e.preventDefault()
-      // Stash the event so it can be triggered later
-      setDeferredPrompt(e)
-      // Show our custom prompt after a delay
-      setTimeout(() => setShowPrompt(true), 2000)
-    }
 
-    const handleAppInstalled = () => {
-      console.log('PWA was installed')
-      setIsInstalled(true)
-      setShowPrompt(false)
-      setDeferredPrompt(null)
-    }
+      // Store the event for later use
+      setDeferredPrompt(e as BeforeInstallPromptEvent)
 
-    // Listen for install prompt
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-    window.addEventListener('appinstalled', handleAppInstalled)
-
-    // For iOS, show instructions after a delay
-    if (isIOS && !isInstalled) {
+      // Show our custom install prompt after a short delay
       setTimeout(() => {
-        setShowIOSInstructions(true)
-      }, 5000)
+        setShowPrompt(true)
+      }, 3000) // Wait 3 seconds before showing
+    }
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+
+    // Check if already installed (iOS doesn't fire beforeinstallprompt)
+    // iOS Safari exposes the non-standard navigator.standalone flag
+    const iosNavigator = window.navigator as Navigator & { standalone?: boolean }
+    if ('navigator' in window && 'standalone' in iosNavigator) {
+      const isInstalled = iosNavigator.standalone === true
+      if (!isInstalled) {
+        // For iOS, show a simpler message
+        setTimeout(() => {
+          setShowPrompt(true)
+        }, 3000)
+      }
     }
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-      window.removeEventListener('appinstalled', handleAppInstalled)
     }
-  }, [isInstalled])
+  }, [])
 
   const handleInstallClick = async () => {
-    if (!deferredPrompt) return
+    if (!deferredPrompt) {
+      // For browsers that don't support the API (like iOS Safari)
+      // Just close the prompt as we can't trigger installation
+      setShowPrompt(false)
+      return
+    }
 
     // Show the install prompt
-    void deferredPrompt.prompt()
+    await deferredPrompt.prompt()
 
-    // Wait for the user to respond to the prompt
+    // Wait for the user's response
     const { outcome } = await deferredPrompt.userChoice
-
-    console.log(`User response to the install prompt: ${outcome}`)
 
     if (outcome === 'accepted') {
       console.log('User accepted the install prompt')
     } else {
       console.log('User dismissed the install prompt')
-      // Save dismissal date
-      localStorage.setItem('pwa-prompt-dismissed', new Date().toISOString())
     }
 
-    // Clear the deferred prompt
+    // Clear the deferredPrompt for next time
     setDeferredPrompt(null)
     setShowPrompt(false)
   }
 
-  const handleClose = () => {
+  const handleDismiss = () => {
     setShowPrompt(false)
-    setShowIOSInstructions(false)
-    // Save dismissal date
-    localStorage.setItem('pwa-prompt-dismissed', new Date().toISOString())
   }
 
-  // Don't show anything if already installed
-  if (isInstalled) {
+  const handleDismissForever = () => {
+    localStorage.setItem('pwa-install-dismissed', 'true')
+    setShowPrompt(false)
+  }
+
+  if (!showPrompt) {
     return null
   }
 
-  // iOS Instructions
-  if (showIOSInstructions) {
-    return (
-      <Snackbar
-        open={showIOSInstructions}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        sx={{ mb: 2 }}
+  return (
+    <Collapse in={showPrompt}>
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: { xs: 0, sm: 16 },
+          left: { xs: 0, sm: 16 },
+          right: { xs: 0, sm: 'auto' },
+          zIndex: 1300,
+          maxWidth: { xs: '100%', sm: 400 },
+          boxShadow: { xs: 0, sm: 3 },
+        }}
       >
         <Alert
           severity="info"
+          icon={<InstallIcon />}
           action={
-            <IconButton size="small" aria-label="close" color="inherit" onClick={handleClose}>
-              <CloseIcon fontSize="small" />
-            </IconButton>
-          }
-          sx={{ width: '100%', maxWidth: 400 }}
-        >
-          <AlertTitle>Instala la app de ASAM</AlertTitle>
-          <Box sx={{ fontSize: '0.875rem' }}>
-            <ol style={{ paddingLeft: 20, margin: '8px 0' }}>
-              <li>
-                Toca el botón compartir <span style={{ fontFamily: 'Arial' }}>⎘</span>
-              </li>
-              <li>Selecciona &ldquo;Añadir a pantalla de inicio&rdquo;</li>
-              <li>Toca &ldquo;Añadir&rdquo;</li>
-            </ol>
-          </Box>
-        </Alert>
-      </Snackbar>
-    )
-  }
-
-  // Android/Desktop prompt
-  if (showPrompt && deferredPrompt) {
-    return (
-      <Snackbar
-        open={showPrompt}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        sx={{ mb: 2 }}
-      >
-        <Alert
-          severity="info"
-          icon={<PhoneIcon />}
-          action={
-            <Box sx={{ display: 'flex', gap: 1 }}>
+            <>
               <Button
+                color="inherit"
+                size="small"
+                onClick={() => void handleInstallClick()}
+                sx={{ fontWeight: 600 }}
+              >
+                {t('pwa.install')}
+              </Button>
+              <IconButton
                 size="small"
                 color="inherit"
-                startIcon={<InstallIcon />}
-                onClick={() => void handleInstallClick()}
-                sx={{ whiteSpace: 'nowrap' }}
+                onClick={handleDismiss}
+                aria-label={t('pwa.close')}
               >
-                Instalar
-              </Button>
-              <IconButton size="small" aria-label="close" color="inherit" onClick={handleClose}>
                 <CloseIcon fontSize="small" />
               </IconButton>
-            </Box>
+            </>
           }
-          sx={{ width: '100%', maxWidth: 500 }}
+          sx={{
+            borderRadius: { xs: 0, sm: 1 },
+            '& .MuiAlert-message': {
+              width: '100%',
+            },
+          }}
         >
-          <AlertTitle>Instala la aplicación de ASAM</AlertTitle>
-          Accede rápidamente desde tu pantalla de inicio, funciona sin conexión
+          <Box>
+            <strong>{t('pwa.installTitle')}</strong>
+            <br />
+            <Box component="span" sx={{ fontSize: '0.875rem' }}>
+              {t('pwa.installMessage')}
+            </Box>
+          </Box>
+          <Button
+            size="small"
+            onClick={handleDismissForever}
+            sx={{
+              mt: 1,
+              textTransform: 'none',
+              fontSize: '0.75rem',
+              color: 'text.secondary',
+            }}
+          >
+            {t('pwa.dontShowAgain')}
+          </Button>
         </Alert>
-      </Snackbar>
-    )
-  }
-
-  return null
+      </Box>
+    </Collapse>
+  )
 }
-
-export default InstallPrompt

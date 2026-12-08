@@ -216,6 +216,16 @@ VITE_APP_NAME=ASAM
 VITE_APP_VERSION=0.1.0
 ```
 
+## 🧬 Generación de tipos GraphQL
+
+Los tipos y documentos tipados (`src/graphql/generated/`) y `src/graphql/schema.json` se generan con graphql-codegen:
+
+| Script | Origen del esquema |
+| --- | --- |
+| `npm run codegen` | Backend local en `http://localhost:8080/graphql` |
+| `npm run codegen:remote` | `schema.graphql` de la rama `main` de asam-backend en GitHub (no requiere backend local) |
+| `npm run codegen:local` | `src/graphql/schema.json` ya versionado (solo regenera operaciones) |
+
 ## 📱 PWA Features
 
 ### ✅ Implementado

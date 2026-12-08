@@ -1,12 +1,4 @@
-// Re-export payment mutations from generated operations
-export {
-  useRegisterPaymentMutation,
-  useUpdatePaymentMutation,
-  useConfirmPaymentMutation,
-  useCancelPaymentMutation,
-} from '@/graphql/generated/operations'
-
-// Export mutation documents for direct use if needed
+// Typed documents for useMutation
 export {
   RegisterPaymentDocument,
   UpdatePaymentDocument,

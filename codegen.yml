@@ -17,7 +17,7 @@ generates:
         JWT: string
         ID: string
   
-  # Generar tipos de operaciones y hooks
+  # Generar tipos de operaciones y documentos tipados (TypedDocumentNode) para useQuery/useMutation de Apollo
   # typescript-operations v7 ya no genera los tipos objeto del schema (Member, Family...):
   # se reexportan desde schema.ts; los Input/Enum locales tienen prioridad sobre el export *.
   src/graphql/generated/operations.ts:
@@ -25,11 +25,8 @@ generates:
       - add:
           content: "export * from './schema'"
       - typescript-operations
-      - typescript-react-apollo
+      - typed-document-node
     config:
-      withHooks: true
-      withComponent: false
-      withHOC: false
       scalars:
         Time: string
         JWT: string

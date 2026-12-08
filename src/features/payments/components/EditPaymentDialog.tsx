@@ -20,7 +20,8 @@ import { Edit as EditIcon, Close as CloseIcon } from '@mui/icons-material'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
 
-import { useUpdatePaymentMutation } from '../api/mutations'
+import { useMutation } from '@apollo/client'
+import { UpdatePaymentDocument } from '../api/mutations'
 import type { PaymentListItem } from '../types'
 
 interface EditPaymentDialogProps {
@@ -42,7 +43,7 @@ export const EditPaymentDialog: React.FC<EditPaymentDialogProps> = ({
 }) => {
   const { t } = useTranslation('payments')
   const { enqueueSnackbar } = useSnackbar()
-  const [updatePaymentMutation, { loading, error }] = useUpdatePaymentMutation()
+  const [updatePaymentMutation, { loading, error }] = useMutation(UpdatePaymentDocument)
 
   // Form state
   const [paymentMethod, setPaymentMethod] = useState<string>('CASH')

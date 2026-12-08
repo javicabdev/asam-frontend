@@ -1,5 +1,9 @@
+import { useQuery } from '@apollo/client'
 import { useState, useEffect } from 'react'
-import { useSearchMembersQuery, useListFamiliesQuery } from '@/graphql/generated/operations'
+import {
+  ListFamiliesDocument,
+  SearchMembersDocument,
+} from '@/graphql/generated/operations'
 import type { 
   SearchMembersQuery,
   ListFamiliesQuery 
@@ -65,7 +69,7 @@ export function useSearchMemberOrFamily(searchTerm: string): UseSearchMemberOrFa
     data: membersData,
     loading: membersLoading,
     error: membersError,
-  } = useSearchMembersQuery({
+  } = useQuery(SearchMembersDocument, {
     variables: { criteria: debouncedSearch },
     skip: !debouncedSearch || debouncedSearch.length < 2,
   })
@@ -75,7 +79,7 @@ export function useSearchMemberOrFamily(searchTerm: string): UseSearchMemberOrFa
     data: familiesData,
     loading: familiesLoading,
     error: familiesError,
-  } = useListFamiliesQuery({
+  } = useQuery(ListFamiliesDocument, {
     variables: {
       filter: {
         search_term: debouncedSearch,

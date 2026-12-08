@@ -22,7 +22,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { MemberForm } from '@/features/members/components/MemberForm'
 import { CREATE_MEMBER_MUTATION, SEARCH_MEMBERS_QUERY } from '@/features/members/api/queries'
 import { CREATE_FAMILY_MUTATION } from '@/features/members/api/mutations'
-import { MembershipType } from '@/features/members/types'
+import { MembershipType, Parentesco } from '@/features/members/types'
 import type {
   CreateMemberMutation,
   CreateMemberMutationVariables,
@@ -72,7 +72,7 @@ interface MemberFormSubmitData {
     tipo_documento?: string
     dni_nie?: string
     correo_electronico?: string
-    parentesco?: string
+    parentesco?: Parentesco
     telefonos?: Array<{ numero_telefono: string }>
   }>
 }
@@ -267,7 +267,7 @@ export const NewMemberPage: React.FC = () => {
           dni_nie: fm.dni_nie || null,
           document_type: (fm.tipo_documento as any) || null,
           correo_electronico: fm.correo_electronico || null,
-          parentesco: fm.parentesco || 'HIJO',
+          parentesco: fm.parentesco || Parentesco.HIJO,
           telefonos: fm.telefonos || [],
         })),
 

@@ -1,5 +1,8 @@
+import { useQuery } from '@apollo/client'
 import { useMemo } from 'react'
-import { useListPaymentsQuery } from '@/graphql/generated/operations'
+import {
+  ListPaymentsDocument,
+} from '@/graphql/generated/operations'
 import { useAuthStore } from '@/stores/authStore'
 import type { PaymentFiltersState, PaymentListItem } from '../types'
 
@@ -58,7 +61,7 @@ export const usePayments = (filters: PaymentFiltersState) => {
   }, [filters, isAdmin, userMemberId])
 
   // Fetch payments from API
-  const { data, loading, error, refetch } = useListPaymentsQuery({
+  const { data, loading, error, refetch } = useQuery(ListPaymentsDocument, {
     variables,
     fetchPolicy: 'network-only', // Always fetch fresh data
   })

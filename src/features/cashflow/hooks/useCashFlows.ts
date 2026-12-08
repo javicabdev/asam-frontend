@@ -1,4 +1,7 @@
-import { useGetCashFlowsQuery } from '@/graphql/generated/operations'
+import { useQuery } from '@apollo/client'
+import {
+  GetCashFlowsDocument,
+} from '@/graphql/generated/operations'
 import { CashFlowFilters, CashFlowTransaction, MemberRef } from '../types'
 
 interface UseCashFlowsResult {
@@ -16,7 +19,7 @@ export const useCashFlows = (
   // Filtros efectivos (la seguridad por rol se maneja en el backend)
   const effectiveFilters = filters
 
-  const { data, loading, error, refetch } = useGetCashFlowsQuery({
+  const { data, loading, error, refetch } = useQuery(GetCashFlowsDocument, {
     variables: {
       filter: {
         start_date: effectiveFilters.startDate || undefined,

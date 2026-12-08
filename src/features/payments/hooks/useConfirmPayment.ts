@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
-import { useConfirmPaymentMutation, type ConfirmPaymentMutation } from '../api/mutations'
+import { useMutation } from '@apollo/client'
+import { ConfirmPaymentDocument, type ConfirmPaymentMutation } from '../api/mutations'
 import type { ApolloError } from '@apollo/client'
 
 type ConfirmedPayment = ConfirmPaymentMutation['confirmPayment']
@@ -41,7 +42,7 @@ interface UseConfirmPaymentResult {
  * ```
  */
 export function useConfirmPayment(): UseConfirmPaymentResult {
-  const [confirmPaymentMutation, { loading, error }] = useConfirmPaymentMutation()
+  const [confirmPaymentMutation, { loading, error }] = useMutation(ConfirmPaymentDocument)
 
   /**
    * Confirm a payment by ID

@@ -1,5 +1,8 @@
+import { useQuery } from '@apollo/client'
 import { useState, useMemo } from 'react'
-import { useGetDelinquentReportQuery } from '@/graphql/generated/operations'
+import {
+  GetDelinquentReportDocument,
+} from '@/graphql/generated/operations'
 import type { DelinquentReportInput, SortBy, DelinquentSummary } from '../types'
 
 /**
@@ -47,7 +50,7 @@ export function useDelinquentReport() {
     },
   })
 
-  const { data, loading, error, refetch } = useGetDelinquentReportQuery({
+  const { data, loading, error, refetch } = useQuery(GetDelinquentReportDocument, {
     variables: { input: filters },
     fetchPolicy: 'network-only', // Siempre traer datos frescos
     notifyOnNetworkStatusChange: true,

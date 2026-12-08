@@ -121,7 +121,7 @@ export interface FamilyMember {
   tipo_documento?: DocumentType
   dni_nie?: string
   correo_electronico?: string
-  parentesco?: string
+  parentesco?: Parentesco
   telefonos?: Telephone[]
 }
 
@@ -165,6 +165,6 @@ export interface FamiliarInput {
   tipo_documento?: DocumentType
   dni_nie?: string
   correo_electronico?: string
-  parentesco: string
+  parentesco: Parentesco
   telefonos?: TelephoneInput[]
 }

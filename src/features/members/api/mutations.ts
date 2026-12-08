@@ -2,8 +2,6 @@ import { gql } from '@apollo/client'
 
 // Re-export member mutations from generated operations
 export {
-  useUpdateMemberMutation,
-  useDeleteMemberMutation,
   UpdateMemberDocument as UPDATE_MEMBER_MUTATION,
   DeleteMemberDocument as DELETE_MEMBER_MUTATION,
 } from '@/graphql/generated/operations'

@@ -1,5 +1,8 @@
+import { useMutation } from '@apollo/client'
 import { useState, useCallback } from 'react'
-import { useGenerateAnnualFeesMutation } from '@/graphql/generated/operations'
+import {
+  GenerateAnnualFeesDocument,
+} from '@/graphql/generated/operations'
 import { LIST_ANNUAL_FEES_QUERY } from '../api/queries'
 import { amountsChanged } from '../utils/generationOptions'
 import type {
@@ -26,7 +29,7 @@ export const useFeeGeneration = () => {
   })
 
   // Mutation for generating annual fees
-  const [generateFeesMutation, { loading: generating }] = useGenerateAnnualFeesMutation({
+  const [generateFeesMutation, { loading: generating }] = useMutation(GenerateAnnualFeesDocument, {
     refetchQueries: [{ query: LIST_ANNUAL_FEES_QUERY }],
     awaitRefetchQueries: true,
     onCompleted: (data) => {

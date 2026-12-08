@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as Yup from 'yup'
-import { MembershipType, DocumentType } from '../types'
+import { MembershipType, DocumentType, Parentesco } from '../types'
 import { FamilyMembersList } from './FamilyMembersList'
 import { TelephoneInput } from './TelephoneInput'
 import { EMAIL_REGEX, normalizeDocument } from '@/utils/validation'
@@ -41,7 +41,7 @@ interface FamilyMember {
   fecha_nacimiento?: string | null
   dni_nie?: string
   correo_electronico?: string
-  parentesco?: string
+  parentesco?: Parentesco
 }
 
 // Tipo para los datos del formulario

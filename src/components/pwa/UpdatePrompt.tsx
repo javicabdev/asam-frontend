@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Alert, Button, IconButton, Snackbar } from '@mui/material'
-import { Close as CloseIcon } from '@mui/icons-material'
+import { Close as CloseIcon, SystemUpdateAlt as UpdateIcon } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
 import { useServiceWorkerUpdate } from '@/hooks/useServiceWorkerUpdate'
 
@@ -22,6 +22,7 @@ export const UpdatePrompt: React.FC = () => {
     <Snackbar open={needRefresh} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
       <Alert
         severity="info"
+        icon={<UpdateIcon fontSize="inherit" />}
         variant="filled"
         sx={{ width: '100%', alignItems: 'center' }}
         action={

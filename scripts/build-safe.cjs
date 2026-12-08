@@ -29,7 +29,7 @@ try {
 // Compilar TypeScript
 console.log('🔧 Compiling TypeScript...');
 try {
-  execSync('tsc', { stdio: 'inherit' });
+  execSync('npm run tsc', { stdio: 'inherit' });
   console.log('✅ TypeScript compilation successful\n');
 } catch (error) {
   console.error('❌ TypeScript compilation failed');

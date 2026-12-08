@@ -14,7 +14,7 @@ console.log('🔍 Starting code quality checks...\n');
 // 1. Type checking
 console.log('📝 Type checking with TypeScript...');
 try {
-  execSync('tsc --noEmit', { stdio: 'inherit' });
+  execSync('npm run type-check', { stdio: 'inherit' });
   console.log('✅ TypeScript: No errors\n');
 } catch (error) {
   console.error('❌ TypeScript: Found errors\n');

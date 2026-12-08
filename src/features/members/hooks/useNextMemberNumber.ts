@@ -1,7 +1,5 @@
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import {
-  GetNextMemberNumberQuery,
-  GetNextMemberNumberQueryVariables,
   GetNextMemberNumberDocument
 } from '@/graphql/generated/operations'
 
@@ -26,10 +24,7 @@ export function useNextMemberNumber({
   isFamily,
   skip = false,
 }: UseNextMemberNumberOptions): UseNextMemberNumberResult {
-  const { data, loading, error, refetch } = useQuery<
-    GetNextMemberNumberQuery,
-    GetNextMemberNumberQueryVariables
-  >(GetNextMemberNumberDocument, {
+  const { data, loading, error, refetch } = useQuery(GetNextMemberNumberDocument, {
     variables: { isFamily },
     skip,
     // Don't cache this query as we always want fresh data

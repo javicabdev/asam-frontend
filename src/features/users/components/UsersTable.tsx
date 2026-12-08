@@ -31,7 +31,8 @@ import {
   PersonOff as PersonOffIcon,
   PersonAddAlt as PersonAddAltIcon,
 } from '@mui/icons-material'
-import { useQuery, useMutation } from '@apollo/client'
+import type { TypedDocumentNode } from '@apollo/client'
+import { useQuery, useMutation } from '@apollo/client/react'
 import { LIST_USERS, DELETE_USER, UPDATE_USER } from '../api/userQueries'
 import { useAuthStore } from '@/stores/authStore'
 import type { User, UserRole } from '@/graphql/generated/operations'
@@ -62,6 +63,13 @@ interface DeleteUserResponse {
     error?: string | null
   }
 }
+
+const listUsersQuery: TypedDocumentNode<ListUsersResponse> = LIST_USERS
+const deleteUserMutation: TypedDocumentNode<DeleteUserResponse, { id: string }> = DELETE_USER
+const updateUserMutation: TypedDocumentNode<
+  { updateUser: { isActive: boolean } },
+  { input: { id: string; isActive: boolean } }
+> = UPDATE_USER
 
 interface CustomToolbarProps {
   onAddUser?: () => void
@@ -108,7 +116,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
 
   // Query for users with server-side pagination
   // Note: Getting all users since backend doesn't support role filtering yet
-  const { data, loading, error, refetch } = useQuery<ListUsersResponse>(LIST_USERS, {
+  const { data, loading, error, refetch } = useQuery(listUsersQuery, {
     variables: {
       page: 1,
       pageSize: 1000, // Get all users to filter client-side by role
@@ -123,7 +131,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   }, [onRefetchReady, refetch])
 
   // Delete mutation
-  const [deleteUser, { loading: deleteLoading }] = useMutation<DeleteUserResponse>(DELETE_USER, {
+  const [deleteUser, { loading: deleteLoading }] = useMutation(deleteUserMutation, {
     onCompleted: (data) => {
       if (data.deleteUser.success) {
         enqueueSnackbar(
@@ -148,7 +156,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   })
 
   // Toggle active status mutation
-  const [toggleUserStatus, { loading: toggleLoading }] = useMutation(UPDATE_USER, {
+  const [toggleUserStatus, { loading: toggleLoading }] = useMutation(updateUserMutation, {
     onCompleted: (data) => {
       const isActive = data.updateUser.isActive
       enqueueSnackbar(

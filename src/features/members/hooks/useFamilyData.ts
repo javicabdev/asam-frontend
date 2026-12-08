@@ -1,8 +1,8 @@
-import { useQuery, ApolloError } from '@apollo/client'
+import type { ErrorLike } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import { GetFamilyByOriginMemberDocument } from '@/graphql/generated/operations'
 import type {
   GetFamilyByOriginMemberQuery,
-  GetFamilyByOriginMemberQueryVariables,
 } from '@/graphql/generated/operations'
 import { MembershipType } from '../types'
 
@@ -13,7 +13,7 @@ interface UseFamilyDataResult {
   family: FamilyData | null
   familiares: Familiar[]
   loading: boolean
-  error: ApolloError | undefined
+  error: ErrorLike | undefined
 }
 
 /**
@@ -28,10 +28,7 @@ export function useFamilyData(
   memberId: string,
   membershipType: MembershipType
 ): UseFamilyDataResult {
-  const { data, loading, error } = useQuery<
-    GetFamilyByOriginMemberQuery,
-    GetFamilyByOriginMemberQueryVariables
-  >(GetFamilyByOriginMemberDocument, {
+  const { data, loading, error } = useQuery(GetFamilyByOriginMemberDocument, {
     variables: { memberId },
     skip: membershipType !== MembershipType.FAMILY || !memberId,
     fetchPolicy: 'cache-and-network',

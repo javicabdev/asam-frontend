@@ -51,7 +51,7 @@
     "check:all": "npm run lint && npm run check:circular && npm run build:safe"
   },
   "dependencies": {
-    "@apollo/client": "^3.14.1",
+    "@apollo/client": "^4.3.9",
     "@emotion/react": "^11.11.3",
     "@emotion/styled": "^11.11.0",
     "@graphql-typed-document-node/core": "^3.2.0",
@@ -74,6 +74,7 @@
     "react-i18next": "^18.0.3",
     "react-router": "^8.5.3",
     "recharts": "^3.11.3",
+    "rxjs": "^7.8.2",
     "workbox-window": "^7.4.1",
     "yup": "^1.7.1",
     "zustand": "^5.1.0"

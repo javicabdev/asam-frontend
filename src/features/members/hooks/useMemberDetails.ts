@@ -1,15 +1,15 @@
-import { useQuery, ApolloError, ApolloQueryResult } from '@apollo/client'
+import { CombinedGraphQLErrors, type ErrorLike } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import { useParams, useNavigate } from 'react-router'
 import { useEffect } from 'react'
 import { GET_MEMBER_QUERY } from '../api/queries'
-import { GetMemberQuery, GetMemberQueryVariables } from '@/graphql/generated/operations'
 import { Member } from '../types'
 
 interface UseMemberDetailsResult {
   member: Member | null
   loading: boolean
-  error: ApolloError | undefined
-  refetch: () => Promise<ApolloQueryResult<GetMemberQuery>>
+  error: ErrorLike | undefined
+  refetch: () => Promise<unknown>
   memberId: string | undefined
 }
 
@@ -17,7 +17,7 @@ export function useMemberDetails(): UseMemberDetailsResult {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
 
-  const { data, loading, error, refetch } = useQuery<GetMemberQuery, GetMemberQueryVariables>(
+  const { data, loading, error, refetch } = useQuery(
     GET_MEMBER_QUERY,
     {
       variables: { id: id || '' },
@@ -28,7 +28,10 @@ export function useMemberDetails(): UseMemberDetailsResult {
 
   // Handle NOT_FOUND errors
   useEffect(() => {
-    if (error?.graphQLErrors.some((e) => e.extensions?.code === 'NOT_FOUND')) {
+    if (
+      CombinedGraphQLErrors.is(error) &&
+      error.errors.some((e) => e.extensions?.code === 'NOT_FOUND')
+    ) {
       void navigate('/members', { replace: true })
     }
   }, [error, navigate])

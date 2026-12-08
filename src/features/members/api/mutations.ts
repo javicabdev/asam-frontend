@@ -1,4 +1,8 @@
-import { gql } from '@apollo/client'
+import { gql, type TypedDocumentNode } from '@apollo/client'
+import type {
+  CreateFamilyMutation,
+  CreateFamilyMutationVariables,
+} from '@/graphql/generated/operations'
 
 // Re-export member mutations from generated operations
 export {
@@ -27,7 +31,10 @@ export type {
   DeleteMemberMutationVariables,
 } from '@/graphql/generated/operations'
 
-export const CREATE_FAMILY_MUTATION = gql`
+export const CREATE_FAMILY_MUTATION: TypedDocumentNode<
+  CreateFamilyMutation,
+  CreateFamilyMutationVariables
+> = gql`
   mutation CreateFamily($input: CreateFamilyInput!) {
     createFamily(input: $input) {
       id

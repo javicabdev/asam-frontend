@@ -1,8 +1,6 @@
 import { useState, useCallback, useRef } from 'react'
-import { useLazyQuery } from '@apollo/client'
+import { useLazyQuery } from '@apollo/client/react'
 import { 
-  ValidateDocumentQuery,
-  ValidateDocumentQueryVariables,
   ValidateDocumentDocument 
 } from '@/graphql/generated/operations'
 
@@ -32,7 +30,7 @@ export function useDocumentValidation(): UseDocumentValidationResult {
   // Use a ref to store the timeout for debouncing
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  const [checkDocument] = useLazyQuery<ValidateDocumentQuery, ValidateDocumentQueryVariables>(
+  const [checkDocument] = useLazyQuery(
     ValidateDocumentDocument,
     {
       fetchPolicy: 'no-cache',

@@ -13,7 +13,9 @@ import {
   SendVerificationEmailDocument,
   VerifyEmailDocument,
 } from '@/graphql/generated/operations'
-import { ApolloError, useLazyQuery, useMutation } from '@apollo/client'
+import { CombinedGraphQLErrors } from '@apollo/client'
+import { getGraphQLErrors } from '@/lib/apollo/errors'
+import { useLazyQuery, useMutation } from '@apollo/client/react'
 
 interface GraphQLErrorExtensions {
   code?: string
@@ -66,7 +68,7 @@ export const useAuth = () => {
       console.error('GetCurrentUser error:', userError)
       
       // Verificar si es un error de autenticación real
-      const isAuthError = userError.graphQLErrors?.some(
+      const isAuthError = getGraphQLErrors(userError).some(
         (e) => {
           const extensions = e.extensions as GraphQLErrorExtensions | undefined
           return extensions?.code === 'UNAUTHENTICATED' || e.message.includes('UNAUTHORIZED')
@@ -233,7 +235,9 @@ export const useAuth = () => {
           await new Promise((resolve) => setTimeout(resolve, 500))
         }
 
-        const { data, errors } = await sendVerificationEmail({
+        const { data, error } = await sendVerificationEmail({
+          // Inspect GraphQL errors here instead of throwing, so auth errors can be retried
+          errorPolicy: 'all',
           context: {
             // Add a timestamp to prevent caching
             fetchOptions: {
@@ -244,8 +248,14 @@ export const useAuth = () => {
           },
         })
 
+        // Network errors still go to the catch block, as in Apollo Client 3
+        if (error && !CombinedGraphQLErrors.is(error)) {
+          throw error
+        }
+
         // Check for GraphQL errors
-        if (errors && errors.length > 0) {
+        const errors = getGraphQLErrors(error)
+        if (errors.length > 0) {
           const authError = errors.find(
             (e) => {
               const extensions = e.extensions as GraphQLErrorExtensions | undefined
@@ -292,10 +302,9 @@ export const useAuth = () => {
         const isAuthError =
           (error instanceof Error && 
             (error.message?.includes('UNAUTHORIZED') || error.message?.includes('401'))) ||
-          (error instanceof ApolloError && 
-            error.graphQLErrors?.some((e) => 
-              (e.extensions as GraphQLErrorExtensions)?.code === 'UNAUTHENTICATED'
-            ))
+          getGraphQLErrors(error).some(
+            (e) => (e.extensions as GraphQLErrorExtensions)?.code === 'UNAUTHENTICATED'
+          )
 
         // If it's not an auth error or we're out of retries, return the error
         if (!isAuthError || attempt === maxRetries) {

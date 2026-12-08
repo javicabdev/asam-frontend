@@ -1,16 +1,17 @@
 import { useState, useCallback, useMemo } from 'react'
-import { useQuery, ApolloQueryResult, ApolloError } from '@apollo/client'
+import type { ErrorLike } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import { useNavigate } from 'react-router'
 
 import { LIST_MEMBERS_QUERY } from '../api/queries'
 import { Member, MemberFilter, SortDirection } from '../types'
-import { ListMembersQueryResponse, MemberFilterInput } from '../api/types'
+import { MemberFilterInput } from '../api/types'
 
 interface UseMembersTableResult {
   members: Member[]
   totalCount: number
   loading: boolean
-  error: ApolloError | undefined
+  error: ErrorLike | undefined
   page: number
   pageSize: number
   filter: MemberFilter
@@ -21,7 +22,7 @@ interface UseMembersTableResult {
   handleFilterChange: (filter: Partial<MemberFilter>) => void
   handleSelectionChange: (selectedIds: string[]) => void
   selectedMembers: string[]
-  refetch: () => Promise<ApolloQueryResult<ListMembersQueryResponse>>
+  refetch: () => Promise<unknown>
 }
 
 export function useMembersTable(): UseMembersTableResult {
@@ -47,7 +48,7 @@ export function useMembersTable(): UseMembersTableResult {
     }
   }, [filter])
 
-  const { data, loading, error, refetch } = useQuery<ListMembersQueryResponse>(LIST_MEMBERS_QUERY, {
+  const { data, loading, error, refetch } = useQuery(LIST_MEMBERS_QUERY, {
     variables: { filter: graphqlFilter },
     fetchPolicy: 'network-only', // Always fetch fresh data
   })
@@ -140,6 +141,6 @@ export function useMembersTable(): UseMembersTableResult {
     handleFilterChange,
     handleSelectionChange,
     selectedMembers,
-    refetch: refetch || (() => Promise.resolve({} as ApolloQueryResult<ListMembersQueryResponse>)),
+    refetch,
   }
 }

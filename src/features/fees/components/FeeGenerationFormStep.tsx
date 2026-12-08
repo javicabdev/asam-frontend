@@ -1,4 +1,4 @@
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import React from 'react'
 import { Alert, Box, CircularProgress } from '@mui/material'
 import { useTranslation } from 'react-i18next'

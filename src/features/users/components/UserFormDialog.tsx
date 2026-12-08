@@ -26,7 +26,7 @@ import {
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { useMutation } from '@apollo/client'
+import { useMutation } from '@apollo/client/react'
 import { CREATE_USER, UPDATE_USER, LIST_USERS } from '../api/userQueries'
 import { MemberAutocomplete } from '@/features/users'
 import type { User, UserRole, Member } from '@/graphql/generated/operations'

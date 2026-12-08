@@ -1,6 +1,7 @@
-import { useQuery } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
 import {
   GetCashFlowsDocument,
+  type OperationType as GraphQLOperationType,
 } from '@/graphql/generated/operations'
 import { CashFlowFilters, CashFlowTransaction, MemberRef } from '../types'
 
@@ -24,7 +25,7 @@ export const useCashFlows = (
       filter: {
         start_date: effectiveFilters.startDate || undefined,
         end_date: effectiveFilters.endDate || undefined,
-        operation_type: effectiveFilters.operationType || undefined,
+        operation_type: (effectiveFilters.operationType as GraphQLOperationType | undefined) || undefined,
         member_id: effectiveFilters.memberId || undefined,
         pagination,
       },

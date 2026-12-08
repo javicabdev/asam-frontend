@@ -13,7 +13,7 @@ import {
   ToggleButton,
 } from '@mui/material'
 import { DateTimePicker } from '@mui/x-date-pickers'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, useWatch, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
@@ -47,7 +47,6 @@ export const TransactionFormDialog = ({
     control,
     handleSubmit,
     reset,
-    watch,
     setValue,
     formState: { errors },
   } = useForm({
@@ -61,8 +60,8 @@ export const TransactionFormDialog = ({
     },
   })
 
-  const selectedType = watch('operationType')
-  const currentAmount = watch('amount')
+  const selectedType = useWatch({ control, name: 'operationType' })
+  const currentAmount = useWatch({ control, name: 'amount' })
 
   // Inicializar formulario cuando se abre en modo edición
   useEffect(() => {

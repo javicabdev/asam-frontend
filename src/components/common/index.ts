@@ -1,4 +1,4 @@
-export { ErrorBoundary, useErrorHandler, withErrorBoundary } from './ErrorBoundary'
+export { ErrorBoundary } from './ErrorBoundary'
 export { PageTransition } from './PageTransition'
 export type { TransitionType } from './PageTransition'
 export { LanguageSelector } from './LanguageSelector'

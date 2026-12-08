@@ -20,6 +20,53 @@ interface PaymentsChartProps {
   height?: number
 }
 
+// Defined at module scope so React keeps its identity across chart renders
+function PaymentsChartTooltip({ active, payload, label }: CustomTooltipProps) {
+  const theme = useTheme()
+  const { t, i18n } = useTranslation('dashboard')
+
+  if (active && payload && payload.length && label) {
+    return (
+      <Box
+        sx={{
+          backgroundColor: 'background.paper',
+          p: 1.5,
+          border: 1,
+          borderColor: 'divider',
+          borderRadius: 1,
+          boxShadow: 2,
+        }}
+      >
+        <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.5 }}>
+          {formatMonth(label, t, i18n.language)}
+        </Typography>
+        <Typography
+          variant="caption"
+          sx={{
+            display: 'block',
+            color: theme.palette.primary.main,
+            fontWeight: 500,
+          }}
+        >
+          {t('charts.monthlyRevenue')}: {formatCurrency(payload[0].value, i18n.language)}
+        </Typography>
+        {/* TODO: Backend needs to provide paymentCount in RevenueTrendData */}
+        {/* <Typography
+          variant="caption"
+          sx={{
+            display: 'block',
+            color: theme.palette.text.secondary,
+            fontWeight: 400,
+          }}
+        >
+          {t('charts.numberOfPayments')}: {(payload[0].payload[t('charts.numberOfPayments')] as number) || 0}
+        </Typography> */}
+      </Box>
+    )
+  }
+  return null
+}
+
 export default function PaymentsChart({ data, loading = false, height = 300 }: PaymentsChartProps) {
   const theme = useTheme()
   const { t, i18n } = useTranslation('dashboard')
@@ -33,49 +80,6 @@ export default function PaymentsChart({ data, loading = false, height = 300 }: P
 
   const formatMonthLabel = (month: string) => formatMonth(month, t, i18n.language)
   const formatCurrencyValue = (value: number) => formatCurrency(value, i18n.language)
-
-  const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
-    if (active && payload && payload.length && label) {
-      return (
-        <Box
-          sx={{
-            backgroundColor: 'background.paper',
-            p: 1.5,
-            border: 1,
-            borderColor: 'divider',
-            borderRadius: 1,
-            boxShadow: 2,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.5 }}>
-            {formatMonthLabel(label)}
-          </Typography>
-          <Typography
-            variant="caption"
-            sx={{
-              display: 'block',
-              color: theme.palette.primary.main,
-              fontWeight: 500,
-            }}
-          >
-            {t('charts.monthlyRevenue')}: {formatCurrencyValue(payload[0].value)}
-          </Typography>
-          {/* TODO: Backend needs to provide paymentCount in RevenueTrendData */}
-          {/* <Typography
-            variant="caption"
-            sx={{
-              display: 'block',
-              color: theme.palette.text.secondary,
-              fontWeight: 400,
-            }}
-          >
-            {t('charts.numberOfPayments')}: {(payload[0].payload[t('charts.numberOfPayments')] as number) || 0}
-          </Typography> */}
-        </Box>
-      )
-    }
-    return null
-  }
 
   // Calcular totales para mostrar en el header
   const totalIngresos = data.reduce((sum, item) => sum + item.paymentAmount, 0)
@@ -158,7 +162,7 @@ export default function PaymentsChart({ data, loading = false, height = 300 }: P
               tickFormatter={(value) => `${(value / 1000).toFixed(0)}k€`}
             />
 
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={<PaymentsChartTooltip />} />
 
             <Bar dataKey={t('charts.monthlyRevenue')} radius={[8, 8, 0, 0]} maxBarSize={50}>
               {chartData.map((entry, index) => {

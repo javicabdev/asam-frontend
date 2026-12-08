@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react'
+import { Component, ErrorInfo, ReactNode } from 'react'
 import { Box, Button, Container, Typography, Paper, Alert } from '@mui/material'
 import { ErrorOutlined as ErrorOutline, Refresh } from '@mui/icons-material'
 
@@ -137,36 +137,4 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return this.props.children
   }
-}
-
-// Hook para usar con componentes funcionales
-export const useErrorHandler = () => {
-  const [error, setError] = React.useState<Error | null>(null)
-
-  React.useEffect(() => {
-    if (error) {
-      throw error
-    }
-  }, [error])
-
-  const resetError = () => setError(null)
-  const captureError = (error: Error) => setError(error)
-
-  return { resetError, captureError }
-}
-
-// HOC para envolver componentes con error boundary
-export function withErrorBoundary<P extends object>(
-  Component: React.ComponentType<P>,
-  fallback?: ReactNode
-) {
-  const WrappedComponent = (props: P) => (
-    <ErrorBoundary fallback={fallback}>
-      <Component {...props} />
-    </ErrorBoundary>
-  )
-
-  WrappedComponent.displayName = `withErrorBoundary(${Component.displayName || Component.name || 'Component'})`
-
-  return WrappedComponent
 }

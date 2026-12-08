@@ -21,6 +21,44 @@ interface MembersChartProps {
   height?: number
 }
 
+// Defined at module scope so React keeps its identity across chart renders
+function MembersChartTooltip({ active, payload, label }: CustomTooltipProps) {
+  const { t, i18n } = useTranslation('dashboard')
+
+  if (active && payload && payload.length && label) {
+    return (
+      <Box
+        sx={{
+          backgroundColor: 'background.paper',
+          p: 1.5,
+          border: 1,
+          borderColor: 'divider',
+          borderRadius: 1,
+          boxShadow: 2,
+        }}
+      >
+        <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.5 }}>
+          {formatMonth(label, t, i18n.language)}
+        </Typography>
+        {payload.map((entry: TooltipPayloadItem, index: number) => (
+          <Typography
+            key={index}
+            variant="caption"
+            sx={{
+              display: 'block',
+              color: entry.color,
+              fontWeight: 500,
+            }}
+          >
+            {entry.name}: {entry.value}
+          </Typography>
+        ))}
+      </Box>
+    )
+  }
+  return null
+}
+
 export default function MembersChart({ data, loading = false, height = 300 }: MembersChartProps) {
   const theme = useTheme()
   const { t, i18n } = useTranslation('dashboard')
@@ -35,41 +73,6 @@ export default function MembersChart({ data, loading = false, height = 300 }: Me
   }))
 
   const formatMonthLabel = (month: string) => formatMonth(month, t, i18n.language)
-
-  const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
-    if (active && payload && payload.length && label) {
-      return (
-        <Box
-          sx={{
-            backgroundColor: 'background.paper',
-            p: 1.5,
-            border: 1,
-            borderColor: 'divider',
-            borderRadius: 1,
-            boxShadow: 2,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.5 }}>
-            {formatMonthLabel(label)}
-          </Typography>
-          {payload.map((entry: TooltipPayloadItem, index: number) => (
-            <Typography
-              key={index}
-              variant="caption"
-              sx={{
-                display: 'block',
-                color: entry.color,
-                fontWeight: 500,
-              }}
-            >
-              {entry.name}: {entry.value}
-            </Typography>
-          ))}
-        </Box>
-      )
-    }
-    return null
-  }
 
   if (loading) {
     return (
@@ -129,7 +132,7 @@ export default function MembersChart({ data, loading = false, height = 300 }: Me
 
             <YAxis stroke={theme.palette.text.secondary} style={{ fontSize: 12 }} />
 
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={<MembersChartTooltip />} />
 
             <Legend
               wrapperStyle={{

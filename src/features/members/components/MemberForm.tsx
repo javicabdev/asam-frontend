@@ -20,7 +20,7 @@ import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, useWatch, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as Yup from 'yup'
 import { MembershipType, DocumentType, Parentesco } from '../types'
@@ -290,17 +290,16 @@ export const MemberForm: React.FC<MemberFormProps> = ({
   const {
     control,
     handleSubmit,
-    watch,
     setValue,
     setError,
     clearErrors,
     formState: { errors },
   } = form
 
-  const tipoMembresia = watch('tipo_membresia')
+  const tipoMembresia = useWatch({ control, name: 'tipo_membresia' })
   const isFamily = tipoMembresia === MembershipType.FAMILY
-  const numeroSocio = watch('numero_socio')
-  const fechaAlta = watch('fecha_alta')
+  const numeroSocio = useWatch({ control, name: 'numero_socio' })
+  const fechaAlta = useWatch({ control, name: 'fecha_alta' })
 
   // Helper: Verificar si es una fecha histórica
   const isHistoricalDate = (date: Date | null | undefined): boolean => {
@@ -395,14 +394,14 @@ export const MemberForm: React.FC<MemberFormProps> = ({
   }, [externalErrors, setError])
 
   // Clear document validation when document type changes
-  const documentType = watch('document_type')
+  const documentType = useWatch({ control, name: 'document_type' })
   React.useEffect(() => {
     clearDocumentValidation()
     clearErrors('documento_identidad')
   }, [documentType, clearDocumentValidation, clearErrors])
 
   // Clear spouse document validation when spouse document type changes
-  const esposaDocumentType = watch('esposa_document_type')
+  const esposaDocumentType = useWatch({ control, name: 'esposa_document_type' })
   React.useEffect(() => {
     clearEsposaDocValidation()
     clearErrors('esposa_documento_identidad')
@@ -703,7 +702,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                 name="documento_identidad"
                 control={control}
                 render={({ field }) => {
-                  const tipoDoc = watch('document_type')
+                  const tipoDoc = documentType
                   const getDocumentLabel = () => {
                     if (tipoDoc === DocumentType.DNI_NIE) return t('memberForm.fields.documentLabel.dniNie')
                     if (tipoDoc === DocumentType.PASSPORT_SENEGAL) return t('memberForm.fields.documentLabel.passportSenegal')
@@ -978,7 +977,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
                     name="esposa_documento_identidad"
                     control={control}
                     render={({ field }) => {
-                      const tipoDoc = watch('esposa_document_type')
+                      const tipoDoc = esposaDocumentType
                       const getEsposaDocumentLabel = () => {
                         if (tipoDoc === DocumentType.DNI_NIE) return t('memberForm.fields.esposa.documentLabel.dniNie')
                         if (tipoDoc === DocumentType.PASSPORT_SENEGAL) return t('memberForm.fields.esposa.documentLabel.passportSenegal')

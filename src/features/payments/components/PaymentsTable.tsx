@@ -14,6 +14,7 @@ import { Box, Chip, IconButton, Tooltip, useTheme, TextField, InputAdornment } f
 import {
   Visibility as VisibilityIcon,
   CheckCircleOutlined as ConfirmIcon,
+  Block as CancelIcon,
   Receipt as ReceiptIcon,
   Search as SearchIcon,
 } from '@mui/icons-material'
@@ -34,6 +35,7 @@ interface PaymentsTableProps {
   onSearchChange?: (searchTerm: string) => void
   onRowClick?: (payment: PaymentListItem) => void
   onConfirmClick?: (payment: PaymentListItem) => void
+  onCancelClick?: (payment: PaymentListItem) => void
   onDownloadReceipt?: (payment: PaymentListItem) => void
   isAdmin?: boolean
 }
@@ -103,6 +105,7 @@ export function PaymentsTable({
   onSearchChange,
   onRowClick,
   onConfirmClick,
+  onCancelClick,
   onDownloadReceipt,
   isAdmin = false,
 }: PaymentsTableProps) {
@@ -223,7 +226,7 @@ export function PaymentsTable({
     {
       field: 'actions',
       headerName: t('table.actions'),
-      width: isAdmin ? 220 : 150,
+      width: isAdmin ? 240 : 150,
       sortable: false,
       align: 'center',
       headerAlign: 'center',
@@ -267,6 +270,21 @@ export function PaymentsTable({
                 }}
               >
                 <ConfirmIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          )}
+
+          {isAdmin && params.row.status.toUpperCase() === 'PENDING' && onCancelClick && (
+            <Tooltip title={t('table.cancelPayment')}>
+              <IconButton
+                size="small"
+                color="error"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onCancelClick(params.row)
+                }}
+              >
+                <CancelIcon fontSize="small" />
               </IconButton>
             </Tooltip>
           )}

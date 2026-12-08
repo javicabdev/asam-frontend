@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/authStore'
 
 import { PaymentsTable } from '@/features/payments/components/PaymentsTable'
 import { ConfirmPaymentDialog } from '@/features/payments/components/ConfirmPaymentDialog'
+import { CancelPaymentDialog } from '@/features/payments/components/CancelPaymentDialog'
 import { usePaymentFilters } from '@/features/payments/hooks/usePaymentFilters'
 import { usePayments } from '@/features/payments/hooks/usePayments'
 import { useReceiptGenerator } from '@/features/payments/hooks/useReceiptGenerator'
@@ -22,6 +23,9 @@ export default function PaymentsPage() {
     open: boolean
     payment: PaymentListItem | null
   }>({ open: false, payment: null })
+
+  // Payment selected for cancellation (null = dialog closed)
+  const [paymentToCancel, setPaymentToCancel] = useState<PaymentListItem | null>(null)
 
   // State for family snackbar
   const [familySnackbar, setFamilySnackbar] = useState(false)
@@ -85,6 +89,7 @@ export default function PaymentsPage() {
             onSearchChange={handleSearchChange}
             onRowClick={handleRowClick}
             onConfirmClick={handleConfirmClick}
+            onCancelClick={setPaymentToCancel}
             onDownloadReceipt={(payment) => void handleDownloadReceipt(payment)}
             isAdmin={isAdmin}
           />
@@ -98,6 +103,16 @@ export default function PaymentsPage() {
         onClose={() => setConfirmDialog({ open: false, payment: null })}
         onSuccess={() => {
           // Reload the page to refresh data after successful payment confirmation
+          window.location.reload()
+        }}
+      />
+
+      <CancelPaymentDialog
+        open={paymentToCancel !== null}
+        payment={paymentToCancel}
+        onClose={() => setPaymentToCancel(null)}
+        onSuccess={() => {
+          // Same refresh strategy as payment confirmation
           window.location.reload()
         }}
       />

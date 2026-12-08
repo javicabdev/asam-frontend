@@ -14,5 +14,7 @@ export type {
   UpdatePaymentMutationVariables,
   ConfirmPaymentMutation,
   ConfirmPaymentMutationVariables,
+  CancelPaymentMutation,
+  CancelPaymentMutationVariables,
   PaymentInput,
 } from '@/graphql/generated/operations'

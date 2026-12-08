@@ -123,7 +123,7 @@ export const InstallPrompt: React.FC = () => {
               <Button
                 color="inherit"
                 size="small"
-                onClick={handleInstallClick}
+                onClick={() => void handleInstallClick()}
                 sx={{ fontWeight: 600 }}
               >
                 {t('pwa.install')}

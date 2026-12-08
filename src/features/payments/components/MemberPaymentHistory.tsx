@@ -273,7 +273,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
                         <Button
                           size="small"
                           startIcon={<ReceiptIcon />}
-                          onClick={() => handleDownloadReceipt(payment)}
+                          onClick={() => void handleDownloadReceipt(payment)}
                           disabled={isGenerating}
                         >
                           {t('history.receiptButton')}

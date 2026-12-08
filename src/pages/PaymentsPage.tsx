@@ -85,7 +85,7 @@ export default function PaymentsPage() {
             onSearchChange={handleSearchChange}
             onRowClick={handleRowClick}
             onConfirmClick={handleConfirmClick}
-            onDownloadReceipt={handleDownloadReceipt}
+            onDownloadReceipt={(payment) => void handleDownloadReceipt(payment)}
             isAdmin={isAdmin}
           />
         </Box>

@@ -10,7 +10,7 @@ interface UseCashFlowsResult {
   totalCount: number
   loading: boolean
   error: any
-  refetch: () => void
+  refetch: () => Promise<unknown>
 }
 
 export const useCashFlows = (

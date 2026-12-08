@@ -89,7 +89,7 @@ export const InitialPaymentForm: React.FC<InitialPaymentFormComponentProps> = ({
         </Alert>
       )}
 
-      <Box component="form" onSubmit={handleSubmit}>
+      <Box component="form" onSubmit={(event) => void handleSubmit(event)}>
         {/* Amount field */}
         <TextField
           label={t('initialPaymentForm.amountLabel')}

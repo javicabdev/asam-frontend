@@ -78,7 +78,17 @@ export const useServiceWorkerUpdate = (): ServiceWorkerUpdate => {
     }
   }, [swRegistration])
 
-  const update = useCallback(() => updateServiceWorker(true), [updateServiceWorker])
+  const update = useCallback(async () => {
+    // On a first visit the page is not controlled by any SW, so the new one
+    // activates straight away: there is nothing waiting to skip and no
+    // 'controlling' event to trigger the reload. A plain reload is enough there.
+    const hasWaitingWorker = Boolean(swRegistration?.registration.waiting)
+    if (hasWaitingWorker && navigator.serviceWorker.controller) {
+      await updateServiceWorker(true)
+      return
+    }
+    window.location.reload()
+  }, [swRegistration, updateServiceWorker])
   const dismiss = useCallback(() => setNeedRefresh(false), [setNeedRefresh])
 
   return { needRefresh, update, dismiss }

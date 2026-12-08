@@ -11,3 +11,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+/** Build version shown in the UI, e.g. "v0.1.0 · abc1234". Injected by Vite `define`. */
+declare const __APP_VERSION__: string

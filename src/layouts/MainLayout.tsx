@@ -271,6 +271,11 @@ export const MainLayout: React.FC = () => {
             {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
           </IconButton>
         </Tooltip>
+        {!collapsed && (
+          <Typography variant="caption" color="text.disabled" align="center" component="p">
+            {__APP_VERSION__}
+          </Typography>
+        )}
       </Box>
     </Box>
   )

@@ -13,7 +13,7 @@ import {
 import { DateTimePicker } from '@mui/x-date-pickers'
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { repatriationSchema } from '../utils/validation'
+import { repatriationSchema, type RepatriationFormValues } from '../utils/validation'
 import { useCreateCashFlow } from '../hooks/useCreateCashFlow'
 import { OperationType } from '../types'
 import { MemberAutocomplete } from '@/features/users/components/MemberAutocomplete'
@@ -62,7 +62,7 @@ export const RepatriationFormDialog = ({
     }
   }
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: RepatriationFormValues) => {
     await createCashFlow({
       date: data.date.toISOString(),
       operationType: OperationType.GASTO_REPATRIACION,

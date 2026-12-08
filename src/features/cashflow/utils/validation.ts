@@ -9,7 +9,7 @@ export const createCashFlowSchema = yup.object().shape({
     .max(new Date(new Date().setHours(23, 59, 59, 999)), 'La fecha no puede ser futura'),
 
   operationType: yup
-    .string()
+    .string<OperationType>()
     .oneOf(Object.values(OperationType), 'Tipo de operación inválido')
     .required('El tipo de operación es obligatorio'),
 
@@ -32,7 +32,7 @@ export const createCashFlowSchema = yup.object().shape({
     .string()
     .nullable()
     .test('required-for-repatriation', 'Debes seleccionar un socio para repatriaciones', function (value) {
-      const { operationType } = this.parent
+      const { operationType } = this.parent as { operationType?: OperationType }
       if (operationType === OperationType.GASTO_REPATRIACION) {
         return !!value
       }
@@ -62,3 +62,6 @@ export const repatriationSchema = yup.object().shape({
     .string()
     .required('El concepto es obligatorio'),
 })
+
+export type CashFlowFormValues = yup.InferType<typeof createCashFlowSchema>
+export type RepatriationFormValues = yup.InferType<typeof repatriationSchema>

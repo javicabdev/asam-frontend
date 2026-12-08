@@ -1,15 +1,16 @@
+import type { ErrorLike } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 import {
   GetCashFlowsDocument,
   type OperationType as GraphQLOperationType,
 } from '@/graphql/generated/operations'
-import { CashFlowFilters, CashFlowTransaction } from '../types'
+import { CashFlowFilters, CashFlowTransaction, OperationType } from '../types'
 
 interface UseCashFlowsResult {
   cashFlows: CashFlowTransaction[]
   totalCount: number
   loading: boolean
-  error: any
+  error: ErrorLike | undefined
   refetch: () => Promise<unknown>
 }
 
@@ -41,7 +42,7 @@ export const useCashFlows = (
     return {
       id: node.id,
       date: node.date,
-      operationType: node.operation_type as any,
+      operationType: node.operation_type as OperationType,
       amount: node.amount,
       detail: node.detail,
       runningBalance: node.running_balance, // Viene del backend

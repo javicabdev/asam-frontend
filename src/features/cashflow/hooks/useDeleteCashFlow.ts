@@ -1,13 +1,15 @@
+import type { ApolloClient, ErrorLike } from '@apollo/client'
 import { useMutation } from '@apollo/client/react'
 import {
   DeleteCashFlowDocument,
+  type DeleteCashFlowMutation,
 } from '@/graphql/generated/operations'
 import { useSnackbar } from 'notistack'
 
 interface UseDeleteCashFlowResult {
-  deleteCashFlow: (id: string) => Promise<any>
+  deleteCashFlow: (id: string) => Promise<ApolloClient.MutateResult<DeleteCashFlowMutation>>
   loading: boolean
-  error: any
+  error: ErrorLike | undefined
 }
 
 export const useDeleteCashFlow = (): UseDeleteCashFlowResult => {

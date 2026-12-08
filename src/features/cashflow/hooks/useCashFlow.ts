@@ -1,13 +1,14 @@
+import type { ErrorLike } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 import {
   GetCashFlowDocument,
 } from '@/graphql/generated/operations'
-import { CashFlowTransaction } from '../types'
+import { CashFlowTransaction, OperationType } from '../types'
 
 interface UseCashFlowResult {
   cashFlow: CashFlowTransaction | null
   loading: boolean
-  error: any
+  error: ErrorLike | undefined
   refetch: () => Promise<unknown>
 }
 
@@ -22,7 +23,7 @@ export const useCashFlow = (id: string): UseCashFlowResult => {
     ? {
         id: data.getCashFlow.id,
         date: data.getCashFlow.date,
-        operationType: data.getCashFlow.operation_type as any,
+        operationType: data.getCashFlow.operation_type as OperationType,
         amount: data.getCashFlow.amount,
         detail: data.getCashFlow.detail,
         runningBalance: 0, // TODO: Obtener del backend cuando exponga el campo

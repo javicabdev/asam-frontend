@@ -161,7 +161,7 @@ export const CashFlowTable = ({
     [page, pageSize, onPageChange, onPageSizeChange]
   )
 
-  const columns: GridColDef[] = [
+  const columns: GridColDef<CashFlowTransaction>[] = [
     {
       field: 'date',
       headerName: t('table.columns.date'),
@@ -266,8 +266,8 @@ export const CashFlowTable = ({
       type: 'actions',
       headerName: t('table.columns.actions'),
       width: 120,
-      getActions: (params: GridRowParams) => {
-        const transaction = params.row as CashFlowTransaction
+      getActions: (params: GridRowParams<CashFlowTransaction>) => {
+        const transaction = params.row
         const isPayment = !!transaction.payment
 
         const actions = [

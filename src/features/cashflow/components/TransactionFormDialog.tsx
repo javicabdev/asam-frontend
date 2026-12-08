@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Dialog,
@@ -17,7 +17,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
-import { createCashFlowSchema } from '../utils/validation'
+import { createCashFlowSchema, type CashFlowFormValues } from '../utils/validation'
 import { useCreateCashFlow } from '../hooks/useCreateCashFlow'
 import { useUpdateCashFlow } from '../hooks/useUpdateCashFlow'
 import { getIncomeTypes, getExpenseTypes, getOperationTypeConfig } from '../utils/operationTypes'
@@ -98,7 +98,7 @@ export const TransactionFormDialog = ({
     }
   }, [category, currentAmount, setValue])
 
-  const handleCategoryChange = (_: any, newCategory: OperationCategory | null) => {
+  const handleCategoryChange = (_: MouseEvent<HTMLElement>, newCategory: OperationCategory | null) => {
     if (newCategory) {
       setCategory(newCategory)
       setValue('operationType', '' as OperationType)
@@ -106,7 +106,7 @@ export const TransactionFormDialog = ({
     }
   }
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: CashFlowFormValues) => {
     try {
       const payload = {
         date: data.date.toISOString(),

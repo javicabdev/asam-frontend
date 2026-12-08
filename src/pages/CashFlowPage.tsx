@@ -21,7 +21,7 @@ import {
   RepatriationFormDialog,
 } from '@/features/cashflow/components'
 import { exportToCSV } from '@/features/cashflow/utils/exportCSV'
-import type { CashFlowFilters as CashFlowFiltersType } from '@/features/cashflow/types'
+import type { CashFlowFilters as CashFlowFiltersType, CashFlowTransaction } from '@/features/cashflow/types'
 
 export default function CashFlowPage() {
   const { t } = useTranslation('cashflow')
@@ -35,11 +35,12 @@ export default function CashFlowPage() {
   const [pageSize, setPageSize] = useState(25)
   const [openTransactionForm, setOpenTransactionForm] = useState(false)
   const [openRepatriationForm, setOpenRepatriationForm] = useState(false)
-  const [transactionToEdit, setTransactionToEdit] = useState<any>(null)
+  const [transactionToEdit, setTransactionToEdit] = useState<CashFlowTransaction | null>(null)
 
   // Abrir diálogo automáticamente si viene desde quick actions
   useEffect(() => {
-    if (location.state?.openTransactionForm) {
+    const navigationState = location.state as { openTransactionForm?: boolean } | null
+    if (navigationState?.openTransactionForm) {
       setOpenTransactionForm(true)
     }
   }, [location.state])

@@ -79,7 +79,7 @@ export const RepatriationFormDialog = ({
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>✈️ {t('repatriation.title')}</DialogTitle>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
         <DialogContent>
           <Alert severity="info" sx={{ mb: 3 }}>
             {t('repatriation.defaultAmountInfo')}

@@ -31,7 +31,7 @@ interface UseMemberPaymentsResult {
   loading: boolean
   error: Error | null
   totalPaid: number
-  refetch: () => void
+  refetch: () => Promise<unknown>
 }
 
 /**

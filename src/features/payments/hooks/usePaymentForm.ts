@@ -116,7 +116,7 @@ export const usePaymentForm = (options: UsePaymentFormOptions) => {
 
       // Success callback
       if (onSuccess) {
-        onSuccess(confirmedPayment)
+        void onSuccess(confirmedPayment)
       }
 
       return confirmedPayment

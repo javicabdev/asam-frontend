@@ -84,7 +84,7 @@ export const ConfirmDeleteDialog = ({
           Cancelar
         </Button>
         <Button
-          onClick={handleConfirm}
+          onClick={() => void handleConfirm()}
           color="error"
           variant="contained"
           disabled={loading}

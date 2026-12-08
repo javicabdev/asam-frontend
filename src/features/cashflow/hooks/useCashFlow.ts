@@ -8,7 +8,7 @@ interface UseCashFlowResult {
   cashFlow: CashFlowTransaction | null
   loading: boolean
   error: any
-  refetch: () => void
+  refetch: () => Promise<unknown>
 }
 
 export const useCashFlow = (id: string): UseCashFlowResult => {

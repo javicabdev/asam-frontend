@@ -30,11 +30,11 @@ export const useTokenRefresh = (enabled = true) => {
 
     // Check token expiration every minute
     const intervalId = setInterval(() => {
-      checkAndRefreshToken()
+      void checkAndRefreshToken()
     }, 60 * 1000) // Check every 60 seconds
 
     // Also check immediately on mount
-    checkAndRefreshToken()
+    void checkAndRefreshToken()
 
     return () => {
       clearInterval(intervalId)

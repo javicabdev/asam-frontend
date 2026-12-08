@@ -140,7 +140,7 @@ export const TransactionFormDialog = ({
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle>{isEdit ? t('form.edit') : t('form.new')}</DialogTitle>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
         <DialogContent>
           <Grid container spacing={3}>
             {/* Selector Ingreso/Gasto */}

@@ -8,7 +8,7 @@ interface UseBalanceResult {
   balance: CashFlowBalance
   loading: boolean
   error: any
-  refetch: () => void
+  refetch: () => Promise<unknown>
 }
 
 export const useBalance = (): UseBalanceResult => {

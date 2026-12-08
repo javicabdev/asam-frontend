@@ -1,14 +1,16 @@
+import type { ApolloClient, ErrorLike } from '@apollo/client'
 import { useMutation } from '@apollo/client/react'
 import {
   CreateCashFlowDocument,
+  type CreateCashFlowMutation,
 } from '@/graphql/generated/operations'
 import { useSnackbar } from 'notistack'
 import { CreateCashFlowInput } from '../types'
 
 interface UseCreateCashFlowResult {
-  createCashFlow: (input: CreateCashFlowInput) => Promise<any>
+  createCashFlow: (input: CreateCashFlowInput) => Promise<ApolloClient.MutateResult<CreateCashFlowMutation>>
   loading: boolean
-  error: any
+  error: ErrorLike | undefined
 }
 
 export const useCreateCashFlow = (): UseCreateCashFlowResult => {

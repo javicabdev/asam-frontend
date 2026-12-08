@@ -1,3 +1,4 @@
+import type { ErrorLike } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 import {
   GetCashFlowBalanceDocument,
@@ -7,7 +8,7 @@ import { CashFlowBalance } from '../types'
 interface UseBalanceResult {
   balance: CashFlowBalance
   loading: boolean
-  error: any
+  error: ErrorLike | undefined
   refetch: () => Promise<unknown>
 }
 

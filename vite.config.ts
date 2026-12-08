@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
 import pkg from './package.json' with { type: 'json' }
+import releaseNotes from './public/release-notes.json' with { type: 'json' }
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -15,6 +16,8 @@ export default defineConfig(({ mode }) => {
   return {
     define: {
       __APP_VERSION__: JSON.stringify(`v${pkg.version} · ${commit}`),
+      // Latest release note this bundle ships with; newer ones are announced in the update notice.
+      __RELEASE_NOTES_ID__: JSON.stringify(Math.max(0, ...releaseNotes.map((note) => note.id))),
     },
     build: {
       // Configuración optimizada para producción

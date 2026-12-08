@@ -92,7 +92,9 @@
     "update": {
       "message": "Am na yeesal bu bees",
       "action": "Yeesal",
-      "dismiss": "Léegi déet"
+      "dismiss": "Léegi déet",
+      "whatsNew": "Li bees",
+      "whatsNewTitle": "Li bees ci yeesal bi"
     },
     "offline": {
       "title": "Amul jokkoo",

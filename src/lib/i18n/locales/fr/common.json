@@ -92,7 +92,9 @@
     "update": {
       "message": "Nouvelle version disponible",
       "action": "Mettre à jour",
-      "dismiss": "Plus tard"
+      "dismiss": "Plus tard",
+      "whatsNew": "Nouveautés",
+      "whatsNewTitle": "Nouveautés de la nouvelle version"
     },
     "offline": {
       "title": "Hors ligne",

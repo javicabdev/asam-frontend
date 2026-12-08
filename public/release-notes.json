@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "date": "2026-12-08",
+    "items": [
+      {
+        "es": "Ahora la aplicación te avisa cuando hay una versión nueva y te enseña sus novedades.",
+        "fr": "L'application vous prévient désormais lorsqu'une nouvelle version est disponible et vous montre ses nouveautés.",
+        "wo": "Léegi, appli bi dina la xamal bu am yeesal bu bees, te won la li ci bees."
+      },
+      {
+        "es": "En el pie de la pantalla de inicio de sesión y en el menú puedes ver qué versión tienes.",
+        "fr": "Vous pouvez voir votre version en bas de l'écran de connexion et dans le menu.",
+        "wo": "Mën nga gis sa sumb ci suufu xët bu dugg bi ak ci menu bi."
+      }
+    ]
+  }
+]

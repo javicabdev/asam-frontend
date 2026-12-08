@@ -23,7 +23,7 @@ import {
   Visibility,
   VisibilityOff,
 } from '@mui/icons-material'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, useWatch, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useMutation } from '@apollo/client/react'
@@ -113,7 +113,6 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    watch,
   } = useForm<UserFormData>({
      
     resolver: yupResolver(validationSchema) as never,  // Cast temporal para resolver conflicto de tipos
@@ -128,8 +127,8 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
     },
   })
 
-  const watchRole = watch('role')
-  const watchEmail = watch('email')
+  const watchRole = useWatch({ control, name: 'role' })
+  const watchEmail = useWatch({ control, name: 'email' })
 
   // Check if email has changed
   const emailChanged = isEditMode && user && watchEmail !== user.email

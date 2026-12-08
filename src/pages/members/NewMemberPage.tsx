@@ -18,6 +18,7 @@ import {
 } from '@mui/material'
 import { NavigateNext } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
+import type { GraphQLFormattedError } from 'graphql'
 import { useAuthStore } from '@/stores/authStore'
 
 import { MemberForm } from '@/features/members/components/MemberForm'
@@ -26,8 +27,14 @@ import { CREATE_FAMILY_MUTATION } from '@/features/members/api/mutations'
 import { MembershipType, Parentesco } from '@/features/members/types'
 import { getGraphQLErrors, isNetworkError } from '@/lib/apollo/errors'
 import type {
+  DocumentType,
   MembershipType as GraphQLMembershipType,
 } from '@/graphql/generated/operations'
+
+// Shape of `extensions.details` when the backend rejects a member for missing annual fees
+interface MissingAnnualFeesDetails {
+  missing_years?: string
+}
 
 // Import the form data type from MemberForm
 interface MemberFormSubmitData {
@@ -84,7 +91,7 @@ export const NewMemberPage: React.FC = () => {
   const { user, isAuthenticated } = useAuthStore()
 
   // Helper function to extract field errors from GraphQL error
-  const extractFieldErrors = (graphQLError: any): Array<{field: string, message: string}> => {
+  const extractFieldErrors = (graphQLError: GraphQLFormattedError): Array<{field: string, message: string}> => {
     if (graphQLError.extensions?.fields) {
       const fields = graphQLError.extensions.fields as Record<string, string>
       return Object.entries(fields).map(([field, message]) => ({
@@ -141,7 +148,7 @@ export const NewMemberPage: React.FC = () => {
           pais: data.pais || 'España',
           fecha_alta: data.fecha_alta || undefined, // ⭐ NUEVO CAMPO
           fecha_nacimiento: formatDateToRFC3339(data.fecha_nacimiento),
-          document_type: data.document_type as any,
+          document_type: data.document_type as DocumentType | null | undefined,
           documento_identidad: data.documento_identidad,
           correo_electronico: data.correo_electronico || null,
           profesion: data.profesion || null,
@@ -163,7 +170,7 @@ export const NewMemberPage: React.FC = () => {
         // Check for GraphQL errors
         // Network errors still go to the catch block
         if (memberResult.error && !CombinedGraphQLErrors.is(memberResult.error)) {
-          throw memberResult.error
+          throw memberResult.error as Error
         }
         const memberResultErrors = getGraphQLErrors(memberResult.error)
 
@@ -177,7 +184,7 @@ export const NewMemberPage: React.FC = () => {
           // Translate error message
           let errorMessage = graphQLError.message || t('newMemberPage.errors.createMember')
           const graphQLErrorCode = graphQLError.extensions?.code as string | undefined
-          const graphQLErrorDetails = graphQLError.extensions?.details as any
+          const graphQLErrorDetails = graphQLError.extensions?.details as MissingAnnualFeesDetails | undefined
           const graphQLErrorMessage = graphQLError.message || ''
 
           // ⭐ Detectar error específico de cuotas faltantes
@@ -240,7 +247,7 @@ export const NewMemberPage: React.FC = () => {
         esposo_nombre: data.nombre,
         esposo_apellidos: data.apellidos,
         esposo_fecha_nacimiento: formatDateToRFC3339(data.fecha_nacimiento),
-        esposo_document_type: data.esposo_document_type as any,
+        esposo_document_type: data.esposo_document_type as DocumentType | null | undefined,
         esposo_documento_identidad: data.documento_identidad || undefined,
         esposo_correo_electronico: data.correo_electronico || undefined,
 
@@ -248,7 +255,7 @@ export const NewMemberPage: React.FC = () => {
         esposa_nombre: data.esposa_nombre || undefined,
         esposa_apellidos: data.esposa_apellidos || undefined,
         esposa_fecha_nacimiento: formatDateToRFC3339(data.esposa_fecha_nacimiento),
-        esposa_document_type: data.esposa_document_type as any,
+        esposa_document_type: data.esposa_document_type as DocumentType | null | undefined,
         esposa_documento_identidad: data.esposa_documento_identidad || undefined,
         esposa_correo_electronico: data.esposa_correo_electronico || undefined,
 
@@ -258,7 +265,7 @@ export const NewMemberPage: React.FC = () => {
           apellidos: fm.apellidos,
           fecha_nacimiento: formatDateToRFC3339(fm.fecha_nacimiento),
           dni_nie: fm.dni_nie || null,
-          document_type: (fm.tipo_documento as any) || null,
+          document_type: (fm.tipo_documento as DocumentType | undefined) || null,
           correo_electronico: fm.correo_electronico || null,
           parentesco: fm.parentesco || Parentesco.HIJO,
           telefonos: fm.telefonos || [],
@@ -287,7 +294,7 @@ export const NewMemberPage: React.FC = () => {
       // Check for GraphQL errors
       // Network errors still go to the catch block
       if (familyResult.error && !CombinedGraphQLErrors.is(familyResult.error)) {
-        throw familyResult.error
+        throw familyResult.error as Error
       }
       const familyResultErrors = getGraphQLErrors(familyResult.error)
 
@@ -301,7 +308,7 @@ export const NewMemberPage: React.FC = () => {
         // Translate error message
         let errorMessage = graphQLError.message || t('newMemberPage.errors.createFamily')
         const graphQLErrorCode = graphQLError.extensions?.code as string | undefined
-        const graphQLErrorDetails = graphQLError.extensions?.details as any
+        const graphQLErrorDetails = graphQLError.extensions?.details as MissingAnnualFeesDetails | undefined
         const graphQLErrorMessage = graphQLError.message || ''
 
         // ⭐ Detectar error específico de cuotas faltantes
@@ -409,7 +416,7 @@ export const NewMemberPage: React.FC = () => {
 
         const graphQLErrorMessage = firstGraphQLError?.message || ''
         const graphQLErrorCode = firstGraphQLError?.extensions?.code as string | undefined
-        const graphQLErrorDetails = firstGraphQLError?.extensions?.details as any
+        const graphQLErrorDetails = firstGraphQLError?.extensions?.details as MissingAnnualFeesDetails | undefined
 
         // ⭐ Detectar error específico de cuotas faltantes
         if (graphQLErrorCode === 'VALIDATION_ERROR' && graphQLErrorDetails?.missing_years) {

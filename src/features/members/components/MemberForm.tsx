@@ -19,6 +19,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { useForm, Controller } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as Yup from 'yup'
@@ -88,6 +89,43 @@ interface MemberFormSubmitData extends Omit<MemberFormData, 'fecha_alta' | 'fech
   familyMembers: FamilyMember[]
 }
 
+// Existing member (plus family data in FAMILY mode) used to prefill the form in edit mode
+export interface MemberFormInitialData {
+  numero_socio?: string | null
+  tipo_membresia?: string | null
+  nombre?: string | null
+  apellidos?: string | null
+  calle_numero_piso?: string | null
+  codigo_postal?: string | null
+  poblacion?: string | null
+  provincia?: string | null
+  pais?: string | null
+  fecha_alta?: string | null
+  fecha_nacimiento?: string | null
+  document_type?: string | null
+  documento_identidad?: string | null
+  correo_electronico?: string | null
+  profesion?: string | null
+  nacionalidad?: string | null
+  observaciones?: string | null
+  telefonos?: ReadonlyArray<{ numero_telefono: string }> | null
+  esposa_nombre?: string | null
+  esposa_apellidos?: string | null
+  esposa_fecha_nacimiento?: string | null
+  esposa_document_type?: string | null
+  esposa_documento_identidad?: string | null
+  esposa_correo_electronico?: string | null
+  familyMembers?: ReadonlyArray<{
+    id: string
+    nombre: string
+    apellidos: string
+    fecha_nacimiento?: string | null
+    dni_nie?: string | null
+    correo_electronico?: string | null
+    parentesco?: Parentesco | null
+  }> | null
+}
+
 interface FieldError {
   field: string
   message: string
@@ -95,14 +133,14 @@ interface FieldError {
 
 interface MemberFormProps {
   mode?: 'create' | 'edit'
-  initialData?: any
+  initialData?: MemberFormInitialData | null
   onCancel?: () => void
   onSubmit?: (data: MemberFormSubmitData) => void | Promise<void>
   externalErrors?: FieldError[]
   disabledFields?: string[] // Campos que deben estar deshabilitados
 }
 
-const getValidationSchema = (t: any) => Yup.object({
+const getValidationSchema = (t: TFunction<'members'>) => Yup.object({
   numero_socio: Yup.string()
     .required(t('memberForm.validation.numeroSocioRequired'))
     .matches(/^[AB]\d{5}$/, t('memberForm.validation.numeroSocioFormat')),
@@ -131,7 +169,7 @@ const getValidationSchema = (t: any) => Yup.object({
   observaciones: Yup.string().nullable(),
 })
 
-const getFamilyValidationSchema = (t: any) => getValidationSchema(t).shape({
+const getFamilyValidationSchema = (t: TFunction<'members'>) => getValidationSchema(t).shape({
   // Esposa: campos opcionales
   esposa_nombre: Yup.string().nullable(),
   esposa_apellidos: Yup.string().nullable(),
@@ -182,7 +220,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
   // Inicializar teléfonos desde initialData
   useEffect(() => {
     if (mode === 'edit' && initialData?.telefonos) {
-      setTelefonos(initialData.telefonos.map((t: any) => t.numero_telefono))
+      setTelefonos(initialData.telefonos.map((telefono) => telefono.numero_telefono))
     }
   }, [mode, initialData])
 
@@ -289,7 +327,7 @@ export const MemberForm: React.FC<MemberFormProps> = ({
     if (mode === 'edit' && initialData?.familyMembers && !familyMembersInitialized.current) {
       familyMembersInitialized.current = true
       // Load existing family members
-      initialData.familyMembers.forEach((familiar: any) => {
+      initialData.familyMembers.forEach((familiar) => {
         addFamilyMember({
           id: familiar.id,
           nombre: familiar.nombre,

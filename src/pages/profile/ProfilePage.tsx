@@ -103,7 +103,7 @@ export const ProfilePage: React.FC = () => {
         <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
-              <Box display="flex" alignItems="center" mb={3}>
+              <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
                 <Avatar
                   sx={{
                     width: 80,
@@ -114,7 +114,7 @@ export const ProfilePage: React.FC = () => {
                 >
                   {getUserInitials()}
                 </Avatar>
-                <Box ml={2}>
+                <Box sx={{ ml: 2 }}>
                   <Typography variant="h5">{user?.username}</Typography>
                   <Chip label={user?.role} color="primary" size="small" sx={{ mt: 1 }} />
                 </Box>
@@ -123,7 +123,7 @@ export const ProfilePage: React.FC = () => {
               <Divider sx={{ my: 2 }} />
 
               <Box>
-                <Box display="flex" alignItems="center" mb={2}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                   <AccountIcon sx={{ mr: 2, color: 'text.secondary' }} />
                   <Box>
                     <Typography variant="body2" color="text.secondary">
@@ -133,13 +133,13 @@ export const ProfilePage: React.FC = () => {
                   </Box>
                 </Box>
 
-                <Box display="flex" alignItems="center" mb={2}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                   <EmailIcon sx={{ mr: 2, color: 'text.secondary' }} />
-                  <Box flex={1}>
+                  <Box sx={{ flex: 1 }}>
                     <Typography variant="body2" color="text.secondary">
                       Email
                     </Typography>
-                    <Box display="flex" alignItems="center" gap={1}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Typography variant="body1">{user?.email || 'No disponible'}</Typography>
                       {user?.emailVerified ? (
                         <Chip
@@ -155,7 +155,7 @@ export const ProfilePage: React.FC = () => {
                   </Box>
                 </Box>
 
-                <Box display="flex" alignItems="center" mb={2}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                   <BadgeIcon sx={{ mr: 2, color: 'text.secondary' }} />
                   <Box>
                     <Typography variant="body2" color="text.secondary">
@@ -165,7 +165,7 @@ export const ProfilePage: React.FC = () => {
                   </Box>
                 </Box>
 
-                <Box display="flex" alignItems="center">
+                <Box sx={{ display: "flex", alignItems: "center" }}>
                   <CalendarIcon sx={{ mr: 2, color: 'text.secondary' }} />
                   <Box>
                     <Typography variant="body2" color="text.secondary">
@@ -183,7 +183,7 @@ export const ProfilePage: React.FC = () => {
         <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
-              <Box display="flex" alignItems="center" mb={3}>
+              <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
                 <LockIcon sx={{ mr: 1 }} />
                 <Typography variant="h6">Cambiar Contraseña</Typography>
               </Box>

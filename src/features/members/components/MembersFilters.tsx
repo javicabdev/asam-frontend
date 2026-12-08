@@ -71,7 +71,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
     <Paper sx={{ mb: 3 }}>
       {/* Basic filters always visible */}
       <Box sx={{ p: 3 }}>
-        <Grid container spacing={2} alignItems="center">
+        <Grid sx={{ alignItems: "center" }} container spacing={2}>
           <Grid size={{ xs: 12, md: 4 }}>
             <TextField
               fullWidth

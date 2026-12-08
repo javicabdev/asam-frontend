@@ -16,7 +16,7 @@ import {
   InputLabel,
 } from '@mui/material'
 import { DateTimePicker } from '@mui/x-date-pickers'
-import { CheckCircleOutline as CheckIcon } from '@mui/icons-material'
+import { CheckCircleOutlined as CheckIcon } from '@mui/icons-material'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
 
@@ -168,10 +168,10 @@ export const ConfirmPaymentDialog: React.FC<ConfirmPaymentDialogProps> = ({
             onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
             fullWidth
             required
-            inputProps={{
+            slotProps={{ htmlInput: {
               min: 0,
               step: 0.01,
-            }}
+            } }}
             helperText={t('confirmDialog.amountHelper')}
           />
 

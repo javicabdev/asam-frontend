@@ -100,8 +100,8 @@ export default function StatsCard({
         }}
       >
         <CardContent>
-          <Box display="flex" justifyContent="space-between" alignItems="flex-start">
-            <Box flex={1}>
+          <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+            <Box sx={{ flex: 1 }}>
               <Skeleton variant="text" width="60%" height={24} />
               <Skeleton variant="text" width="80%" height={40} sx={{ my: 1 }} />
               <Skeleton variant="text" width="40%" height={20} />
@@ -129,8 +129,8 @@ export default function StatsCard({
       }}
     >
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="flex-start">
-          <Box flex={1}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+          <Box sx={{ flex: 1 }}>
             <Typography
               color="text.secondary"
               gutterBottom
@@ -152,7 +152,7 @@ export default function StatsCard({
               {formatValue(value)}
             </Typography>
 
-            <Box display="flex" alignItems="center" gap={1}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               {trend !== undefined && formatTrend(trend)}
               {subtitle && (
                 <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 400 }}>

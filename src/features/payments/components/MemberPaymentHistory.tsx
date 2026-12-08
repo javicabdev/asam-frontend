@@ -17,7 +17,7 @@ import {
 import { useNavigate } from 'react-router'
 import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
-import { Receipt as ReceiptIcon, Launch as LaunchIcon, CheckCircleOutline as ConfirmIcon } from '@mui/icons-material'
+import { Receipt as ReceiptIcon, Launch as LaunchIcon, CheckCircleOutlined as ConfirmIcon } from '@mui/icons-material'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -170,7 +170,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" py={4}>
+      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 4 }}>
         <CircularProgress />
       </Box>
     )
@@ -190,7 +190,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
   return (
     <Box>
       {/* Header with summary */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
         <Box>
           <Typography variant="h6" gutterBottom>
             {t('history.title')}
@@ -199,12 +199,12 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
             {payments.length} {payments.length === 1 ? t('history.paymentSingular') : t('history.paymentPlural')}
           </Typography>
         </Box>
-        <Stack direction="row" spacing={2} alignItems="center">
-          <Box textAlign="right">
-            <Typography variant="caption" color="text.secondary" display="block">
+        <Stack sx={{ alignItems: "center" }} direction="row" spacing={2}>
+          <Box sx={{ textAlign: "right" }}>
+            <Typography sx={{ display: "block" }} variant="caption" color="text.secondary">
               {t('history.totalPaid')}
             </Typography>
-            <Typography variant="h6" color="success.main" fontWeight="bold">
+            <Typography sx={{ fontWeight: "bold" }} variant="h6" color="success.main">
               {formatCurrency(totalPaid)}
             </Typography>
           </Box>
@@ -258,9 +258,8 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
                     <TableCell>{formatDate(payment.payment_date)}</TableCell>
                     <TableCell>{translateMethod(payment.payment_method)}</TableCell>
                     <TableCell align="right">
-                      <Typography
+                      <Typography sx={{ fontWeight: "medium" }}
                         variant="body2"
-                        fontWeight="medium"
                         color="success.main"
                       >
                         {formatCurrency(payment.amount)}
@@ -299,7 +298,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
           </TableContainer>
 
           {hasMorePayments && (
-            <Box display="flex" justifyContent="center" mt={2}>
+            <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
               <Button
                 variant="text"
                 size="small"

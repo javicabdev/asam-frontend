@@ -50,7 +50,7 @@ export const EmailVerificationCheck: React.FC = () => {
 
   // Show loading while checking
   return (
-    <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
+    <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
       <CircularProgress />
     </Box>
   )

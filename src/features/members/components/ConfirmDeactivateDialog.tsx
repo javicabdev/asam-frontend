@@ -10,7 +10,7 @@ import {
   Alert,
   CircularProgress,
 } from '@mui/material'
-import { Warning as WarningIcon, ErrorOutline as ErrorIcon } from '@mui/icons-material'
+import { Warning as WarningIcon, ErrorOutlined as ErrorIcon } from '@mui/icons-material'
 import { useMutation } from '@apollo/client'
 import { useSnackbar } from 'notistack'
 import { useTranslation } from 'react-i18next'
@@ -142,7 +142,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
 
         {hasPendingPayments ? (
           <Alert severity="error" icon={<ErrorIcon />} sx={{ mt: 2 }}>
-            <Typography variant="body2" fontWeight="bold" gutterBottom>
+            <Typography sx={{ fontWeight: "bold" }} variant="body2" gutterBottom>
               {t('deactivateDialog.errorTitle')}
             </Typography>
             <Typography variant="body2">

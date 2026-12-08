@@ -122,7 +122,7 @@ export default function QuickActions() {
                 },
               }}
             >
-              <Box display="flex" alignItems="center" width="100%">
+              <Box sx={{ display: "flex", alignItems: "center", width: "100%" }}>
                 <Box
                   sx={{
                     width: 32,
@@ -139,7 +139,7 @@ export default function QuickActions() {
                 >
                   {action.icon}
                 </Box>
-                <Box flex={1}>
+                <Box sx={{ flex: 1 }}>
                   <Typography
                     variant="body2"
                     sx={{

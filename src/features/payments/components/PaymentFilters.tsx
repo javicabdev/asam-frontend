@@ -142,7 +142,7 @@ export function PaymentFilters({ filters, onFilterChange, onReset }: PaymentFilt
 
         {/* Botones */}
         <Grid size={{ xs: 12, md: 2 }}>
-          <Box display="flex" gap={1} height="100%">
+          <Box sx={{ display: "flex", gap: 1, height: "100%" }}>
             <Button fullWidth variant="contained" onClick={handleApplyFilters}>
               {t('filters.apply')}
             </Button>

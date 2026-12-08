@@ -42,7 +42,7 @@ export const TransactionDetailsDialog = ({
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle>
-        <Box display="flex" alignItems="center" gap={1}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <span>{config.icon}</span>
           Detalles de Transacción
         </Box>
@@ -55,7 +55,7 @@ export const TransactionDetailsDialog = ({
             <Typography variant="caption" color="text.secondary">
               Fecha
             </Typography>
-            <Typography variant="body1" fontWeight="medium">
+            <Typography sx={{ fontWeight: "medium" }} variant="body1">
               {formatTransactionDate(transaction.date)}
             </Typography>
           </Grid>
@@ -65,7 +65,7 @@ export const TransactionDetailsDialog = ({
             <Typography variant="caption" color="text.secondary">
               ID
             </Typography>
-            <Typography variant="body2" fontFamily="monospace">
+            <Typography sx={{ fontFamily: "monospace" }} variant="body2">
               {transaction.id}
             </Typography>
           </Grid>
@@ -75,7 +75,7 @@ export const TransactionDetailsDialog = ({
             <Typography variant="caption" color="text.secondary">
               Categoría
             </Typography>
-            <Box mt={0.5}>
+            <Box sx={{ mt: 0.5 }}>
               <Chip
                 label={config.label}
                 size="medium"
@@ -106,10 +106,7 @@ export const TransactionDetailsDialog = ({
             </Typography>
             <Typography
               variant="h5"
-              fontWeight="bold"
-              sx={{
-                color: transaction.amount >= 0 ? '#4caf50' : '#f44336',
-              }}
+              sx={{ fontWeight: "bold", color: transaction.amount >= 0 ? '#4caf50' : '#f44336' }}
             >
               {formatAmount(transaction.amount)}
             </Typography>
@@ -122,10 +119,7 @@ export const TransactionDetailsDialog = ({
             </Typography>
             <Typography
               variant="h5"
-              fontWeight="bold"
-              sx={{
-                color: transaction.runningBalance >= 0 ? '#2e7d32' : '#d32f2f',
-              }}
+              sx={{ fontWeight: "bold", color: transaction.runningBalance >= 0 ? '#2e7d32' : '#d32f2f' }}
             >
               {formatCurrency(transaction.runningBalance)}
             </Typography>
@@ -159,7 +153,7 @@ export const TransactionDetailsDialog = ({
               <Typography variant="caption" color="text.secondary">
                 Recibo de Pago
               </Typography>
-              <Typography variant="body1" fontFamily="monospace">
+              <Typography sx={{ fontFamily: "monospace" }} variant="body1">
                 #{transaction.payment.receiptNumber}
               </Typography>
             </Grid>

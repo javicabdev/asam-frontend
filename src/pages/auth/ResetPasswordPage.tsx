@@ -101,7 +101,7 @@ export const ResetPasswordPage: React.FC = () => {
   // If no token, show error
   if (!token) {
     return (
-      <Container component="main" maxWidth="xs">
+      <Container sx={{ maxWidth: "xs" }} component="main">
         <Box
           sx={{
             marginTop: 8,
@@ -150,7 +150,7 @@ export const ResetPasswordPage: React.FC = () => {
   }
 
   return (
-    <Container component="main" maxWidth="xs">
+    <Container sx={{ maxWidth: "xs" }} component="main">
       <Box
         sx={{
           marginTop: 8,
@@ -232,7 +232,7 @@ export const ResetPasswordPage: React.FC = () => {
                   error={!!errors.newPassword}
                   helperText={errors.newPassword?.message}
                   disabled={isSubmitting}
-                  InputProps={{
+                  slotProps={{ input: {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
@@ -245,7 +245,7 @@ export const ResetPasswordPage: React.FC = () => {
                         </IconButton>
                       </InputAdornment>
                     ),
-                  }}
+                  } }}
                 />
 
                 <TextField
@@ -260,7 +260,7 @@ export const ResetPasswordPage: React.FC = () => {
                   error={!!errors.confirmPassword}
                   helperText={errors.confirmPassword?.message}
                   disabled={isSubmitting}
-                  InputProps={{
+                  slotProps={{ input: {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
@@ -273,7 +273,7 @@ export const ResetPasswordPage: React.FC = () => {
                         </IconButton>
                       </InputAdornment>
                     ),
-                  }}
+                  } }}
                 />
 
                 <Button

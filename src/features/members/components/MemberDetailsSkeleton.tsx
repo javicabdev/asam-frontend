@@ -4,12 +4,12 @@ export function MemberDetailsSkeleton() {
   return (
     <Box>
       {/* Header skeleton */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
         <Box>
           <Skeleton variant="text" width={300} height={40} sx={{ mb: 1 }} />
           <Skeleton variant="text" width={200} height={24} />
         </Box>
-        <Box display="flex" gap={2}>
+        <Box sx={{ display: "flex", gap: 2 }}>
           <Skeleton variant="rectangular" width={100} height={36} />
           <Skeleton variant="rectangular" width={100} height={36} />
         </Box>
@@ -96,8 +96,8 @@ export function MemberDetailsSkeleton() {
 
             {Array.from({ length: 3 }).map((_, index) => (
               <Box key={index} sx={{ mb: 2 }}>
-                <Box display="flex" justifyContent="space-between" alignItems="center">
-                  <Box display="flex" alignItems="center" gap={2}>
+                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                     <Skeleton variant="circular" width={40} height={40} />
                     <Box>
                       <Skeleton variant="text" width={200} height={20} />

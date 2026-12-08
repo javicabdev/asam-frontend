@@ -78,7 +78,7 @@ export const OfflineIndicator: React.FC = () => {
             <Box>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Box sx={{ flex: 1 }}>
-                  <Typography variant="body2" fontWeight={600}>
+                  <Typography sx={{ fontWeight: 600 }} variant="body2">
                     {t('pwa.offline.title')}
                   </Typography>
                   <Typography variant="caption" sx={{ display: 'block', mt: 0.5 }}>
@@ -103,7 +103,7 @@ export const OfflineIndicator: React.FC = () => {
               {/* Expandable list of available features */}
               <Collapse in={showOfflineFeatures}>
                 <Box sx={{ mt: 2 }}>
-                  <Typography variant="caption" fontWeight={600} sx={{ display: 'block', mb: 1 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>
                     {t('pwa.offline.availableFeatures')}:
                   </Typography>
                   <List dense disablePadding>
@@ -114,7 +114,7 @@ export const OfflineIndicator: React.FC = () => {
                         </ListItemIcon>
                         <ListItemText
                           primary={feature}
-                          primaryTypographyProps={{ variant: 'caption' }}
+                          slotProps={{ primary: { variant: 'caption' } }}
                         />
                       </ListItem>
                     ))}
@@ -147,7 +147,7 @@ export const OfflineIndicator: React.FC = () => {
               borderRadius: 0,
             }}
           >
-            <Typography variant="body2" fontWeight={600}>
+            <Typography sx={{ fontWeight: 600 }} variant="body2">
               {t('pwa.online.title')}
             </Typography>
           </Alert>

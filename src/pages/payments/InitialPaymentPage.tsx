@@ -198,7 +198,7 @@ export const InitialPaymentPage: React.FC = () => {
 
   if (!memberId) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "md", py: 4 }}>
         <Alert severity="error">{t('initialPaymentPage.errors.invalidMemberId')}</Alert>
       </Container>
     )
@@ -206,8 +206,8 @@ export const InitialPaymentPage: React.FC = () => {
 
   if (memberLoading || paymentsLoading) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
-        <Box display="flex" justifyContent="center">
+      <Container sx={{ maxWidth: "md", py: 4 }}>
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
           <CircularProgress />
         </Box>
       </Container>
@@ -216,7 +216,7 @@ export const InitialPaymentPage: React.FC = () => {
 
   if (memberError || !member) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "md", py: 4 }}>
         <Alert severity="error">
           {t('initialPaymentPage.errors.memberNotFound')}
         </Alert>
@@ -229,7 +229,7 @@ export const InitialPaymentPage: React.FC = () => {
 
   if (paymentsError) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "md", py: 4 }}>
         <Alert severity="error">
           {t('initialPaymentPage.errors.paymentsError')}
         </Alert>
@@ -243,8 +243,8 @@ export const InitialPaymentPage: React.FC = () => {
   // Show loading while waiting for payment to be created by backend
   if (!paymentsLoading && member && !pendingPayment && !hasWaitedEnough) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
-        <Box display="flex" flexDirection="column" alignItems="center" gap={2}>
+      <Container sx={{ maxWidth: "md", py: 4 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
           <CircularProgress />
           <Typography variant="body1" color="text.secondary">
             {t('initialPaymentPage.loading.preparingPayment')}
@@ -258,7 +258,7 @@ export const InitialPaymentPage: React.FC = () => {
   // This prevents showing the error during backend async payment creation
   if (!paymentsLoading && member && !pendingPayment && hasWaitedEnough) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
+      <Container sx={{ maxWidth: "md", py: 4 }}>
         <Alert severity="error">
           {t('initialPaymentPage.errors.noPendingPayment')}
         </Alert>
@@ -272,8 +272,8 @@ export const InitialPaymentPage: React.FC = () => {
   // Don't render form if pendingPayment is not available yet
   if (!pendingPayment) {
     return (
-      <Container maxWidth="md" sx={{ py: 4 }}>
-        <Box display="flex" justifyContent="center">
+      <Container sx={{ maxWidth: "md", py: 4 }}>
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
           <CircularProgress />
         </Box>
       </Container>
@@ -281,7 +281,7 @@ export const InitialPaymentPage: React.FC = () => {
   }
 
   return (
-    <Container maxWidth="md" sx={{ py: 4 }}>
+    <Container sx={{ maxWidth: "md", py: 4 }}>
       {/* Breadcrumbs */}
       <Box sx={{ mb: 3 }}>
         <Breadcrumbs separator={<NavigateNext fontSize="small" />} aria-label="breadcrumb">

@@ -107,7 +107,7 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.table.memberNumber')}:
               </Typography>
-              <Typography variant="body2" fontWeight="medium">
+              <Typography sx={{ fontWeight: "medium" }} variant="body2">
                 {getDebtorMemberNumber(debtor)}
               </Typography>
             </Box>
@@ -115,7 +115,7 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.details.email')}:
               </Typography>
-              <Typography variant="body2" fontWeight="medium">
+              <Typography sx={{ fontWeight: "medium" }} variant="body2">
                 {getDebtorEmail(debtor)}
               </Typography>
             </Box>
@@ -123,7 +123,7 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.details.phone')}:
               </Typography>
-              <Typography variant="body2" fontWeight="medium">
+              <Typography sx={{ fontWeight: "medium" }} variant="body2">
                 {getDebtorPhone(debtor)}
               </Typography>
             </Box>
@@ -132,7 +132,7 @@ export function DebtDetailsDialog({
                 <Typography variant="body2" color="text.secondary">
                   {t('delinquent.details.familyMembers')}:
                 </Typography>
-                <Typography variant="body2" fontWeight="medium">
+                <Typography sx={{ fontWeight: "medium" }} variant="body2">
                   {debtor.family.totalMembers}
                 </Typography>
               </Box>
@@ -152,9 +152,8 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.table.totalDebt')}:
               </Typography>
-              <Typography
+              <Typography sx={{ fontWeight: "bold" }}
                 variant="body2"
-                fontWeight="bold"
                 color="error.main"
               >
                 {formatCurrency(debtor.totalDebt)}
@@ -164,7 +163,7 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.table.oldestDebt')}:
               </Typography>
-              <Typography variant="body2" fontWeight="medium">
+              <Typography sx={{ fontWeight: "medium" }} variant="body2">
                 {t('delinquent.table.daysOverdue', {
                   count: debtor.oldestDebtDays,
                 })}
@@ -174,7 +173,7 @@ export function DebtDetailsDialog({
               <Typography variant="body2" color="text.secondary">
                 {t('delinquent.details.oldestDebtDate')}:
               </Typography>
-              <Typography variant="body2" fontWeight="medium">
+              <Typography sx={{ fontWeight: "medium" }} variant="body2">
                 {formatDate(debtor.oldestDebtDate)}
               </Typography>
             </Box>
@@ -184,7 +183,7 @@ export function DebtDetailsDialog({
                   <Typography variant="body2" color="text.secondary">
                     {t('delinquent.table.lastPayment')}:
                   </Typography>
-                  <Typography variant="body2" fontWeight="medium">
+                  <Typography sx={{ fontWeight: "medium" }} variant="body2">
                     {formatDate(debtor.lastPaymentDate)}
                   </Typography>
                 </Box>
@@ -195,7 +194,7 @@ export function DebtDetailsDialog({
                     <Typography variant="body2" color="text.secondary">
                       {t('delinquent.details.lastPaymentAmount')}:
                     </Typography>
-                    <Typography variant="body2" fontWeight="medium">
+                    <Typography sx={{ fontWeight: "medium" }} variant="body2">
                       {formatCurrency(debtor.lastPaymentAmount)}
                     </Typography>
                   </Box>
@@ -233,7 +232,7 @@ export function DebtDetailsDialog({
                         alignItems: 'center',
                       }}
                     >
-                      <Typography variant="body2" fontWeight="medium">
+                      <Typography sx={{ fontWeight: "medium" }} variant="body2">
                         {formatCurrency(payment.amount)}
                       </Typography>
                       <Chip
@@ -250,10 +249,9 @@ export function DebtDetailsDialog({
                         {formatDate(payment.createdAt)}
                       </Typography>
                       {payment.notes && (
-                        <Typography
+                        <Typography sx={{ display: "block" }}
                           variant="caption"
                           color="text.secondary"
-                          display="block"
                         >
                           {payment.notes}
                         </Typography>

@@ -68,7 +68,7 @@ export const RequestPasswordResetPage: React.FC = () => {
   }
 
   return (
-    <Container component="main" maxWidth="xs">
+    <Container sx={{ maxWidth: "xs" }} component="main">
       <Box
         sx={{
           marginTop: 8,

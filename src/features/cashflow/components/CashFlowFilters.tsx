@@ -57,7 +57,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
 
   return (
     <Box>
-      <Grid container spacing={1.5} alignItems="center">
+      <Grid sx={{ alignItems: "center" }} container spacing={1.5}>
         {/* Rango de fechas */}
         <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
           <DatePicker
@@ -112,7 +112,7 @@ export const CashFlowFilters = ({ filters, onChange }: CashFlowFiltersProps) => 
 
         {/* Botones */}
         <Grid size={{ xs: 12, md: 2 }}>
-          <Box display="flex" gap={1} flexDirection={{ xs: 'row', md: 'row' }}>
+          <Box sx={{ display: "flex", gap: 1, flexDirection: { xs: 'row', md: 'row' } }}>
             <Button
               variant="contained"
               onClick={handleApplyFilters}

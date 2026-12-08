@@ -86,12 +86,12 @@ export function MemberDetailsPage() {
   return (
     <Box>
       {/* Header */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
         <Box>
           <Typography variant="h4" component="h1" gutterBottom>
             {t('details.title')}
           </Typography>
-          <Stack direction="row" spacing={2} alignItems="center">
+          <Stack sx={{ alignItems: "center" }} direction="row" spacing={2}>
             <Typography variant="h6" color="text.secondary">
               {member.nombre} {member.apellidos}
             </Typography>
@@ -141,7 +141,7 @@ export function MemberDetailsPage() {
                   <Typography variant="caption" color="text.secondary">
                     {t('details.memberNumber')}
                   </Typography>
-                  <Typography variant="body1" fontWeight="medium">
+                  <Typography sx={{ fontWeight: "medium" }} variant="body1">
                     {member.numero_socio}
                   </Typography>
                 </Box>

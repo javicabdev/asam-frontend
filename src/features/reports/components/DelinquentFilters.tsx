@@ -54,7 +54,7 @@ export function DelinquentFilters({
   return (
     <Card>
       <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
-        <Grid container spacing={1.5} alignItems="center">
+        <Grid sx={{ alignItems: "center" }} container spacing={1.5}>
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <TextField
               fullWidth
@@ -108,7 +108,7 @@ export function DelinquentFilters({
               onChange={(e) =>
                 onUpdateFilters({ minAmount: Number(e.target.value) })
               }
-              inputProps={{ min: 0, step: 10 }}
+              slotProps={{ htmlInput: { min: 0, step: 10 } }}
             />
           </Grid>
 

@@ -99,10 +99,10 @@ export const InitialPaymentForm: React.FC<InitialPaymentFormComponentProps> = ({
           fullWidth
           required
           margin="normal"
-          inputProps={{
+          slotProps={{ htmlInput: {
             min: 0,
             step: 0.01,
-          }}
+          } }}
           helperText={t('initialPaymentForm.amountHelper')}
         />
 

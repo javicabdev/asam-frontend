@@ -182,15 +182,17 @@ export const MemberAutocomplete: React.FC<MemberAutocompleteProps> = ({
           required={required}
           placeholder={t('form.memberSearch.placeholder')}
           size={size}
-          InputProps={{
-            ...params.InputProps,
+          slotProps={{
+            ...params.slotProps,
+            input: {
+            ...params.slotProps.input,
             endAdornment: (
               <>
                 {loading ? <CircularProgress color="inherit" size={20} /> : null}
-                {params.InputProps.endAdornment}
+                {params.slotProps.input.endAdornment}
               </>
             ),
-          }}
+          } }}
         />
       )}
     />

@@ -139,15 +139,14 @@ export const RepatriationFormDialog = ({
                     type="number"
                     fullWidth
                     label={`${t('repatriation.form.amount')} *`}
-                    inputProps={{
+                    slotProps={{ htmlInput: {
                       step: '0.01',
                       min: '0',
                       max: '999999.99',
-                    }}
-                    InputProps={{
+                    }, input: {
                       startAdornment: '-',
                       endAdornment: '€',
-                    }}
+                    } }}
                     error={!!errors.amount}
                     helperText={errors.amount?.message}
                     onChange={(e) => {

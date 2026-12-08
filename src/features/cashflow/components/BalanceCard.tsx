@@ -18,11 +18,11 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
   return (
     <Card elevation={2}>
       <CardContent sx={{ py: 1.5, '&:last-child': { pb: 1.5 } }}>
-        <Grid container spacing={2} alignItems="center">
+        <Grid sx={{ alignItems: "center" }} container spacing={2}>
           {/* Total Ingresos */}
           <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography sx={{ display: "block" }} variant="caption" color="text.secondary">
                 {t('balance.totalIncome')}
               </Typography>
               <Typography
@@ -37,7 +37,7 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
           {/* Total Gastos */}
           <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography sx={{ display: "block" }} variant="caption" color="text.secondary">
                 {t('balance.totalExpenses')}
               </Typography>
               <Typography
@@ -52,10 +52,10 @@ export const BalanceCard = ({ balance }: BalanceCardProps) => {
           {/* Balance Final */}
           <Grid size={{ xs: 12, sm: 4 }}>
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography sx={{ display: "block" }} variant="caption" color="text.secondary">
                 {t('balance.currentBalance')}
               </Typography>
-              <Box display="flex" alignItems="center" gap={0.5}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                 <Typography
                   variant="h6"
                   sx={{

@@ -64,7 +64,7 @@ export default function CashFlowPage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       {/* Header */}
-      <Box mb={3} display="flex" justifyContent="space-between" alignItems="center">
+      <Box sx={{ mb: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Typography variant="h4" component="h1">
           💰 {t('title')}
         </Typography>

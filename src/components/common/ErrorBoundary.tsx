@@ -1,6 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react'
 import { Box, Button, Container, Typography, Paper, Alert } from '@mui/material'
-import { ErrorOutline, Refresh } from '@mui/icons-material'
+import { ErrorOutlined as ErrorOutline, Refresh } from '@mui/icons-material'
 
 interface Props {
   children: ReactNode
@@ -73,15 +73,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
       // Default error UI
       return (
-        <Container maxWidth="md">
-          <Box
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            justifyContent="center"
-            minHeight="100vh"
-            textAlign="center"
-            py={4}
+        <Container sx={{ maxWidth: "md" }}>
+          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", textAlign: "center", py: 4 }}
           >
             <Paper elevation={3} sx={{ p: 4, width: '100%', maxWidth: 600 }}>
               <ErrorOutline color="error" sx={{ fontSize: 64, mb: 2 }} />
@@ -90,7 +83,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 ¡Ups! Algo salió mal
               </Typography>
 
-              <Typography variant="body1" color="text.secondary" paragraph>
+              <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
                 Ha ocurrido un error inesperado. Esto no debería haber pasado.
               </Typography>
 
@@ -117,7 +110,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 </Alert>
               )}
 
-              <Box display="flex" gap={2} justifyContent="center" mt={3}>
+              <Box sx={{ display: "flex", gap: 2, justifyContent: "center", mt: 3 }}>
                 <Button
                   variant="contained"
                   color="primary"

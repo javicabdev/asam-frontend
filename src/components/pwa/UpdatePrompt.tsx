@@ -19,7 +19,12 @@ export const UpdatePrompt: React.FC = () => {
   }
 
   return (
-    <Snackbar open={needRefresh} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
+    <Snackbar
+      open={needRefresh}
+      anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      // Keep clear of the iPhone notch / status bar in standalone mode.
+      sx={{ mt: 'env(safe-area-inset-top)' }}
+    >
       <Alert
         severity="info"
         icon={<UpdateIcon fontSize="inherit" />}

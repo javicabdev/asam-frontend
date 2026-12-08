@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useQuery } from '@apollo/client/react'
 import {
   GetNextMemberNumberDocument
@@ -33,12 +34,13 @@ export function useNextMemberNumber({
     errorPolicy: 'ignore',
   })
 
+  // Random suffix for the fallback value, drawn once so it stays stable across renders
+  const [fallbackSuffix] = useState(() => Math.floor(Math.random() * 90000) + 10000) // 10000-99999
+
   // If query fails, generate a fallback value
   const getFallbackNumber = (): string => {
     const prefix = isFamily ? 'A' : 'B'
-    // Generate a random unique number
-    const randomNum = Math.floor(Math.random() * 90000) + 10000 // 10000-99999
-    return `${prefix}${randomNum}`
+    return `${prefix}${fallbackSuffix}`
   }
 
   const memberNumberData = data?.getNextMemberNumber

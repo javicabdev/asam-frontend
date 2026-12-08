@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 import {
   Box,
   Paper,
@@ -196,42 +196,54 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   // Note: This shows total users, not filtered by role. Backend would need to support role filter for accurate count.
 
 
-  const handleDelete = (userId: string) => {
-    if (window.confirm(t('table.actions.deleteConfirm'))) {
-      void deleteUser({ variables: { id: userId } })
-    }
-  }
+  const handleDelete = useCallback(
+    (userId: string) => {
+      if (window.confirm(t('table.actions.deleteConfirm'))) {
+        void deleteUser({ variables: { id: userId } })
+      }
+    },
+    [t, deleteUser]
+  )
 
-  const handleToggleStatus = (user: User) => {
-    const confirmMessage = user.isActive
-      ? t('table.actions.deactivateConfirm', `¿Estás seguro de que deseas desactivar este usuario?`)
-      : t('table.actions.activateConfirm', `¿Estás seguro de que deseas activar este usuario?`)
+  const handleToggleStatus = useCallback(
+    (user: User) => {
+      const confirmMessage = user.isActive
+        ? t('table.actions.deactivateConfirm', `¿Estás seguro de que deseas desactivar este usuario?`)
+        : t('table.actions.activateConfirm', `¿Estás seguro de que deseas activar este usuario?`)
 
-    if (window.confirm(confirmMessage)) {
-      void toggleUserStatus({
-        variables: {
-          input: {
-            id: user.id,
-            isActive: !user.isActive,
+      if (window.confirm(confirmMessage)) {
+        void toggleUserStatus({
+          variables: {
+            input: {
+              id: user.id,
+              isActive: !user.isActive,
+            },
           },
-        },
-      })
-    }
-  }
+        })
+      }
+    },
+    [t, toggleUserStatus]
+  )
 
-  const canDeleteUser = (user: User) => {
-    // Cannot delete yourself
-    if (currentUser?.id === user.id) return false
-    // Cannot delete admin "javi"
-    return !(user.role === 'admin' && user.username.toLowerCase() === 'javi')
-  }
+  const canDeleteUser = useCallback(
+    (user: User) => {
+      // Cannot delete yourself
+      if (currentUser?.id === user.id) return false
+      // Cannot delete admin "javi"
+      return !(user.role === 'admin' && user.username.toLowerCase() === 'javi')
+    },
+    [currentUser]
+  )
 
-  const canToggleStatus = (user: User) => {
-    // Cannot deactivate yourself
-    if (currentUser?.id === user.id) return false
-    // Cannot deactivate admin "javi"
-    return !(user.role === 'admin' && user.username.toLowerCase() === 'javi')
-  }
+  const canToggleStatus = useCallback(
+    (user: User) => {
+      // Cannot deactivate yourself
+      if (currentUser?.id === user.id) return false
+      // Cannot deactivate admin "javi"
+      return !(user.role === 'admin' && user.username.toLowerCase() === 'javi')
+    },
+    [currentUser]
+  )
 
   // Custom locale text for DataGrid
   const customLocaleText = useMemo(() => ({
@@ -428,7 +440,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
         ),
       },
     ],
-    [t, tabValue, currentUser, deleteLoading, toggleLoading, onEditUser]
+    [t, tabValue, currentUser?.id, deleteLoading, toggleLoading, onEditUser, canDeleteUser, canToggleStatus, handleDelete, handleToggleStatus]
   )
 
   if (error) {

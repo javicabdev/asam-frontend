@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import {
@@ -33,22 +33,18 @@ export default function CashFlowPage() {
   const [filters, setFilters] = useState<CashFlowFiltersType>({})
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(25)
-  const [openTransactionForm, setOpenTransactionForm] = useState(false)
+  // Abrir diálogo automáticamente si viene desde quick actions
+  const [openTransactionForm, setOpenTransactionForm] = useState(
+    () => (location.state as { openTransactionForm?: boolean } | null)?.openTransactionForm === true
+  )
   const [openRepatriationForm, setOpenRepatriationForm] = useState(false)
   const [transactionToEdit, setTransactionToEdit] = useState<CashFlowTransaction | null>(null)
 
-  // Abrir diálogo automáticamente si viene desde quick actions
-  useEffect(() => {
-    const navigationState = location.state as { openTransactionForm?: boolean } | null
-    if (navigationState?.openTransactionForm) {
-      setOpenTransactionForm(true)
-    }
-  }, [location.state])
-
   // Resetear página cuando cambien los filtros
-  useEffect(() => {
+  const handleFiltersChange = (newFilters: CashFlowFiltersType) => {
+    setFilters(newFilters)
     setPage(1)
-  }, [filters])
+  }
 
   // Queries
   const { balance, loading: balanceLoading } = useBalance()
@@ -104,7 +100,7 @@ export default function CashFlowPage() {
 
       {/* Filtros */}
       <Paper sx={{ mt: 2, p: 1.5 }}>
-        <CashFlowFilters filters={filters} onChange={setFilters} />
+        <CashFlowFilters filters={filters} onChange={handleFiltersChange} />
       </Paper>
 
       {/* Tabla de Transacciones */}

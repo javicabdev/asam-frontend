@@ -86,7 +86,10 @@ export default defineConfig(
       'security/detect-no-csrf-before-method-override': 'error',
       'security/detect-non-literal-fs-filename': 'warn',
       'security/detect-non-literal-require': 'warn',
-      'security/detect-object-injection': 'warn',
+      // Off: it flags every `obj[key]` lookup, and in this TypeScript code base the keys are
+      // already constrained by the type system (enums, string unions, numeric indexes), so it only
+      // produced false positives. The other security rules stay on.
+      'security/detect-object-injection': 'off',
       'security/detect-possible-timing-attacks': 'warn',
       'security/detect-pseudoRandomBytes': 'error',
     },

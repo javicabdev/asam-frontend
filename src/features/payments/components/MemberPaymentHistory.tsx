@@ -17,7 +17,12 @@ import {
 import { useNavigate } from 'react-router'
 import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
-import { Receipt as ReceiptIcon, Launch as LaunchIcon, CheckCircleOutlined as ConfirmIcon } from '@mui/icons-material'
+import {
+  Receipt as ReceiptIcon,
+  Launch as LaunchIcon,
+  CheckCircleOutlined as ConfirmIcon,
+  Block as CancelIcon,
+} from '@mui/icons-material'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -26,6 +31,8 @@ import { useMemberPayments, MemberPayment } from '../hooks/useMemberPayments'
 import { PaymentStatusChip } from './PaymentStatusChip'
 import { useReceiptGenerator } from '../hooks/useReceiptGenerator'
 import { ConfirmPaymentDialog } from './ConfirmPaymentDialog'
+import { CancelPaymentDialog } from './CancelPaymentDialog'
+import { useAuthStore } from '@/stores/authStore'
 import type { PaymentListItem } from '../types'
 
 interface MemberPaymentHistoryProps {
@@ -48,6 +55,8 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
     open: false,
     payment: null,
   })
+  const [paymentToCancel, setPaymentToCancel] = useState<PaymentListItem | null>(null)
+  const isAdmin = useAuthStore((state) => state.user?.role === 'admin')
 
   // Format currency to EUR
   const formatCurrency = (amount: number): string => {
@@ -100,6 +109,24 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
     return method
   }
 
+  // Transform MemberPayment to the PaymentListItem shape the dialogs expect
+  const toPaymentListItem = (payment: MemberPayment): PaymentListItem => {
+    const isFamilyPayment = payment.member.tipo_membresia === 'FAMILY'
+    return {
+      id: payment.id,
+      memberId: payment.member.miembro_id,
+      memberName: `${payment.member.nombre} ${payment.member.apellidos}`,
+      memberNumber: payment.member.numero_socio,
+      familyName: isFamilyPayment ? `Familia ${payment.member.numero_socio}` : undefined,
+      amount: payment.amount,
+      paymentDate: payment.payment_date,
+      status: payment.status as 'PENDING' | 'PAID' | 'CANCELLED',
+      paymentMethod: payment.payment_method,
+      notes: payment.notes,
+      membershipFeeYear: payment.membership_fee?.year ?? null,
+    }
+  }
+
   // Handle download receipt
   const handleDownloadReceipt = async (payment: MemberPayment) => {
     try {
@@ -112,23 +139,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
         return
       }
 
-      // Transform MemberPayment (nested GraphQL structure) to PaymentListItem (flat structure)
-      const isFamilyPayment = payment.member.tipo_membresia === 'FAMILY'
-      const paymentListItem: PaymentListItem = {
-        id: payment.id,
-        memberId: payment.member.miembro_id,
-        memberName: `${payment.member.nombre} ${payment.member.apellidos}`,
-        memberNumber: payment.member.numero_socio,
-        familyName: isFamilyPayment ? `Familia ${payment.member.numero_socio}` : undefined,
-        amount: payment.amount,
-        paymentDate: payment.payment_date,
-        status: payment.status as 'PENDING' | 'PAID' | 'CANCELLED',
-        paymentMethod: payment.payment_method,
-        notes: payment.notes,
-        membershipFeeYear: payment.membership_fee?.year ?? null,
-      }
-
-      await generateReceipt(paymentListItem, true)
+      await generateReceipt(toPaymentListItem(payment), true)
 
       enqueueSnackbar(t('history.receiptSuccess'), { variant: 'success' })
     } catch (error) {
@@ -142,23 +153,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
 
   // Handle confirm payment - open dialog
   const handleConfirmPayment = (payment: MemberPayment) => {
-    // Transform MemberPayment to PaymentListItem for the dialog
-    const isFamilyPayment = payment.member.tipo_membresia === 'FAMILY'
-    const paymentListItem: PaymentListItem = {
-      id: payment.id,
-      memberId: payment.member.miembro_id,
-      memberName: `${payment.member.nombre} ${payment.member.apellidos}`,
-      memberNumber: payment.member.numero_socio,
-      familyName: isFamilyPayment ? `Familia ${payment.member.numero_socio}` : undefined,
-      amount: payment.amount,
-      paymentDate: payment.payment_date,
-      status: payment.status as 'PENDING' | 'PAID' | 'CANCELLED',
-      paymentMethod: payment.payment_method,
-      notes: payment.notes,
-      membershipFeeYear: payment.membership_fee?.year ?? null,
-    }
-
-    setConfirmDialog({ open: true, payment: paymentListItem })
+    setConfirmDialog({ open: true, payment: toPaymentListItem(payment) })
   }
 
   // Handle dialog success - reload page to show updated data
@@ -290,6 +285,17 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
                           {t('history.confirmButton')}
                         </Button>
                       )}
+                      {isAdmin && payment.status.toUpperCase() === 'PENDING' && (
+                        <Button
+                          size="small"
+                          color="error"
+                          startIcon={<CancelIcon />}
+                          onClick={() => setPaymentToCancel(toPaymentListItem(payment))}
+                          sx={{ ml: 1 }}
+                        >
+                          {t('history.cancelButton')}
+                        </Button>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -317,6 +323,13 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
         payment={confirmDialog.payment}
         onClose={() => setConfirmDialog({ open: false, payment: null })}
         onSuccess={handleDialogSuccess}
+      />
+
+      <CancelPaymentDialog
+        open={paymentToCancel !== null}
+        payment={paymentToCancel}
+        onClose={() => setPaymentToCancel(null)}
+        onSuccess={() => window.location.reload()}
       />
     </Box>
   )

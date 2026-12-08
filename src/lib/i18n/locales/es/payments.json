@@ -204,7 +204,8 @@
       "CASH": "Efectivo",
       "TRANSFER": "Transferencia",
       "CARD": "Tarjeta"
-    }
+    },
+    "cancelPayment": "Anular pago"
   },
   "summary": {
     "title": "Pago Registrado Exitosamente",
@@ -256,6 +257,26 @@
     "successMessage": "Pago confirmado correctamente",
     "errorMessage": "Error al confirmar el pago"
   },
+  "cancelDialog": {
+    "title": "Anular pago pendiente",
+    "member": "Socio:",
+    "concept": "Concepto:",
+    "conceptAnnualFee": "Cuota Anual {{year}}",
+    "conceptOther": "Otro pago",
+    "amount": "Importe:",
+    "reasonLabel": "Motivo de la anulación",
+    "reasonPlaceholder": "Ej.: cuota generada por error",
+    "reasonHelper": "Obligatorio. Quedará guardado en las notas del pago.",
+    "reasonRequired": "Indica el motivo de la anulación",
+    "reasonMin": "El motivo debe tener al menos {{min}} caracteres",
+    "reasonMax": "El motivo no puede superar {{max}} caracteres",
+    "warning": "El pago pasará a CANCELADO y dejará de contar como deuda del socio. Esta acción no se puede deshacer desde la aplicación y las notas actuales del pago se sustituirán por el motivo.",
+    "back": "Volver",
+    "cancelling": "Anulando...",
+    "confirmButton": "Anular pago",
+    "successMessage": "Pago anulado correctamente",
+    "errorMessage": "Error al anular el pago"
+  },
   "editDialog": {
     "title": "Editar Pago",
     "subtitle": "Modifique los detalles del pago:",
@@ -304,7 +325,8 @@
     "errorNoMemberData": "Error: El pago no tiene datos de socio asociados. Por favor, contacte con soporte.",
     "receiptSuccess": "Recibo generado exitosamente",
     "receiptError": "Error al generar el recibo. Por favor, inténtelo de nuevo.",
-    "loadError": "Error al cargar el historial de pagos:"
+    "loadError": "Error al cargar el historial de pagos:",
+    "cancelButton": "Anular"
   },
   "status": {
     "pending": "Pendiente",

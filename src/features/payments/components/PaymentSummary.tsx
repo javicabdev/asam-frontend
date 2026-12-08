@@ -3,12 +3,12 @@ import { Paper, Typography, Box, Chip, Divider, Grid } from '@mui/material'
 import { CheckCircle } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
 import { formatPaymentDate, formatAmount, getPaymentStatusColor, getPaymentStatusLabel } from '../utils'
-import type { PaymentStatus } from '@/graphql/generated/schema'
 
 interface PaymentSummaryProps {
   amount: number
   paymentMethod: string
-  status: PaymentStatus | string // Allow string for backward compatibility
+  // A PaymentStatus value; plain strings are accepted for backward compatibility
+  status: string
   paymentDate: string
   notes?: string | null
 }

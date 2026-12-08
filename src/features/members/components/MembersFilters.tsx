@@ -32,7 +32,7 @@ export function MembersFilters({ onFilterChange }: MembersFiltersProps) {
     const newValue = value === '' ? undefined : value
     const updatedFilter = {
       ...localFilter,
-      [field]: newValue as MemberFilter[K],
+      [field]: newValue,
     }
 
     // Remove undefined values

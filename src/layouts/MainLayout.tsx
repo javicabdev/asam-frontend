@@ -376,9 +376,9 @@ export const MainLayout: React.FC = () => {
                 onClick={handleMenuOpen}
                 size="small"
                 sx={{ ml: 0.5 }}
-                aria-controls={Boolean(anchorEl) ? 'account-menu' : undefined}
+                aria-controls={anchorEl ? 'account-menu' : undefined}
                 aria-haspopup="true"
-                aria-expanded={Boolean(anchorEl) ? 'true' : undefined}
+                aria-expanded={anchorEl ? 'true' : undefined}
               >
                 <Avatar
                   sx={{

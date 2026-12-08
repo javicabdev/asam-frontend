@@ -1,7 +1,7 @@
 import { Chip } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { Person, Group } from '@mui/icons-material'
-import type { DebtorType } from '../types'
+import { DebtorType } from '../types'
 
 interface DebtorTypeChipProps {
   type: DebtorType
@@ -13,7 +13,7 @@ interface DebtorTypeChipProps {
 export function DebtorTypeChip({ type }: DebtorTypeChipProps) {
   const { t } = useTranslation('reports')
 
-  const isIndividual = type === 'INDIVIDUAL'
+  const isIndividual = type === DebtorType.INDIVIDUAL
 
   return (
     <Chip

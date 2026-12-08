@@ -446,13 +446,13 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
           <Tab
             icon={<AdminIcon />}
             label={t('table.tabs.admins')}
-            value={'admin' as UserRole}
+            value={'admin'}
             iconPosition="start"
           />
           <Tab
             icon={<UserIcon />}
             label={t('table.tabs.users')}
-            value={'user' as UserRole}
+            value={'user'}
             iconPosition="start"
           />
         </Tabs>

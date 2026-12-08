@@ -2,7 +2,7 @@ import { useQuery } from '@apollo/client/react'
 import {
   GetCashFlowDocument,
 } from '@/graphql/generated/operations'
-import { CashFlowTransaction, MemberRef } from '../types'
+import { CashFlowTransaction } from '../types'
 
 interface UseCashFlowResult {
   cashFlow: CashFlowTransaction | null
@@ -32,7 +32,7 @@ export const useCashFlow = (id: string): UseCashFlowResult => {
               firstName: data.getCashFlow.member.nombre,
               lastName: data.getCashFlow.member.apellidos,
               memberNumber: data.getCashFlow.member.numero_socio,
-            } as MemberRef)
+            })
           : null,
         payment: data.getCashFlow.payment
           ? {

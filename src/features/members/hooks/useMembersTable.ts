@@ -4,7 +4,7 @@ import { useQuery } from '@apollo/client/react'
 import { useNavigate } from 'react-router'
 
 import { LIST_MEMBERS_QUERY } from '../api/queries'
-import { Member, MemberFilter, SortDirection } from '../types'
+import { Member, MemberFilter } from '../types'
 import { MemberFilterInput } from '../api/types'
 
 interface UseMembersTableResult {
@@ -70,14 +70,13 @@ export function useMembersTable(): UseMembersTableResult {
   const handleSortChange = useCallback((field: string, direction: 'ASC' | 'DESC' | null) => {
     if (!direction) {
       setFilter((prev) => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { sort, ...rest } = prev
         return rest
       })
     } else {
       setFilter((prev) => ({
         ...prev,
-        sort: { field, direction: direction as SortDirection },
+        sort: { field, direction },
       }))
     }
   }, [])

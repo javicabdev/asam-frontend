@@ -89,6 +89,11 @@
     "installMessage": "Accede más rápido y úsala sin conexión",
     "dontShowAgain": "No mostrar de nuevo",
     "close": "Cerrar",
+    "update": {
+      "message": "Nueva versión disponible",
+      "action": "Actualizar",
+      "dismiss": "Ahora no"
+    },
     "offline": {
       "title": "Sin conexión",
       "message": "Estás navegando sin conexión. Algunas funciones pueden no estar disponibles.",

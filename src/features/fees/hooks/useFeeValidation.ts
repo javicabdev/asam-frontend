@@ -3,7 +3,6 @@ import type { FeeGenerationFormData } from '../types'
 
 export interface ValidationErrors {
   [key: string]: string | undefined
-  year?: string
   baseFeeAmount?: string
   familyFeeExtra?: string
 }
@@ -19,16 +18,7 @@ export const useFeeValidation = () => {
    */
   const validateForm = useCallback((data: FeeGenerationFormData): ValidationErrors => {
     const errors: ValidationErrors = {}
-    const currentYear = new Date().getFullYear()
-
-    // Validate year
-    if (!data.year) {
-      errors.year = 'El año es requerido'
-    } else if (data.year > currentYear) {
-      errors.year = `El año no puede ser mayor a ${currentYear}`
-    } else if (data.year < 2000) {
-      errors.year = 'El año debe ser mayor o igual a 2000'
-    }
+    // The year is not validated here: it comes from the backend, read-only
 
     // Validate base fee amount
     if (data.baseFeeAmount === undefined || data.baseFeeAmount === null) {

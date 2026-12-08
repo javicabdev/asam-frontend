@@ -113,7 +113,7 @@ export const FeeGenerationDialog: React.FC<FeeGenerationDialogProps> = ({
             {state.step === 'preview' && state.preview && (
               <FeeGenerationPreviewComponent
                 preview={state.preview}
-                onConfirm={confirmGeneration}
+                onConfirm={() => void confirmGeneration()}
                 onBack={goBack}
                 loading={generating}
               />

@@ -1,9 +1,11 @@
 import { useState, useCallback } from 'react'
 import { useGenerateAnnualFeesMutation } from '@/graphql/generated/operations'
 import { LIST_ANNUAL_FEES_QUERY } from '../api/queries'
+import { amountsChanged } from '../utils/generationOptions'
 import type {
   FeeGenerationState,
   FeeGenerationFormData,
+  FeeGenerationOptions,
   FeeGenerationPreview,
 } from '../types'
 
@@ -48,7 +50,7 @@ export const useFeeGeneration = () => {
    * Validate form data and show preview
    */
   const validateAndPreview = useCallback(
-    async (formData: FeeGenerationFormData, existingYears: readonly number[]) => {
+    (formData: FeeGenerationFormData, options: FeeGenerationOptions) => {
       try {
         setState((prev) => ({ ...prev, step: 'preview' }))
 
@@ -63,7 +65,11 @@ export const useFeeGeneration = () => {
           estimatedIndividualMembers: 0,
           estimatedFamilyMembers: 0,
           estimatedTotalAmount: 0,
-          feeExists: existingYears.includes(formData.year),
+          yearStatus: options.yearStatus,
+          previousAmounts:
+            options.yearStatus.kind === 'existing' && amountsChanged(options.amounts, formData)
+              ? options.amounts
+              : null,
         }
 
         setState((prev) => ({

@@ -10,33 +10,40 @@ import {
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { useFeeValidation, type ValidationErrors } from '../hooks/useFeeValidation'
-import type { FeeGenerationFormData } from '../types'
+import type { FeeAmounts, FeeGenerationFormData, FeeGenerationOptions } from '../types'
 
 interface FeeGenerationFormProps {
+  options: FeeGenerationOptions
   initialValues: FeeGenerationFormData
   onSubmit: (data: FeeGenerationFormData) => void
   disabled?: boolean
 }
 
+type AmountField = keyof FeeAmounts
+
 export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
+  options,
   initialValues,
   onSubmit,
   disabled = false,
 }) => {
   const { t } = useTranslation('fees')
   const { validateForm, isValid } = useFeeValidation()
-  const currentYear = new Date().getFullYear()
 
-  const [formData, setFormData] = useState<FeeGenerationFormData>(initialValues)
+  const { yearStatus } = options
+  const amountsLocked = yearStatus.kind === 'existing' && yearStatus.amountsLocked
+  // Locked amounts are always the stored ones, whatever was typed before
+  const [formData, setFormData] = useState<FeeGenerationFormData>(
+    amountsLocked ? { year: options.year, ...options.amounts } : initialValues
+  )
 
   const [errors, setErrors] = useState<ValidationErrors>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
 
-  const handleChange = (field: keyof FeeGenerationFormData) => (
+  const handleChange = (field: AmountField) => (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const value = event.target.value
-    const numValue = field === 'year' ? parseInt(value, 10) : parseFloat(value)
+    const numValue = parseFloat(event.target.value)
 
     setFormData((prev) => ({
       ...prev,
@@ -53,7 +60,7 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
     }
   }
 
-  const handleBlur = (field: keyof FeeGenerationFormData) => () => {
+  const handleBlur = (field: AmountField) => () => {
     setTouched((prev) => ({ ...prev, [field]: true }))
 
     // Validate on blur
@@ -68,7 +75,6 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
 
     // Mark all fields as touched
     setTouched({
-      year: true,
       baseFeeAmount: true,
       familyFeeExtra: true,
     })
@@ -92,24 +98,24 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
 
         <TextField
           fullWidth
-          required
-          type="number"
           label={t('generation.form.year')}
-          value={formData.year}
-          onChange={handleChange('year')}
-          onBlur={handleBlur('year')}
-          error={touched.year && !!errors.year}
-          helperText={
-            touched.year && errors.year
-              ? errors.year
-              : t('generation.form.yearHelp')
-          }
+          value={options.year}
+          helperText={t('generation.form.yearHelp')}
           disabled={disabled}
-          slotProps={{ htmlInput: {
-            min: 2000,
-            max: currentYear,
-          } }}
+          slotProps={{ htmlInput: { readOnly: true } }}
         />
+
+        {yearStatus.kind === 'existing' && !yearStatus.amountsLocked && (
+          <Alert severity="info">
+            {t('generation.form.existingInfo', { year: options.year })}
+          </Alert>
+        )}
+
+        {amountsLocked && (
+          <Alert severity="warning">
+            {t('generation.form.lockedWarning', { year: options.year })}
+          </Alert>
+        )}
 
         <TextField
           fullWidth
@@ -125,7 +131,7 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
               ? errors.baseFeeAmount
               : t('generation.form.baseFeeAmountHelp')
           }
-          disabled={disabled}
+          disabled={disabled || amountsLocked}
           slotProps={{ input: {
             startAdornment: <InputAdornment position="start">€</InputAdornment>,
             inputProps: { min: 0, step: 0.01 },
@@ -145,7 +151,7 @@ export const FeeGenerationForm: React.FC<FeeGenerationFormProps> = ({
               ? errors.familyFeeExtra
               : t('generation.form.familyFeeExtraHelp')
           }
-          disabled={disabled}
+          disabled={disabled || amountsLocked}
           slotProps={{ input: {
             startAdornment: <InputAdornment position="start">€</InputAdornment>,
             inputProps: { min: 0, step: 0.01 },

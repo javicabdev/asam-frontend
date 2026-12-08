@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
   Box,
   Button,
@@ -8,6 +8,8 @@ import {
   Paper,
   Grid,
   Divider,
+  Checkbox,
+  FormControlLabel,
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { FeeGenerationPreview } from '../types'
@@ -26,6 +28,9 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
   loading = false,
 }) => {
   const { t } = useTranslation('fees')
+  const [changeAcknowledged, setChangeAcknowledged] = useState(false)
+  const { previousAmounts, yearStatus } = preview
+  const canConfirm = previousAmounts === null || changeAcknowledged
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('es-ES', {
@@ -41,9 +46,38 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
           {t('generation.preview.title', { year: preview.year })}
         </Typography>
 
-        {preview.feeExists && (
+        {yearStatus.kind === 'existing' && previousAmounts === null && (
           <Alert severity="warning">
             {t('generation.preview.alreadyExistsWarning')}
+          </Alert>
+        )}
+
+        {previousAmounts !== null && (
+          <Alert severity="error">
+            <Stack spacing={1}>
+              <Typography variant="subtitle2">
+                {t('generation.preview.amountsChangeTitle', { year: preview.year })}
+              </Typography>
+              <Typography variant="body2">
+                {t('generation.preview.baseFeeAmount')}: {formatCurrency(previousAmounts.baseFeeAmount)} → {formatCurrency(preview.baseFeeAmount)}
+              </Typography>
+              <Typography variant="body2">
+                {t('generation.preview.familyFeeExtra')}: {formatCurrency(previousAmounts.familyFeeExtra)} → {formatCurrency(preview.familyFeeExtra)}
+              </Typography>
+              <Typography variant="body2">
+                {t('generation.preview.amountsChangeBody')}
+              </Typography>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={changeAcknowledged}
+                    onChange={(e) => setChangeAcknowledged(e.target.checked)}
+                    disabled={loading}
+                  />
+                }
+                label={t('generation.preview.amountsChangeConfirm')}
+              />
+            </Stack>
           </Alert>
         )}
 
@@ -132,10 +166,12 @@ export const FeeGenerationPreviewComponent: React.FC<FeeGenerationPreviewProps> 
           <Button
             variant="contained"
             onClick={onConfirm}
-            disabled={loading}
+            disabled={loading || !canConfirm}
             size="large"
           >
-            {t('generation.preview.confirm')}
+            {yearStatus.kind === 'new'
+              ? t('generation.preview.confirmCreate', { year: preview.year })
+              : t('generation.preview.confirmUpdate', { year: preview.year })}
           </Button>
         </Box>
       </Stack>

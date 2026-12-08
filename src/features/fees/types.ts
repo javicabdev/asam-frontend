@@ -8,12 +8,36 @@ import type {
 export type { GenerateAnnualFeesInput, GenerateAnnualFeesResponse, PaymentGenerationDetail }
 
 /**
- * Form data for generating annual fees
+ * Amounts of an annual fee. The family fee is base + extra.
  */
-export interface FeeGenerationFormData {
-  year: number
+export interface FeeAmounts {
   baseFeeAmount: number
   familyFeeExtra: number
+}
+
+/**
+ * Whether the allowed year already has a fee. A locked year has collected
+ * payments, so its amounts can't change (only missing members are added).
+ */
+export type FeeYearStatus =
+  | { kind: 'new' }
+  | { kind: 'existing'; amountsLocked: boolean }
+
+/**
+ * What the generation dialog may do right now, as decided by the backend
+ */
+export interface FeeGenerationOptions {
+  year: number
+  amounts: FeeAmounts
+  yearStatus: FeeYearStatus
+}
+
+/**
+ * Form data for generating annual fees. The year is not editable:
+ * it always comes from FeeGenerationOptions.
+ */
+export interface FeeGenerationFormData extends FeeAmounts {
+  year: number
 }
 
 /**
@@ -41,7 +65,9 @@ export interface FeeGenerationPreview {
   estimatedIndividualMembers: number
   estimatedFamilyMembers: number
   estimatedTotalAmount: number
-  feeExists: boolean
+  yearStatus: FeeYearStatus
+  // Stored amounts that this run will overwrite; null when nothing changes
+  previousAmounts: FeeAmounts | null
 }
 
 /**

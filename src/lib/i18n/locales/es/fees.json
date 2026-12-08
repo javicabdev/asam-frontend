@@ -20,13 +20,16 @@
     "form": {
       "description": "Configure los montos para las cuotas anuales del año seleccionado.",
       "year": "Año",
-      "yearHelp": "Año para el cual se generarán las cuotas",
+      "yearHelp": "Lo calcula el sistema: es el único año que se puede generar ahora",
       "baseFeeAmount": "Cuota Base",
       "baseFeeAmountHelp": "Monto base de la cuota anual",
       "familyFeeExtra": "Extra Familiar",
       "familyFeeExtraHelp": "Monto adicional para membresías familiares",
       "continue": "Continuar",
-      "validationError": "Por favor, corrige los errores antes de continuar"
+      "validationError": "Por favor, corrige los errores antes de continuar",
+      "existingInfo": "Las cuotas de {{year}} ya existen. Puedes corregir los importes mientras nadie haya pagado, o continuar para crear las de los socios que falten.",
+      "lockedWarning": "Ya hay pagos cobrados de {{year}}, así que sus importes no se pueden cambiar. Si hay un error, avisa al administrador. Puedes continuar para crear las cuotas de los socios que falten.",
+      "optionsError": "No se pudo consultar qué año se puede generar. Inténtalo de nuevo más tarde."
     },
     "preview": {
       "title": "Vista Previa - Año {{year}}",
@@ -40,7 +43,11 @@
       "totalMembers": "Total de Socios",
       "totalExpected": "Total Esperado",
       "confirmMessage": "Al confirmar, se generarán pagos pendientes para los socios activos dados de alta ese año o antes.",
-      "confirm": "Confirmar y Generar"
+      "amountsChangeTitle": "Vas a cambiar los importes de {{year}}",
+      "amountsChangeBody": "Se actualizarán todas las cuotas pendientes de ese año.",
+      "amountsChangeConfirm": "Entiendo que cambiarán los importes de las cuotas pendientes",
+      "confirmCreate": "Generar cuotas {{year}}",
+      "confirmUpdate": "Corregir / completar cuotas {{year}}"
     },
     "generating": {
       "title": "Generando cuotas...",

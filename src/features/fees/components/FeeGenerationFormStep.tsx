@@ -1,22 +1,22 @@
 import React from 'react'
 import { Alert, Box, CircularProgress } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import { useListAnnualFeesQuery } from '@/graphql/generated/operations'
-import { getDefaultFeeFormData } from '../utils/defaultFormData'
+import { useAnnualFeeGenerationOptionsQuery } from '@/graphql/generated/operations'
+import { toGenerationOptions } from '../utils/generationOptions'
 import { FeeGenerationForm } from './FeeGenerationForm'
-import type { FeeGenerationFormData } from '../types'
+import type { FeeGenerationFormData, FeeGenerationOptions } from '../types'
 
 interface FeeGenerationFormStepProps {
   savedFormData: FeeGenerationFormData | null
-  onSubmit: (data: FeeGenerationFormData, existingYears: readonly number[]) => void
+  onSubmit: (data: FeeGenerationFormData, options: FeeGenerationOptions) => void
   disabled?: boolean
 }
 
 /**
  * Form step of the fee generation flow.
  *
- * Loads the existing annual fees so the form can be prefilled from the latest
- * one and the preview can flag when the chosen year already has a fee.
+ * Loads from the backend the only year that can be generated now, its proposed
+ * amounts and whether they can still change.
  * Financial data: always fetched from the network, never from the cache.
  */
 export const FeeGenerationFormStep: React.FC<FeeGenerationFormStepProps> = ({
@@ -25,10 +25,10 @@ export const FeeGenerationFormStep: React.FC<FeeGenerationFormStepProps> = ({
   disabled = false,
 }) => {
   const { t } = useTranslation('fees')
-  const { data, error } = useListAnnualFeesQuery({ fetchPolicy: 'network-only' })
+  const { data, error } = useAnnualFeeGenerationOptionsQuery({ fetchPolicy: 'network-only' })
 
   if (error) {
-    return <Alert severity="error">{t('list.error')}</Alert>
+    return <Alert severity="error">{t('generation.form.optionsError')}</Alert>
   }
 
   if (!data) {
@@ -39,13 +39,16 @@ export const FeeGenerationFormStep: React.FC<FeeGenerationFormStepProps> = ({
     )
   }
 
-  const fees = data.listAnnualFees
-  const existingYears = fees.map((f) => f.year)
+  const options = toGenerationOptions(data.annualFeeGenerationOptions)
+  // Saved data from a previous "Back" only applies to the same year
+  const initialValues =
+    savedFormData?.year === options.year ? savedFormData : { year: options.year, ...options.amounts }
 
   return (
     <FeeGenerationForm
-      initialValues={savedFormData ?? getDefaultFeeFormData(fees, new Date().getFullYear())}
-      onSubmit={(d) => onSubmit(d, existingYears)}
+      options={options}
+      initialValues={initialValues}
+      onSubmit={(d) => onSubmit(d, options)}
       disabled={disabled}
     />
   )

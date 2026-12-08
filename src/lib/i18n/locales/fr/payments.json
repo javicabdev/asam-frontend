@@ -204,7 +204,8 @@
       "CASH": "Espèces",
       "TRANSFER": "Virement",
       "CARD": "Carte"
-    }
+    },
+    "cancelPayment": "Annuler le paiement"
   },
   "summary": {
     "title": "Paiement Enregistré avec Succès",
@@ -256,6 +257,26 @@
     "successMessage": "Paiement confirmé avec succès",
     "errorMessage": "Erreur lors de la confirmation du paiement"
   },
+  "cancelDialog": {
+    "title": "Annuler un paiement en attente",
+    "member": "Membre :",
+    "concept": "Concept :",
+    "conceptAnnualFee": "Cotisation annuelle {{year}}",
+    "conceptOther": "Autre paiement",
+    "amount": "Montant :",
+    "reasonLabel": "Motif de l'annulation",
+    "reasonPlaceholder": "Ex. : cotisation générée par erreur",
+    "reasonHelper": "Obligatoire. Il sera enregistré dans les notes du paiement.",
+    "reasonRequired": "Indiquez le motif de l'annulation",
+    "reasonMin": "Le motif doit contenir au moins {{min}} caractères",
+    "reasonMax": "Le motif ne peut pas dépasser {{max}} caractères",
+    "warning": "Le paiement passera à ANNULÉ et ne comptera plus comme dette du membre. Cette action ne peut pas être annulée depuis l'application et les notes actuelles du paiement seront remplacées par le motif.",
+    "back": "Retour",
+    "cancelling": "Annulation...",
+    "confirmButton": "Annuler le paiement",
+    "successMessage": "Paiement annulé avec succès",
+    "errorMessage": "Erreur lors de l'annulation du paiement"
+  },
   "editDialog": {
     "title": "Modifier le Paiement",
     "subtitle": "Modifiez les détails du paiement :",
@@ -304,7 +325,8 @@
     "errorNoMemberData": "Erreur : Le paiement n'a pas de données de membre associées. Veuillez contacter le support.",
     "receiptSuccess": "Reçu généré avec succès",
     "receiptError": "Erreur lors de la génération du reçu. Veuillez réessayer.",
-    "loadError": "Erreur lors du chargement de l'historique des paiements :"
+    "loadError": "Erreur lors du chargement de l'historique des paiements :",
+    "cancelButton": "Annuler"
   },
   "status": {
     "pending": "En attente",

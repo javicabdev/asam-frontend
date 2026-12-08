@@ -204,7 +204,8 @@
       "CASH": "Xaalis",
       "TRANSFER": "Yóbbale",
       "CARD": "Kaar"
-    }
+    },
+    "cancelPayment": "Neenal fay bi"
   },
   "summary": {
     "title": "Fay Bi Bindu Na Bu Baax",
@@ -256,6 +257,26 @@
     "successMessage": "Dëggal nañu fay bi bu baax",
     "errorMessage": "Njuumte ci dëggal fay bi"
   },
+  "cancelDialog": {
+    "title": "Neenal fay bu nekkagul",
+    "member": "Manqeb:",
+    "concept": "Lu mu jëm:",
+    "conceptAnnualFee": "Kotisaasiyoŋ {{year}}",
+    "conceptOther": "Beneen fay",
+    "amount": "Njëg:",
+    "reasonLabel": "Lu tax ñu neenal ko",
+    "reasonPlaceholder": "Misaal: kotisaasiyoŋ bu ñu juumee",
+    "reasonHelper": "War na. Dinañu ko bind ci notu fay bi.",
+    "reasonRequired": "Wax lu tax ñu neenal ko",
+    "reasonMin": "Lu tax ñu neenal ko war na am lu mat {{min}} araf",
+    "reasonMax": "Lu tax ñu neenal ko warul weesu {{max}} araf",
+    "warning": "Fay bi dina nekk NEENAL te du jàppandi ni bor bu manqeb bi. Mënuloo ko delloo ci aplikaasiyoŋ bi, te notu fay bi dinañu leen soppi ak lu tax ñu neenal ko.",
+    "back": "Dellu",
+    "cancelling": "Mu ngi koy neenal...",
+    "confirmButton": "Neenal fay bi",
+    "successMessage": "Fay bi neenal na",
+    "errorMessage": "Am na njuumte ci neenal fay bi"
+  },
   "editDialog": {
     "title": "Soppi Fay Bi",
     "subtitle": "Soppi faramfacce yu fay:",
@@ -304,7 +325,8 @@
     "errorNoMemberData": "Njuumte: Fay bi amul xëtu mbooloo. Jokkon ak soporte.",
     "receiptSuccess": "Kàddu bi def na bu baax",
     "receiptError": "Njuumte ci def kàddu bi. Jéemaalee.",
-    "loadError": "Njuumte ci yab jaar-jaar yu fay:"
+    "loadError": "Njuumte ci yab jaar-jaar yu fay:",
+    "cancelButton": "Neenal"
   },
   "status": {
     "pending": "Mungi xaar",

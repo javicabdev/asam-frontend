@@ -28,6 +28,9 @@ export const useIdleTimeout = (
   const warningSnackbarRef = useRef<string | number | null>(null)
   const [showWarning, setShowWarning] = useState(false)
 
+  // Lets the idle timer restart itself without the callback referencing itself
+  const startIdleTimersRef = useRef<(() => void) | undefined>(undefined)
+
   // (Re)start the warning and logout timers
   const startIdleTimers = useCallback(() => {
     // Clear existing timers
@@ -91,8 +94,6 @@ export const useIdleTimeout = (
     }, idleTimeoutMs)
   }, [idleTimeoutMs, warningTimeMs, enqueueSnackbar, closeSnackbar, logout])
 
-  // Lets the idle timer restart itself without the callback referencing itself
-  const startIdleTimersRef = useRef<(() => void) | undefined>(undefined)
   useEffect(() => {
     startIdleTimersRef.current = startIdleTimers
   }, [startIdleTimers])

@@ -1,35 +1,15 @@
 import { useState } from 'react'
-import type { ChangeEvent, MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Box,
-  Card,
-  CardActionArea,
-  Chip,
-  CircularProgress,
-  Fab,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Link,
-  Menu,
-  MenuItem,
-  Stack,
-  TablePagination,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Box, Chip, CircularProgress, Fab, IconButton, Menu, MenuItem, Typography } from '@mui/material'
 import {
   Edit as EditIcon,
   FileDownload as FileDownloadIcon,
   PersonAdd as PersonAddIcon,
   PersonRemove as PersonRemoveIcon,
-  Phone as PhoneIcon,
-  Search as SearchIcon,
   Visibility as VisibilityIcon,
 } from '@mui/icons-material'
 
-import { RowActions } from '@/components/common/RowActions'
+import { MobileCardList, MobileSearchField, PhoneLink } from '@/components/common/MobileCardList'
 import type { RowAction } from '@/components/common/RowActions'
 import { Member, MemberStatus, MembershipType } from '../types'
 
@@ -52,9 +32,6 @@ interface MembersMobileListProps {
   onExportFiltered?: () => void
   onAddMember?: () => void
 }
-
-// A tap on the phone number calls; it must not also open the member
-const stopCardClick = (event: MouseEvent) => event.stopPropagation()
 
 /**
  * Members list for phones: one card per member instead of a grid,
@@ -80,13 +57,7 @@ export function MembersMobileList({
   onAddMember,
 }: MembersMobileListProps) {
   const { t } = useTranslation('members')
-  const [searchTerm, setSearchTerm] = useState(initialSearchTerm)
   const [exportAnchor, setExportAnchor] = useState<HTMLElement | null>(null)
-
-  const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value)
-    onSearchChange(event.target.value)
-  }
 
   const closeExportMenu = () => setExportAnchor(null)
   const showAddButton = Boolean(onAddMember) && isAdmin
@@ -124,160 +95,97 @@ export function MembersMobileList({
     return actions
   }
 
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-      {/* Search + export */}
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', p: 1 }}>
-        <TextField
-          fullWidth
-          size="small"
-          placeholder={t('table.toolbar.search')}
-          value={searchTerm}
-          onChange={handleSearchChange}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            },
-            htmlInput: { 'aria-label': t('table.toolbar.search') },
+  const toolbar = (
+    <>
+      <MobileSearchField
+        initialValue={initialSearchTerm}
+        placeholder={t('table.toolbar.search')}
+        onChange={onSearchChange}
+      />
+      <IconButton
+        aria-label={t('table.export')}
+        disabled={isExporting}
+        onClick={(event) => setExportAnchor(event.currentTarget)}
+      >
+        {isExporting ? <CircularProgress size={20} /> : <FileDownloadIcon />}
+      </IconButton>
+      <Menu anchorEl={exportAnchor} open={Boolean(exportAnchor)} onClose={closeExportMenu}>
+        <MenuItem
+          onClick={() => {
+            closeExportMenu()
+            onExportAll()
           }}
-        />
-        <IconButton
-          aria-label={t('table.export')}
-          disabled={isExporting}
-          onClick={(event) => setExportAnchor(event.currentTarget)}
         >
-          {isExporting ? <CircularProgress size={20} /> : <FileDownloadIcon />}
-        </IconButton>
-        <Menu anchorEl={exportAnchor} open={Boolean(exportAnchor)} onClose={closeExportMenu}>
+          {t('table.exportAll')}
+        </MenuItem>
+        {onExportFiltered && (
           <MenuItem
             onClick={() => {
               closeExportMenu()
-              onExportAll()
+              onExportFiltered()
             }}
           >
-            {t('table.exportAll')}
+            {t('table.exportFiltered')}
           </MenuItem>
-          {onExportFiltered && (
-            <MenuItem
-              onClick={() => {
-                closeExportMenu()
-                onExportFiltered()
-              }}
-            >
-              {t('table.exportFiltered')}
-            </MenuItem>
-          )}
-        </Menu>
-      </Box>
-
-      <Box sx={{ height: 4 }}>{loading && <LinearProgress />}</Box>
-
-      {/* Cards */}
-      <Stack
-        component="ul"
-        spacing={1}
-        sx={{
-          flex: 1,
-          minHeight: 0,
-          overflowY: 'auto',
-          listStyle: 'none',
-          m: 0,
-          px: 1,
-          // Room to scroll the last card clear of the floating add button
-          pb: showAddButton ? 9 : 1,
-        }}
-      >
-        {!loading && members.length === 0 && (
-          <Typography component="li" color="text.secondary" sx={{ textAlign: 'center', py: 4 }}>
-            {t('list.empty')}
-          </Typography>
         )}
+      </Menu>
+    </>
+  )
 
-        {members.map((member) => {
-          const isActive = member.estado === MemberStatus.ACTIVE
-          const phones = member.telefonos ?? []
-          const firstPhone = phones[0]?.numero_telefono
+  const renderMember = (member: Member) => {
+    const isActive = member.estado === MemberStatus.ACTIVE
+    const phones = member.telefonos ?? []
+    const firstPhone = phones[0]?.numero_telefono
 
-          return (
-            <Card
-              key={member.miembro_id}
-              component="li"
-              variant="outlined"
-              sx={{
-                display: 'flex',
-                alignItems: 'stretch',
-                // Cards keep their height; the list scrolls instead
-                flexShrink: 0,
-                opacity: isActive ? 1 : 0.7,
-              }}
-            >
-              <CardActionArea
-                onClick={() => onRowClick(member)}
-                sx={{ flex: 1, minWidth: 0, px: 1.5, py: 1 }}
-              >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
-                    {member.nombre} {member.apellidos}
-                  </Typography>
-                  <Chip
-                    label={isActive ? t('details.status.active') : t('details.status.inactive')}
-                    color={isActive ? 'success' : 'default'}
-                    variant={isActive ? 'filled' : 'outlined'}
-                    size="small"
-                  />
-                </Box>
-                <Typography variant="body2" color="text.secondary" noWrap>
-                  {member.numero_socio} ·{' '}
-                  {member.tipo_membresia === MembershipType.INDIVIDUAL
-                    ? t('form.membershipType.individual')
-                    : t('form.membershipType.family')}
-                </Typography>
-                {firstPhone && (
-                  <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.25 }}>
-                    <PhoneIcon sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
-                    <Link
-                      href={`tel:${firstPhone.replace(/\s+/g, '')}`}
-                      variant="body2"
-                      underline="hover"
-                      onClick={stopCardClick}
-                    >
-                      {firstPhone}
-                    </Link>
-                    {phones.length > 1 && (
-                      <Typography variant="body2" color="text.secondary" sx={{ ml: 0.5 }}>
-                        (+{phones.length - 1})
-                      </Typography>
-                    )}
-                  </Box>
-                )}
-              </CardActionArea>
-              <Box sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
-                <RowActions
-                  actions={buildActions(member)}
-                  collapsed
-                  menuLabel={t('list.columns.actions')}
-                />
-              </Box>
-            </Card>
-          )
-        })}
-      </Stack>
+    return (
+      <>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+            {member.nombre} {member.apellidos}
+          </Typography>
+          <Chip
+            label={isActive ? t('details.status.active') : t('details.status.inactive')}
+            color={isActive ? 'success' : 'default'}
+            variant={isActive ? 'filled' : 'outlined'}
+            size="small"
+          />
+        </Box>
+        <Typography variant="body2" color="text.secondary" noWrap>
+          {member.numero_socio} ·{' '}
+          {member.tipo_membresia === MembershipType.INDIVIDUAL
+            ? t('form.membershipType.individual')
+            : t('form.membershipType.family')}
+        </Typography>
+        {firstPhone && (
+          <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.25 }}>
+            <PhoneLink phone={firstPhone} />
+            {phones.length > 1 && (
+              <Typography variant="body2" color="text.secondary" sx={{ ml: 0.5 }}>
+                (+{phones.length - 1})
+              </Typography>
+            )}
+          </Box>
+        )}
+      </>
+    )
+  }
 
-      <TablePagination
-        component="div"
-        count={totalCount}
-        page={page - 1}
-        rowsPerPage={pageSize}
-        rowsPerPageOptions={[]}
-        onPageChange={(_event, newPage) => onPageChange(newPage + 1)}
-        labelDisplayedRows={({ from, to, count }) =>
-          t('table.displayedRows', { from, to, count: count !== -1 ? count : to })
-        }
-        sx={{ borderTop: 1, borderColor: 'divider', flexShrink: 0 }}
+  return (
+    <>
+      <MobileCardList
+        items={members}
+        getKey={(member) => member.miembro_id}
+        renderContent={renderMember}
+        getActions={buildActions}
+        actionsLabel={t('list.columns.actions')}
+        onItemClick={onRowClick}
+        isDimmed={(member) => member.estado !== MemberStatus.ACTIVE}
+        loading={loading}
+        emptyText={t('list.empty')}
+        formatDisplayedRows={(range) => t('table.displayedRows', range)}
+        toolbar={toolbar}
+        pagination={{ count: totalCount, page, pageSize, onPageChange }}
+        reserveFabSpace={showAddButton}
       />
 
       {showAddButton && (
@@ -291,6 +199,6 @@ export function MembersMobileList({
           <PersonAddIcon />
         </Fab>
       )}
-    </Box>
+    </>
   )
 }

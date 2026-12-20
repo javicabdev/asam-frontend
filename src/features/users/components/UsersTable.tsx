@@ -8,6 +8,7 @@ import {
   Typography,
   Button,
   Alert,
+  Fab,
   useTheme,
 } from '@mui/material'
 import {
@@ -41,6 +42,7 @@ import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
 import type { RowAction } from '@/components/common/RowActions'
+import { MobileCardList, MobileSearchField } from '@/components/common/MobileCardList'
 
 // The widest list: role is already implied by the selected tab
 const HIDE_BELOW: HideBelowRules = {
@@ -126,6 +128,8 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
     useResponsiveGrid(HIDE_BELOW)
   const compactActions = isBelow('xl')
+  const isPhone = isBelow('sm')
+  const [mobileSearch, setMobileSearch] = useState('')
 
   const currentUser = useAuthStore((state) => state.user)
 
@@ -286,6 +290,61 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
     },
   }), [t])
 
+  const buildActions = useCallback(
+    (user: User): RowAction[] => {
+    const isSelf = user.id === currentUser?.id
+    const canToggle = canToggleStatus(user)
+    const canDelete = canDeleteUser(user)
+
+    const toggleLabel = !canToggle
+      ? isSelf
+        ? t('table.actions.cannotToggleSelf', 'No puedes cambiar tu propio estado')
+        : t('table.actions.cannotToggle', 'No se puede cambiar el estado de este usuario')
+      : user.isActive
+        ? t('table.actions.deactivate', 'Desactivar')
+        : t('table.actions.activate', 'Activar')
+
+    const deleteLabel = canDelete
+      ? t('table.actions.delete')
+      : isSelf
+        ? t('table.actions.cannotDeleteSelf')
+        : t('table.actions.cannotDelete')
+
+    const actions: RowAction[] = [
+      {
+        key: 'edit',
+        label: t('table.actions.edit'),
+        icon: <EditIcon fontSize="small" />,
+        color: 'primary',
+        onClick: () => onEditUser(user),
+      },
+      {
+        key: 'toggle',
+        label: toggleLabel,
+        icon: user.isActive ? (
+          <PersonOffIcon fontSize="small" />
+        ) : (
+          <PersonAddAltIcon fontSize="small" />
+        ),
+        color: user.isActive ? 'warning' : 'success',
+        disabled: !canToggle || toggleLoading,
+        onClick: () => handleToggleStatus(user),
+      },
+      {
+        key: 'delete',
+        label: deleteLabel,
+        icon: <DeleteIcon fontSize="small" />,
+        color: 'error',
+        disabled: !canDelete || deleteLoading,
+        onClick: () => handleDelete(user.id),
+      },
+    ]
+
+      return actions
+    },
+    [t, currentUser?.id, deleteLoading, toggleLoading, onEditUser, canDeleteUser, canToggleStatus, handleDelete, handleToggleStatus]
+  )
+
   // Column definitions
   const columns: GridColDef<User>[] = useMemo(
     () => [
@@ -400,68 +459,25 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
         sortable: false,
         filterable: false,
         disableColumnMenu: true,
-        renderCell: (params) => {
-          const user = params.row
-          const isSelf = user.id === currentUser?.id
-          const canToggle = canToggleStatus(user)
-          const canDelete = canDeleteUser(user)
-
-          const toggleLabel = !canToggle
-            ? isSelf
-              ? t('table.actions.cannotToggleSelf', 'No puedes cambiar tu propio estado')
-              : t('table.actions.cannotToggle', 'No se puede cambiar el estado de este usuario')
-            : user.isActive
-              ? t('table.actions.deactivate', 'Desactivar')
-              : t('table.actions.activate', 'Activar')
-
-          const deleteLabel = canDelete
-            ? t('table.actions.delete')
-            : isSelf
-              ? t('table.actions.cannotDeleteSelf')
-              : t('table.actions.cannotDelete')
-
-          const actions: RowAction[] = [
-            {
-              key: 'edit',
-              label: t('table.actions.edit'),
-              icon: <EditIcon fontSize="small" />,
-              color: 'primary',
-              onClick: () => onEditUser(user),
-            },
-            {
-              key: 'toggle',
-              label: toggleLabel,
-              icon: user.isActive ? (
-                <PersonOffIcon fontSize="small" />
-              ) : (
-                <PersonAddAltIcon fontSize="small" />
-              ),
-              color: user.isActive ? 'warning' : 'success',
-              disabled: !canToggle || toggleLoading,
-              onClick: () => handleToggleStatus(user),
-            },
-            {
-              key: 'delete',
-              label: deleteLabel,
-              icon: <DeleteIcon fontSize="small" />,
-              color: 'error',
-              disabled: !canDelete || deleteLoading,
-              onClick: () => handleDelete(user.id),
-            },
-          ]
-
-          return (
-            <RowActions
-              actions={actions}
-              collapsed={compactActions}
-              menuLabel={t('table.columns.actions')}
-            />
-          )
-        },
+        renderCell: (params) => (
+          <RowActions
+            actions={buildActions(params.row)}
+            collapsed={compactActions}
+            menuLabel={t('table.columns.actions')}
+          />
+        ),
       },
     ],
-    [t, tabValue, compactActions, currentUser?.id, deleteLoading, toggleLoading, onEditUser, canDeleteUser, canToggleStatus, handleDelete, handleToggleStatus]
+    [t, tabValue, compactActions, buildActions]
   )
+
+  // The grid's quick filter has no phone equivalent: filter by username or email here
+  const normalizedSearch = mobileSearch.trim().toLowerCase()
+  const mobileUsers = normalizedSearch
+    ? users.filter((user) =>
+        `${user.username} ${user.email}`.toLowerCase().includes(normalizedSearch)
+      )
+    : users
 
   if (error) {
     return (
@@ -491,58 +507,112 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
         </Tabs>
       </Paper>
 
-      {/* DataGrid con toolbar */}
-      <DataGrid
-        disableEval
-        rows={users}
-        columns={columns}
-        loading={loading}
-        pageSizeOptions={[10, 25, 50, 100]}
-        initialState={{
-          pagination: {
-            paginationModel: { pageSize: 25 },
-          },
-        }}
-        slots={{
-          toolbar: CustomToolbar,
-        }}
-        slotProps={{
-          toolbar: {
-            onAddUser,
-          },
-        }}
-        localeText={customLocaleText}
-        columnVisibilityModel={columnVisibilityModel}
-        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
-        disableRowSelectionOnClick
-        sx={{
-          height: '100%',
-          '& .MuiDataGrid-row': {
-            cursor: 'default',
-          },
-          // Header styling
-          '& .MuiDataGrid-columnHeader': {
-            backgroundColor:
-              theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
-            fontWeight: 'bold',
-            borderBottom: `1px solid ${theme.palette.divider}`,
-          },
-          '& .MuiDataGrid-columnHeaderTitle': {
-            fontWeight: 600,
-          },
-          // Cell styling
-          '& .MuiDataGrid-cell': {
-            borderBottom: `1px solid ${theme.palette.divider}`,
-          },
-          // Footer styling
-          '& .MuiDataGrid-footerContainer': {
-            backgroundColor:
-              theme.palette.mode === 'light' ? theme.palette.grey[50] : theme.palette.grey[900],
-            borderTop: `1px solid ${theme.palette.divider}`,
-          },
-        }}
-        showToolbar
-      />
+      {isPhone ? (
+        <Paper sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+          <MobileCardList
+            items={mobileUsers}
+            getKey={(user) => user.id}
+            renderContent={(user) => (
+              <>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+                    {user.username}
+                  </Typography>
+                  <Chip
+                    label={user.isActive ? t('table.status.active') : t('table.status.inactive')}
+                    color={user.isActive ? 'success' : 'default'}
+                    variant={user.isActive ? 'filled' : 'outlined'}
+                    size="small"
+                  />
+                </Box>
+                <Typography variant="body2" color="text.secondary" noWrap>
+                  {user.email}
+                </Typography>
+                {tabValue === 'user' && (
+                  <Typography variant="body2" color="text.secondary" noWrap>
+                    {user.member
+                      ? `${user.member.nombre} ${user.member.apellidos} · ${user.member.numero_socio}`
+                      : t('table.memberStatus.notAssociated')}
+                  </Typography>
+                )}
+              </>
+            )}
+            getActions={buildActions}
+            actionsLabel={t('table.columns.actions')}
+            isDimmed={(user) => !user.isActive}
+            loading={loading}
+            emptyText={t('table.empty')}
+            formatDisplayedRows={(range) => t('table.pagination.displayedRows', range)}
+            toolbar={
+              <MobileSearchField
+                placeholder={t('table.toolbar.search')}
+                onChange={setMobileSearch}
+              />
+            }
+            reserveFabSpace
+          />
+          <Fab
+            color="primary"
+            aria-label={t('table.addButton')}
+            onClick={onAddUser}
+            sx={{ position: 'fixed', right: 16, bottom: 72 }}
+          >
+            <PersonAddIcon />
+          </Fab>
+        </Paper>
+      ) : (
+        <DataGrid
+          disableEval
+          rows={users}
+          columns={columns}
+          loading={loading}
+          pageSizeOptions={[10, 25, 50, 100]}
+          initialState={{
+            pagination: {
+              paginationModel: { pageSize: 25 },
+            },
+          }}
+          slots={{
+            toolbar: CustomToolbar,
+          }}
+          slotProps={{
+            toolbar: {
+              onAddUser,
+            },
+          }}
+          localeText={customLocaleText}
+          columnVisibilityModel={columnVisibilityModel}
+          onColumnVisibilityModelChange={onColumnVisibilityModelChange}
+          disableRowSelectionOnClick
+          sx={{
+            height: '100%',
+            '& .MuiDataGrid-row': {
+              cursor: 'default',
+            },
+            // Header styling
+            '& .MuiDataGrid-columnHeader': {
+              backgroundColor:
+                theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
+              fontWeight: 'bold',
+              borderBottom: `1px solid ${theme.palette.divider}`,
+            },
+            '& .MuiDataGrid-columnHeaderTitle': {
+              fontWeight: 600,
+            },
+            // Cell styling
+            '& .MuiDataGrid-cell': {
+              borderBottom: `1px solid ${theme.palette.divider}`,
+            },
+            // Footer styling
+            '& .MuiDataGrid-footerContainer': {
+              backgroundColor:
+                theme.palette.mode === 'light' ? theme.palette.grey[50] : theme.palette.grey[900],
+              borderTop: `1px solid ${theme.palette.divider}`,
+            },
+          }}
+          showToolbar
+        />
+      )}
     </Box>
   )
 }

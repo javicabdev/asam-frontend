@@ -7,16 +7,20 @@ import {
 } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
+import { useAuthStore } from '@/stores/authStore'
 
 /**
  * Component that displays a banner when the app is offline
  * Shows at the top of the screen with offline status
- * Lists available functionality when offline
+ * For administrators, whose data is saved on the device, it explains what can
+ * still be read offline
  * Automatically hides when connection is restored
  */
 export const OfflineIndicator: React.FC = () => {
   const { t } = useTranslation('common')
   const { isOnline } = useOnlineStatus()
+  // Offline read mode is only kept for administrators (see @/lib/offline)
+  const hasSavedData = useAuthStore((state) => state.isAuthenticated && state.user?.role === 'admin')
   const [showReconnected, setShowReconnected] = useState(false)
   const [showOfflineFeatures, setShowOfflineFeatures] = useState(false)
 
@@ -49,7 +53,6 @@ export const OfflineIndicator: React.FC = () => {
   const offlineFeatures = [
     t('pwa.offline.features.viewMembers'),
     t('pwa.offline.features.viewPayments'),
-    t('pwa.offline.features.viewDetails'),
   ]
 
   return (
@@ -82,26 +85,28 @@ export const OfflineIndicator: React.FC = () => {
                     {t('pwa.offline.title')}
                   </Typography>
                   <Typography variant="caption" sx={{ display: 'block', mt: 0.5 }}>
-                    {t('pwa.offline.message')}
+                    {hasSavedData ? t('pwa.offline.messageSaved') : t('pwa.offline.message')}
                   </Typography>
                 </Box>
-                <Box>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                      '&:hover': { opacity: 0.8 },
-                    }}
-                    onClick={() => setShowOfflineFeatures(!showOfflineFeatures)}
-                  >
-                    {showOfflineFeatures ? t('pwa.offline.hideFeatures') : t('pwa.offline.showFeatures')}
-                  </Typography>
-                </Box>
+                {hasSavedData && (
+                  <Box>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        '&:hover': { opacity: 0.8 },
+                      }}
+                      onClick={() => setShowOfflineFeatures(!showOfflineFeatures)}
+                    >
+                      {showOfflineFeatures ? t('pwa.offline.hideFeatures') : t('pwa.offline.showFeatures')}
+                    </Typography>
+                  </Box>
+                )}
               </Box>
 
               {/* Expandable list of available features */}
-              <Collapse in={showOfflineFeatures}>
+              <Collapse in={hasSavedData && showOfflineFeatures}>
                 <Box sx={{ mt: 2 }}>
                   <Typography variant="caption" sx={{ fontWeight: 600, display: 'block', mb: 1 }}>
                     {t('pwa.offline.availableFeatures')}:

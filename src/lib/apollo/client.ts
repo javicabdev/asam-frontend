@@ -3,6 +3,8 @@ import { createHttpLink } from './links/httpLink'
 import { createAuthLink } from './links/authLink'
 import { createDebugLink } from './links/debugLink'
 import { createAuthRefreshLink } from './links/authRefreshLink'
+import { createOfflineCacheLink } from './links/offlineCacheLink'
+import { isOfflineReadEnabled, offlineStore } from '@/lib/offline'
 import { setApolloClientInstance } from './apolloClientInstance'
 import type { Member, Payment } from '@/graphql/generated/operations'
 
@@ -80,11 +82,13 @@ export const createApolloClient = () => {
   // 1. Debug link (dev only) - logs operations
   // 2. Auth refresh link - handles token refresh on 401
   // 3. Auth link - adds authentication headers
-  // 4. HTTP link - makes the actual HTTP request
+  // 4. Offline cache link - saves query answers and serves them without connection
+  // 5. HTTP link - makes the actual HTTP request
   const links = [
     ...(import.meta.env.DEV ? [createDebugLink()] : []),
     authRefreshLink,
     authLink,
+    createOfflineCacheLink({ store: offlineStore, isEnabled: isOfflineReadEnabled }),
     httpLink,
   ]
 

@@ -55,7 +55,7 @@ export default function MembersPage() {
       )}
 
       {/* Table */}
-      <Paper sx={{ p: 2, mb: 3, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <Paper sx={{ p: { xs: 0, sm: 2 }, mb: { xs: 1, sm: 3 }, display: 'flex', flexDirection: 'column', flex: 1, minHeight: { xs: 400, sm: 432 } }}>
         <Box sx={{ flex: 1, minHeight: 400, width: '100%' }}>
           <MembersTable
             members={members}

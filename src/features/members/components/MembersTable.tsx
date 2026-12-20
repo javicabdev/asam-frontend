@@ -15,7 +15,6 @@ import {
   Chip,
   Box,
   Tooltip,
-  IconButton,
   Typography,
   Button,
   Menu,
@@ -45,6 +44,17 @@ import { format } from 'date-fns'
 import { Member, MemberStatus, MembershipType, MemberFilter } from '../types'
 import { useExportMembers } from '@/features/members/hooks'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
+import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
+import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
+import { RowActions } from '@/components/common/RowActions'
+import type { RowAction } from '@/components/common/RowActions'
+
+// Secondary columns give way to number, name and actions on narrow screens
+const HIDE_BELOW: HideBelowRules = {
+  estado: 'sm',
+  tipo_membresia: 'lg',
+  telefonos: 'lg',
+}
 
 interface MembersTableProps {
   members: Member[]
@@ -241,6 +251,9 @@ export function MembersTable({
   const { t } = useTranslation('members')
   const theme = useTheme()
   const { isOnline } = useOnlineStatus()
+  const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
+    useResponsiveGrid(HIDE_BELOW)
+  const compactActions = isBelow('lg')
   const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>({
     type: 'include',
     ids: new Set(),
@@ -375,7 +388,8 @@ export function MembersTable({
       {
         field: 'nombre_completo',
         headerName: t('list.columns.fullName'),
-        width: 250,
+        flex: 1,
+        minWidth: 160,
         sortable: false, // Disabled because it's a computed field
         valueGetter: (_value, row) => {
           if (!row) return ''
@@ -451,68 +465,56 @@ export function MembersTable({
       {
         field: 'actions',
         headerName: t('list.columns.actions'),
-        width: isAdmin ? 150 : 80,
+        // No room for the title next to a single menu button
+        renderHeader: compactActions ? () => null : undefined,
+        width: compactActions ? 56 : isAdmin ? 150 : 80,
         sortable: false,
         filterable: false,
         disableColumnMenu: true,
-        renderCell: (params) => (
-          <Box sx={{ display: 'flex', gap: 0.5 }}>
-            <Tooltip title={t('list.actions.view')}>
-              <IconButton
-                size="small"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  if (params.row) {
-                    onRowClick(params.row)
-                  }
-                }}
-              >
-                <VisibilityIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
+        renderCell: (params) => {
+          const member = params.row
+          if (!member) return null
 
-            {isAdmin && (
-              <>
-                <Tooltip title={!isOnline ? t('offlineDisabled', 'Función no disponible sin conexión') : t('list.actions.edit')}>
-                  <span>
-                    <IconButton
-                      size="small"
-                      disabled={!isOnline}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        if (params.row) {
-                          onEditClick(params.row)
-                        }
-                      }}
-                    >
-                      <EditIcon fontSize="small" />
-                    </IconButton>
-                  </span>
-                </Tooltip>
+          const offlineLabel = t('offlineDisabled', 'Función no disponible sin conexión')
+          const actions: RowAction[] = [
+            {
+              key: 'view',
+              label: t('list.actions.view'),
+              icon: <VisibilityIcon fontSize="small" />,
+              onClick: () => onRowClick(member),
+            },
+          ]
 
-                <Tooltip title={!isOnline ? t('offlineDisabled', 'Función no disponible sin conexión') : t('table.deactivate')}>
-                  <span>
-                    <IconButton
-                      size="small"
-                      disabled={params.row?.estado === MemberStatus.INACTIVE || !isOnline}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        if (params.row) {
-                          onDeactivateClick(params.row)
-                        }
-                      }}
-                    >
-                      <PersonRemoveIcon fontSize="small" />
-                    </IconButton>
-                  </span>
-                </Tooltip>
-              </>
-            )}
-          </Box>
-        ),
+          if (isAdmin) {
+            actions.push(
+              {
+                key: 'edit',
+                label: isOnline ? t('list.actions.edit') : offlineLabel,
+                icon: <EditIcon fontSize="small" />,
+                disabled: !isOnline,
+                onClick: () => onEditClick(member),
+              },
+              {
+                key: 'deactivate',
+                label: isOnline ? t('table.deactivate') : offlineLabel,
+                icon: <PersonRemoveIcon fontSize="small" />,
+                disabled: member.estado === MemberStatus.INACTIVE || !isOnline,
+                onClick: () => onDeactivateClick(member),
+              }
+            )
+          }
+
+          return (
+            <RowActions
+              actions={actions}
+              collapsed={compactActions}
+              menuLabel={t('list.columns.actions')}
+            />
+          )
+        },
       },
     ],
-    [onRowClick, onEditClick, onDeactivateClick, isAdmin, isOnline, t]
+    [onRowClick, onEditClick, onDeactivateClick, isAdmin, isOnline, compactActions, t]
   )
 
   const handlePaginationModelChange = useCallback((model: GridPaginationModel) => {
@@ -626,7 +628,8 @@ export function MembersTable({
         rowSelectionModel={rowSelectionModel}
         onRowSelectionModelChange={handleSelectionModelChange}
         getRowClassName={getRowClassName}
-        density="comfortable"
+        columnVisibilityModel={columnVisibilityModel}
+        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
         slots={{
           toolbar: CustomToolbar,
         }}

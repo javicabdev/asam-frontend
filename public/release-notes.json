@@ -1,5 +1,16 @@
 [
   {
+    "id": 3,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Las listas (socios, pagos, caja, morosos y usuarios) se ven mejor en el móvil y en portátiles pequeños: aprovechan todo el ancho, muestran solo las columnas importantes y las acciones de cada fila están en el botón «⋮».",
+        "fr": "Les listes (membres, paiements, caisse, impayés et utilisateurs) s'affichent mieux sur mobile et sur les petits ordinateurs portables : elles utilisent toute la largeur, n'affichent que les colonnes importantes et les actions de chaque ligne se trouvent dans le bouton « ⋮ ».",
+        "wo": "Lim yi (membre yi, fey yi, kees gi, ñi feyul ak jëfandikukat yi) dañuy gën a feeñ ci telefon bi ak ci ordinatër yu ndaw yi: dañuy jël yaatuwaay bi yépp, wone kolon yu am solo yi rekk, te jëf yu rëdd bu nekk ñu ngi ci butoŋ « ⋮ »."
+      }
+    ]
+  },
+  {
     "id": 2,
     "date": "2026-12-08",
     "items": [

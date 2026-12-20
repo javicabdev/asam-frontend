@@ -2,12 +2,10 @@ import React, { useState, useMemo, useCallback } from 'react'
 import {
   Box,
   Paper,
-  IconButton,
   Chip,
   Tab,
   Tabs,
   Typography,
-  Tooltip,
   Button,
   Alert,
   useTheme,
@@ -39,6 +37,19 @@ import { useAuthStore } from '@/stores/authStore'
 import type { User, UserRole } from '@/graphql/generated/operations'
 import { useTranslation } from 'react-i18next'
 import { useSnackbar } from 'notistack'
+import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
+import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
+import { RowActions } from '@/components/common/RowActions'
+import type { RowAction } from '@/components/common/RowActions'
+
+// The widest list: role is already implied by the selected tab
+const HIDE_BELOW: HideBelowRules = {
+  email: 'sm',
+  role: 'lg',
+  member: 'lg',
+  emailVerified: 'xl',
+  lastLogin: 'xl',
+}
 
 interface UsersTableProps {
   onEditUser: (user: User) => void
@@ -112,6 +123,9 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   const theme = useTheme()
   const { enqueueSnackbar } = useSnackbar()
   const [tabValue, setTabValue] = useState<UserRole>('admin')
+  const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
+    useResponsiveGrid(HIDE_BELOW)
+  const compactActions = isBelow('xl')
 
   const currentUser = useAuthStore((state) => state.user)
 
@@ -278,13 +292,14 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
       {
         field: 'username',
         headerName: t('table.columns.username'),
-        width: 150,
+        width: 140,
         sortable: true,
       },
       {
         field: 'email',
         headerName: t('table.columns.email'),
-        width: 220,
+        flex: 1,
+        minWidth: 180,
         sortable: true,
       },
       {
@@ -306,7 +321,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
             {
               field: 'member',
               headerName: t('table.columns.associatedMember'),
-              width: 250,
+              width: 200,
               sortable: false,
               renderCell: (params: GridRenderCellParams<User>) =>
                 params.row.member ? (
@@ -329,7 +344,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
       {
         field: 'isActive',
         headerName: t('table.columns.status'),
-        width: 120,
+        width: 110,
         sortable: true,
         renderCell: (params) => (
           <Chip
@@ -379,68 +394,73 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
       {
         field: 'actions',
         headerName: t('table.columns.actions'),
-        width: 160,
+        // No room for the title next to a single menu button
+        renderHeader: compactActions ? () => null : undefined,
+        width: compactActions ? 56 : 160,
         sortable: false,
         filterable: false,
         disableColumnMenu: true,
-        renderCell: (params) => (
-          <Box sx={{ display: 'flex', gap: 0.5 }}>
-            <Tooltip title={t('table.actions.edit')}>
-              <IconButton size="small" onClick={() => onEditUser(params.row)} color="primary">
-                <EditIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip
-              title={
-                !canToggleStatus(params.row)
-                  ? params.row.id === currentUser?.id
-                    ? t('table.actions.cannotToggleSelf', 'No puedes cambiar tu propio estado')
-                    : t('table.actions.cannotToggle', 'No se puede cambiar el estado de este usuario')
-                  : params.row.isActive
-                    ? t('table.actions.deactivate', 'Desactivar')
-                    : t('table.actions.activate', 'Activar')
-              }
-            >
-              <span>
-                <IconButton
-                  size="small"
-                  onClick={() => handleToggleStatus(params.row)}
-                  disabled={!canToggleStatus(params.row) || toggleLoading}
-                  color={params.row.isActive ? 'warning' : 'success'}
-                >
-                  {params.row.isActive ? (
-                    <PersonOffIcon fontSize="small" />
-                  ) : (
-                    <PersonAddAltIcon fontSize="small" />
-                  )}
-                </IconButton>
-              </span>
-            </Tooltip>
-            <Tooltip
-              title={
-                canDeleteUser(params.row)
-                  ? t('table.actions.delete')
-                  : params.row.id === currentUser?.id
-                  ? t('table.actions.cannotDeleteSelf')
-                  : t('table.actions.cannotDelete')
-              }
-            >
-              <span>
-                <IconButton
-                  size="small"
-                  onClick={() => handleDelete(params.row.id)}
-                  disabled={!canDeleteUser(params.row) || deleteLoading}
-                  color="error"
-                >
-                  <DeleteIcon fontSize="small" />
-                </IconButton>
-              </span>
-            </Tooltip>
-          </Box>
-        ),
+        renderCell: (params) => {
+          const user = params.row
+          const isSelf = user.id === currentUser?.id
+          const canToggle = canToggleStatus(user)
+          const canDelete = canDeleteUser(user)
+
+          const toggleLabel = !canToggle
+            ? isSelf
+              ? t('table.actions.cannotToggleSelf', 'No puedes cambiar tu propio estado')
+              : t('table.actions.cannotToggle', 'No se puede cambiar el estado de este usuario')
+            : user.isActive
+              ? t('table.actions.deactivate', 'Desactivar')
+              : t('table.actions.activate', 'Activar')
+
+          const deleteLabel = canDelete
+            ? t('table.actions.delete')
+            : isSelf
+              ? t('table.actions.cannotDeleteSelf')
+              : t('table.actions.cannotDelete')
+
+          const actions: RowAction[] = [
+            {
+              key: 'edit',
+              label: t('table.actions.edit'),
+              icon: <EditIcon fontSize="small" />,
+              color: 'primary',
+              onClick: () => onEditUser(user),
+            },
+            {
+              key: 'toggle',
+              label: toggleLabel,
+              icon: user.isActive ? (
+                <PersonOffIcon fontSize="small" />
+              ) : (
+                <PersonAddAltIcon fontSize="small" />
+              ),
+              color: user.isActive ? 'warning' : 'success',
+              disabled: !canToggle || toggleLoading,
+              onClick: () => handleToggleStatus(user),
+            },
+            {
+              key: 'delete',
+              label: deleteLabel,
+              icon: <DeleteIcon fontSize="small" />,
+              color: 'error',
+              disabled: !canDelete || deleteLoading,
+              onClick: () => handleDelete(user.id),
+            },
+          ]
+
+          return (
+            <RowActions
+              actions={actions}
+              collapsed={compactActions}
+              menuLabel={t('table.columns.actions')}
+            />
+          )
+        },
       },
     ],
-    [t, tabValue, currentUser?.id, deleteLoading, toggleLoading, onEditUser, canDeleteUser, canToggleStatus, handleDelete, handleToggleStatus]
+    [t, tabValue, compactActions, currentUser?.id, deleteLoading, toggleLoading, onEditUser, canDeleteUser, canToggleStatus, handleDelete, handleToggleStatus]
   )
 
   if (error) {
@@ -492,7 +512,8 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
           },
         }}
         localeText={customLocaleText}
-        density="comfortable"
+        columnVisibilityModel={columnVisibilityModel}
+        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
         disableRowSelectionOnClick
         sx={{
           height: '100%',

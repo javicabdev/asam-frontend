@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import {
   Box,
   Typography,
@@ -37,6 +38,7 @@ interface FamilyMembersDisplayProps {
  */
 export function FamilyMembersDisplay({ memberId, membershipType }: FamilyMembersDisplayProps) {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const { family, familiares, loading, error } = useFamilyData(memberId, membershipType)
 
   // Don't render anything if not a family membership
@@ -61,7 +63,7 @@ export function FamilyMembersDisplay({ memberId, membershipType }: FamilyMembers
     return (
       <Alert severity="error" icon={<InfoIcon />}>
         <Typography variant="body2">
-          {t('familyMembersDisplay.errorMessage')}: {error.message}
+          {t('familyMembersDisplay.errorMessage')}: {getErrorMessage(error)}
         </Typography>
       </Alert>
     )

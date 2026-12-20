@@ -1,5 +1,16 @@
 [
   {
+    "id": 6,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Los mensajes de error ahora se muestran en tu idioma y explican qué ha pasado (por ejemplo, «No se puede dar de baja un socio con pagos pendientes» o «Comprueba tu conexión»), en lugar de textos técnicos.",
+        "fr": "Les messages d'erreur s'affichent maintenant dans votre langue et expliquent ce qui s'est passé (par exemple « Impossible de désactiver un membre qui a des paiements en attente » ou « Vérifiez votre connexion »), au lieu de textes techniques.",
+        "wo": "Bataaxali njuumte yi léegi dañuy feeñ ci sa làkk te di leeral li xew (ci misaal «Mënoo génne membre bu am fey yu des» walla «Xoolal sa internet»), te du doon ay mbind yu teknik."
+      }
+    ]
+  },
+  {
     "id": 5,
     "date": "2026-12-20",
     "items": [

@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React, { useState, useMemo, useCallback } from 'react'
 import {
   Box,
@@ -134,6 +135,7 @@ function CustomToolbar({ onAddUser }: CustomToolbarProps) {
 
 export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, onRefetchReady }) => {
   const { t } = useTranslation('users')
+  const getErrorMessage = useErrorMessage()
   const theme = useTheme()
   const { enqueueSnackbar } = useSnackbar()
   const [tabValue, setTabValue] = useState<UserRole>('admin')
@@ -182,7 +184,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
     onError: (error) => {
       console.error('Error deleting user:', error)
       enqueueSnackbar(
-        error.message || t('table.actions.deleteError', 'Error al eliminar usuario'),
+        getErrorMessage(error, t('table.actions.deleteError', 'Error al eliminar usuario')),
         { variant: 'error' }
       )
     },
@@ -203,7 +205,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
     onError: (error) => {
       console.error('Error toggling user status:', error)
       enqueueSnackbar(
-        error.message || t('table.actions.statusError', 'Error al cambiar el estado del usuario'),
+        getErrorMessage(error, t('table.actions.statusError', 'Error al cambiar el estado del usuario')),
         { variant: 'error' }
       )
     },
@@ -490,7 +492,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   if (error) {
     return (
       <Alert severity="error">
-        {t('table.error', { message: error.message })}
+        {t('table.error', { message: getErrorMessage(error) })}
       </Alert>
     )
   }

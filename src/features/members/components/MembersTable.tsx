@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React, { useMemo, useState, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -250,6 +251,7 @@ export function MembersTable({
   onAddMember,
 }: MembersTableProps) {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const theme = useTheme()
   const { isOnline } = useOnlineStatus()
   const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
@@ -331,7 +333,7 @@ export function MembersTable({
     onError: (error) => {
       setSnackbar({
         open: true,
-        message: t('export.error', { message: error.message }),
+        message: t('export.error', { message: getErrorMessage(error) }),
         severity: 'error',
       })
     },

@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useMutation } from '@apollo/client/react'
 import React from 'react'
 import {
@@ -40,6 +41,7 @@ interface EditableFamilyMembersProps {
 
 export function EditableFamilyMembers({ memberId, membershipType }: EditableFamilyMembersProps) {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const { family, familiares, loading, error } = useFamilyData(memberId, membershipType)
 
   const [formOpen, setFormOpen] = React.useState(false)
@@ -132,7 +134,7 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
         })
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t('editMemberPage.familySection.operationError')
+      const msg = getErrorMessage(err, t('editMemberPage.familySection.operationError'))
       setOperationError(msg)
     } finally {
       setOperationLoading(false)
@@ -150,7 +152,7 @@ export function EditableFamilyMembers({ memberId, membershipType }: EditableFami
         setOperationError(result.data.removeFamilyMember.error)
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t('editMemberPage.familySection.operationError')
+      const msg = getErrorMessage(err, t('editMemberPage.familySection.operationError'))
       setOperationError(msg)
     } finally {
       setOperationLoading(false)

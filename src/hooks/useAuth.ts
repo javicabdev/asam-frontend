@@ -1,3 +1,5 @@
+import i18n from '@/lib/i18n'
+import { translateError } from '@/lib/errors/translateError'
 import { useCallback, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuthStore } from '@/stores/authStore'
@@ -151,7 +153,7 @@ export const useAuth = () => {
         }
       } catch (error) {
         console.error('Login error:', error)
-        const message = error instanceof Error ? error.message : 'Login failed'
+        const message = translateError(error, i18n.t)
         return {
           success: false,
           error: message,
@@ -309,7 +311,7 @@ export const useAuth = () => {
 
         // If it's not an auth error or we're out of retries, return the error
         if (!isAuthError || attempt === maxRetries) {
-          const message = error instanceof Error ? error.message : 'Error al enviar el email de verificación'
+          const message = translateError(error, i18n.t)
           return {
             success: false,
             message,
@@ -348,7 +350,7 @@ export const useAuth = () => {
           message: data?.verifyEmail?.message,
         }
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Failed to verify email'
+        const message = translateError(error, i18n.t)
         return {
           success: false,
           message,
@@ -371,7 +373,7 @@ export const useAuth = () => {
           message: data?.requestPasswordReset?.message,
         }
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Failed to request password reset'
+        const message = translateError(error, i18n.t)
         return {
           success: false,
           message,
@@ -394,7 +396,7 @@ export const useAuth = () => {
           message: data?.resetPasswordWithToken?.message,
         }
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Failed to reset password'
+        const message = translateError(error, i18n.t)
         return {
           success: false,
           message,
@@ -419,7 +421,7 @@ export const useAuth = () => {
           message: data?.changePassword?.message,
         }
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Failed to change password'
+        const message = translateError(error, i18n.t)
         return {
           success: false,
           message,

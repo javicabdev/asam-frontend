@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React from 'react'
 import {
   Dialog,
@@ -34,6 +35,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
   onSuccess,
 }) => {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const { enqueueSnackbar } = useSnackbar()
 
   // Check for pending payments
@@ -63,7 +65,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
         onClose()
       },
       onError: (err) => {
-        enqueueSnackbar(`${t('deactivateDialog.errorMessage')}: ${err.message}`, { variant: 'error' })
+        enqueueSnackbar(`${t('deactivateDialog.errorMessage')}: ${getErrorMessage(err)}`, { variant: 'error' })
       },
     }
   )
@@ -100,7 +102,7 @@ export const ConfirmDeactivateDialog: React.FC<ConfirmDeactivateDialogProps> = (
       <DialogContent dividers>
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            {error.message}
+            {getErrorMessage(error)}
           </Alert>
         )}
 

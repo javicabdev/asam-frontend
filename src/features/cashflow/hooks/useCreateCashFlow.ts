@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import type { ApolloClient, ErrorLike } from '@apollo/client'
 import { useMutation } from '@apollo/client/react'
 import {
@@ -15,17 +17,19 @@ interface UseCreateCashFlowResult {
 
 export const useCreateCashFlow = (): UseCreateCashFlowResult => {
   const { enqueueSnackbar } = useSnackbar()
+  const { t } = useTranslation('cashflow')
+  const getErrorMessage = useErrorMessage()
 
   const [mutate, { loading, error }] = useMutation(CreateCashFlowDocument, {
     refetchQueries: ['GetCashFlows', 'GetCashFlowBalance'],
     awaitRefetchQueries: true,
     onCompleted: () => {
-      enqueueSnackbar('Transacción registrada correctamente', {
+      enqueueSnackbar(t('success.created'), {
         variant: 'success',
       })
     },
     onError: (err) => {
-      enqueueSnackbar(`Error al registrar transacción: ${err.message}`, {
+      enqueueSnackbar(getErrorMessage(err, t('error.create')), {
         variant: 'error',
       })
     },

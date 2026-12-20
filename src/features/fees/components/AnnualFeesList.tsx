@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React from 'react'
 import {
   Paper,
@@ -48,6 +49,7 @@ const listAnnualFeesQuery: TypedDocumentNode<ListAnnualFeesQueryResponse> = LIST
 
 export const AnnualFeesList: React.FC = () => {
   const { t } = useTranslation('fees')
+  const getErrorMessage = useErrorMessage()
   const theme = useTheme()
   const isPhone = useMediaQuery(theme.breakpoints.down('sm'))
 
@@ -82,7 +84,7 @@ export const AnnualFeesList: React.FC = () => {
   if (error) {
     return (
       <Alert severity="error" sx={{ mb: 2 }}>
-        {t('list.error')}: {error.message}
+        {t('list.error')}: {getErrorMessage(error)}
       </Alert>
     )
   }

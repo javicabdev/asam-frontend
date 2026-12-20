@@ -7,6 +7,10 @@
   # Directorio de publicación
   publish = "dist"
 
+  # Skip the build (exit 0) when a push only touches tests, docs or tooling.
+  # Build minutes are limited on the free plan. See scripts/netlify-ignore.sh.
+  ignore = "bash ./scripts/netlify-ignore.sh"
+
 [build.environment]
   # Node version: keep in sync with .nvmrc (Vite 7 requires ^20.19.0 || >=22.12.0)
   NODE_VERSION = "24"

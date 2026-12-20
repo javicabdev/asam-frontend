@@ -3,6 +3,7 @@ import { Observable } from 'rxjs'
 import type { GraphQLFormattedError } from 'graphql'
 import { useAuthStore } from '@/stores/authStore'
 import { getApolloClientInstance } from '../apolloClientInstance'
+import { isConnectionFailure } from '../errors'
 
 // Track refresh attempts to prevent infinite loops
 const refreshAttempts = new Map<string, boolean>()
@@ -82,9 +83,14 @@ const executeTokenRefresh = async (): Promise<boolean> => {
     console.error('AuthRefreshLink: Token refresh failed - no data returned')
     return false
   } catch (error) {
+    // Without a connection the server has not rejected anything: keep the session
+    if (isConnectionFailure(error)) {
+      return false
+    }
+
     console.error('AuthRefreshLink: Token refresh error:', error)
 
-    // If refresh fails, logout the user
+    // The server rejected the refresh: logout the user
     logout()
     return false
   }

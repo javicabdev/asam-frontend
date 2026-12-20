@@ -1,5 +1,16 @@
 [
   {
+    "id": 14,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Sin conexión, la sesión ya no se cierra sola: puedes seguir consultando los datos guardados en el dispositivo durante toda la reunión. Al volver la conexión, la sesión se renueva sin que tengas que hacer nada.",
+        "fr": "Sans connexion, la session ne se ferme plus toute seule : vous pouvez continuer à consulter les données enregistrées sur l'appareil pendant toute la réunion. Au retour de la connexion, la session se renouvelle sans rien faire.",
+        "wo": "Su amul connexion, session bi dootul tëju moom ci boppam: mën nga wéy di xool xibaar yi ñu denc ci appareil bi ci ndaje mi yépp. Bu connexion bi delsee, session bi dafay yeesalu te doo def dara."
+      }
+    ]
+  },
+  {
     "id": 13,
     "date": "2026-12-20",
     "items": [

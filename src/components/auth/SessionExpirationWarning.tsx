@@ -28,6 +28,13 @@ export const SessionExpirationWarning: React.FC = () => {
 
     // Check every 30 seconds
     const intervalId = setInterval(() => {
+      // Without a connection the session cannot be renewed nor started again:
+      // keep it, so the data saved on the device can still be read.
+      if (!navigator.onLine) {
+        setShowWarning(false)
+        return
+      }
+
       const expirationTime = new Date(expiresAt).getTime()
       const currentTime = Date.now()
       const timeUntilExpiration = expirationTime - currentTime

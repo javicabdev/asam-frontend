@@ -153,8 +153,11 @@ export const useAuthStore = create<AuthState>()(
               hasValidToken: !isExpired && !!state.accessToken,
             })
 
-            // Check if tokens are expired on rehydration
-            if (isExpired) {
+            // Check if tokens are expired on rehydration. Without a connection
+            // the session is kept: it cannot be renewed nor started again, and
+            // the data saved on the device must stay readable. It is renewed or
+            // closed as soon as the server can be reached.
+            if (isExpired && navigator.onLine) {
               console.warn('[AuthStore] Token expired on rehydration, clearing auth state')
               // Clear expired tokens
               state.logout()

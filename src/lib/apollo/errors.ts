@@ -15,3 +15,9 @@ export const getGraphQLErrors = (error: unknown): readonly GraphQLFormattedError
  */
 export const isNetworkError = (error: unknown): boolean =>
   ServerError.is(error) || ServerParseError.is(error) || error instanceof TypeError
+
+/**
+ * True when the request never reached the server (no connection): `fetch`
+ * rejects with a TypeError. An HTTP error status is an answer, not this.
+ */
+export const isConnectionFailure = (error: unknown): boolean => error instanceof TypeError

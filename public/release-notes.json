@@ -1,5 +1,16 @@
 [
   {
+    "id": 7,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "La aplicación pesa la mitad al instalarse y las pantallas de Pagos, Socios e Informes abren más rápido, sobre todo en el móvil con poca cobertura.",
+        "fr": "L'application pèse deux fois moins à l'installation et les écrans Paiements, Membres et Rapports s'ouvrent plus vite, surtout sur mobile avec peu de réseau.",
+        "wo": "Aplikaasioŋ bi léegi dafa gëna woyof bu ñu koy samp, te xëti Fey yi, Membre yi ak Rapport yi dañuy gëna gaaw a ubbiku, rawatina ci telefon bu réseau bi néew."
+      }
+    ]
+  },
+  {
     "id": 6,
     "date": "2026-12-20",
     "items": [

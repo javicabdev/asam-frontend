@@ -5,6 +5,10 @@ import path from 'path'
 import pkg from './package.json' with { type: 'json' }
 import releaseNotes from './public/release-notes.json' with { type: 'json' }
 
+// Heavy libraries that are only needed when the user generates a PDF.
+// They are downloaded on first use instead of when the app is installed.
+const ON_DEMAND_PACKAGES = /node_modules\/(@react-pdf|pdfkit|fontkit|jspdf|jspdf-autotable|html2canvas|dompurify|canvg)\//
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -25,7 +29,12 @@ export default defineConfig(({ mode }) => {
         output: {
           // Vite handles code splitting automatically
           entryFileNames: 'js/[name]-[hash].js',
-          chunkFileNames: 'js/[name]-[hash].js',
+          // PDF libraries go to their own folder so the service worker can skip
+          // them at install time (see globIgnores below)
+          chunkFileNames: (chunk) =>
+            chunk.moduleIds.some((id) => ON_DEMAND_PACKAGES.test(id))
+              ? 'js/on-demand/[name]-[hash].js'
+              : 'js/[name]-[hash].js',
           assetFileNames: 'assets/[name]-[hash].[ext]'
         }
       },
@@ -62,9 +71,20 @@ export default defineConfig(({ mode }) => {
           type: 'module'
         },
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
+        // Install icons are not precached: the browser fetches the size it needs
+        includeManifestIcons: false,
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,gif,webp,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5MB
+          // Not precached: PDF libraries are fetched on first use and then kept by the
+          // runtime rule below; install icons are requested by the browser itself
+          // when needed (the in-app logo, icons/original-logo.png, stays precached)
+          globIgnores: [
+            '**/js/on-demand/**',
+            '**/icons/*icon-*.png',
+            '**/icons/apple-touch-icon*.png',
+            'icon-*.png',
+          ],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api/, /^\/graphql/],
           runtimeCaching: [
@@ -105,6 +125,22 @@ export default defineConfig(({ mode }) => {
             {
               urlPattern: /\/graphql/,
               handler: 'NetworkOnly'
+            },
+            // On-demand chunks (PDF libraries): file names are content-hashed, so a
+            // cached copy never goes stale
+            {
+              urlPattern: /\/js\/on-demand\/.*\.js$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'on-demand-chunks',
+                expiration: {
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60 * 24 * 30 // 30 days
+                },
+                cacheableResponse: {
+                  statuses: [200]
+                }
+              }
             },
             // Images - Cache first for performance
             {

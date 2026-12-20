@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Grid,
@@ -10,6 +10,7 @@ import {
   AlertTitle,
   Button,
   CircularProgress,
+  Skeleton,
 } from '@mui/material'
 import {
   People,
@@ -20,12 +21,16 @@ import {
 } from '@mui/icons-material'
 import {
   StatsCard,
-  MembersChart,
-  PaymentsChart,
   RecentActivity,
   QuickActions,
   useDashboardStats,
 } from '../features/dashboard'
+
+// recharts is about 500 kB: load the charts after the page shell, not with it
+const MembersChart = lazy(() => import('../features/dashboard/components/MembersChart'))
+const PaymentsChart = lazy(() => import('../features/dashboard/components/PaymentsChart'))
+
+const ChartFallback = () => <Skeleton variant="rounded" height={300} />
 
 export default function DashboardPage() {
   const { t } = useTranslation('dashboard')
@@ -166,14 +171,18 @@ export default function DashboardPage() {
         {/* Gráfico de miembros */}
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper elevation={0} sx={{ p: 3, height: '100%' }}>
-            <MembersChart data={monthlyData ?? []} loading={loading} />
+            <Suspense fallback={<ChartFallback />}>
+              <MembersChart data={monthlyData ?? []} loading={loading} />
+            </Suspense>
           </Paper>
         </Grid>
 
         {/* Gráfico de pagos */}
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper elevation={0} sx={{ p: 3, height: '100%' }}>
-            <PaymentsChart data={monthlyData ?? []} loading={loading} />
+            <Suspense fallback={<ChartFallback />}>
+              <PaymentsChart data={monthlyData ?? []} loading={loading} />
+            </Suspense>
           </Paper>
         </Grid>
       </Grid>

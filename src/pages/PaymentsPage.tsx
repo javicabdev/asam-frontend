@@ -1,6 +1,6 @@
 import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useState } from 'react'
-import { Box, Alert, Snackbar, Paper } from '@mui/material'
+import { Box, Alert, Paper } from '@mui/material'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/authStore'
@@ -28,9 +28,6 @@ export default function PaymentsPage() {
 
   // Payment selected for cancellation (null = dialog closed)
   const [paymentToCancel, setPaymentToCancel] = useState<PaymentListItem | null>(null)
-
-  // State for family snackbar
-  const [familySnackbar, setFamilySnackbar] = useState(false)
 
   // Filter state management
   const { filters, setPage, setPageSize, setSort, updateFilter } = usePaymentFilters()
@@ -118,22 +115,6 @@ export default function PaymentsPage() {
           window.location.reload()
         }}
       />
-
-      {/* Family feature not implemented snackbar */}
-      <Snackbar
-        open={familySnackbar}
-        autoHideDuration={4000}
-        onClose={() => setFamilySnackbar(false)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert
-          onClose={() => setFamilySnackbar(false)}
-          severity="info"
-          sx={{ width: '100%' }}
-        >
-          {t('info.familyDetailsComingSoon')}
-        </Alert>
-      </Snackbar>
     </Box>
   )
 }

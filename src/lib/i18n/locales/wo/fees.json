@@ -26,7 +26,10 @@
       "familyFeeExtra": "Yokk bu Ndey ak Doom",
       "familyFeeExtraHelp": "Royuwaay bu yokk ngir mbooloo bu ndey ak doom",
       "continue": "Jël",
-      "validationError": "Bul soppi njuumte yi ba di jëkk"
+      "validationError": "Bul soppi njuumte yi ba di jëkk",
+      "existingInfo": "Kotisaasioŋ yu {{year}} am nañu ba noppi. Mën nga jubbanti limu yi fi ak kenn feyagul, walla nga wéy ngir defar yu membre yi ñu des.",
+      "lockedWarning": "Am na fay yu ñu jot ci {{year}}, moo tax limu yi mënatuñu soppiku. Bu njuumte amee, yëgal administrateur bi. Mën nga wéy ngir defar kotisaasioŋ yu membre yi ñu des.",
+      "optionsError": "Mënuñu xam ban at lañu mën a defar. Jéemaatal ci kanam."
     },
     "preview": {
       "title": "Xoolal - At {{year}}",
@@ -34,7 +37,14 @@
       "amountConfig": "Yëgle Limu yi",
       "baseFeeAmount": "Kotisaasioŋ bu Njëkk",
       "familyFeeExtra": "Yokk bu Ndey ak Doom",
-      "confirmMessage": "Su tëkkee, fayamaanu yu baaxul dina leen defar ci yëp nit ñi am liggéey. Jëf bii mën na ko soppi."
+      "confirmMessage": "Su tëkkee, fayamaanu yu baaxul dina leen defar ci yëp nit ñi am liggéey. Jëf bii mën na ko soppi.",
+      "amountsChangeTitle": "Dangay soppi limu yu {{year}}",
+      "amountsChangeConfirm": "Xam naa ne limu kotisaasioŋ yi des dinañu soppiku",
+      "confirmCreate": "Defar kotisaasioŋ {{year}}",
+      "confirmUpdate": "Jubbanti / mottali kotisaasioŋ {{year}}",
+      "amountsChangeBody_one": "{{count}} kotisaasioŋ bu des ci at boobu dina soppiku. Yi ñu fey ba noppi duñu soppiku.",
+      "amountsChangeBody_other": "{{count}} kotisaasioŋ yu des ci at boobu dinañu soppiku. Yi ñu fey ba noppi duñu soppiku.",
+      "familyTotal": "Kotisaasioŋ bu njaboot bi lépp (bu njëkk + yokk): {{amount}}"
     },
     "generating": {
       "title": "Ngi defar kotisaasioŋ yi...",

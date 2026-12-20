@@ -51,7 +51,8 @@ export const InitialPaymentPage: React.FC = () => {
   } = useMemberPayments(
     memberId || '',
     member?.tipo_membresia || 'INDIVIDUAL',
-    !member // skip if member not loaded yet
+    !member, // skip if member not loaded yet
+    true // the backend creates the initial payment asynchronously
   )
 
   // Find the PENDING payment

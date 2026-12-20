@@ -167,15 +167,15 @@ export const AppRoutes = () => {
               <Route path="/reports" element={<ReportsPage />} />
               <Route path="/cash-flow" element={<CashFlowPage />} />
               <Route path="/annual-fees" element={<AnnualFeesPage />} />
+              <Route path="/members/new" element={<NewMemberPage />} />
+              <Route path="/members/:id/edit" element={<EditMemberPage />} />
+              <Route path="/payments/initial/:memberId" element={<InitialPaymentPage />} />
             </Route>
 
-            {/* Routes accessible to all authenticated users */}
+            {/* Routes accessible to all authenticated users (read-only for non-admins) */}
             <Route path="/members" element={<MembersPage />} />
-            <Route path="/members/new" element={<NewMemberPage />} />
             <Route path="/members/:id" element={<MemberDetailsPage />} />
-            <Route path="/members/:id/edit" element={<EditMemberPage />} />
             <Route path="/payments" element={<PaymentsPage />} />
-            <Route path="/payments/initial/:memberId" element={<InitialPaymentPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
           </Route>

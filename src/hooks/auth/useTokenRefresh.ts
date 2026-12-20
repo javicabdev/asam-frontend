@@ -5,6 +5,7 @@ import {
   RefreshTokenDocument,
 } from '@/graphql/generated/operations'
 import { useSnackbar } from 'notistack'
+import { isConnectionFailure } from '@/lib/apollo/errors'
 
 /**
  * Hook that automatically refreshes the access token before it expires
@@ -12,7 +13,7 @@ import { useSnackbar } from 'notistack'
  * Industry best practices:
  * - Refresh token proactively before expiration (5 minutes buffer)
  * - Show discrete notifications to the user
- * - Handle refresh failures gracefully with automatic logout
+ * - Log out when the server rejects the refresh; keep the session when there is no connection
  * 
  * @param enabled - Whether token refresh is enabled (default: true)
  */
@@ -101,6 +102,12 @@ export const useTokenRefresh = (enabled = true) => {
           throw new Error('No data returned from refresh token mutation')
         }
       } catch (error) {
+        // Without a connection the server has not rejected anything: keep the
+        // session so saved data can still be read, and try again on the next check.
+        if (isConnectionFailure(error)) {
+          return
+        }
+
         console.error('[TokenRefresh] Token refresh failed:', error)
         
         // Show error notification

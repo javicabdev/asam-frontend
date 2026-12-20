@@ -2,18 +2,13 @@ import { ApolloLink } from '@apollo/client'
 import { OperationTypeNode } from 'graphql'
 import { Observable } from 'rxjs'
 import type { OfflineStore } from '@/lib/offline/offlineStore'
+import { isConnectionFailure } from '../errors'
 
 interface OfflineCacheLinkOptions {
   store: OfflineStore
   /** Whether answers may be saved and served for the current user. */
   isEnabled: () => boolean
 }
-
-/**
- * A fetch that never reached the server rejects with a TypeError. HTTP error
- * statuses (ServerError) are real answers and are never replaced by saved data.
- */
-const isConnectionFailure = (error: unknown): boolean => error instanceof TypeError
 
 const getKey = (operation: ApolloLink.Operation): string =>
   `${operation.operationName ?? 'anonymous'}:${JSON.stringify(operation.variables ?? {})}`

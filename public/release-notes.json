@@ -1,5 +1,16 @@
 [
   {
+    "id": 13,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Lista de morosos para llevar en papel: el PDF de Informes incluye ahora el número de socio y una columna «Pagado» en blanco para ir marcando los cobros. Además, el botón «Exportar a Excel» descarga la misma lista lista para abrir en Excel, con la deuda como número para poder sumarla.",
+        "fr": "Liste des membres en retard à emporter sur papier : le PDF des Rapports inclut maintenant le numéro de membre et une colonne « Payé » vide pour cocher les encaissements. De plus, le bouton « Exporter vers Excel » télécharge la même liste prête à ouvrir dans Excel, avec la dette en nombre pour pouvoir l'additionner.",
+        "wo": "Limu ñi am bor ngir yóbbu ko ci këyit: PDF bu Rapport yi am na léegi nimero membre ak kolon «Fay na» bu amul dara ngir màndargaal fey yi. Te it, butoŋu «Génne ci Excel» dafay yeb lim bi ngir ubbi ko ci Excel, bor bi di nimero ngir mën koo boole."
+      }
+    ]
+  },
+  {
     "id": 11,
     "date": "2026-12-20",
     "items": [

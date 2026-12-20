@@ -33,6 +33,7 @@
       "debtor": "Mbokk",
       "type": "Xeet",
       "memberNumber": "Limu mbokk",
+      "paid": "Fay na",
       "contact": "Jokkale",
       "totalDebt": "Yépp ci xaalis",
       "oldestDebt": "Wajur",
@@ -85,7 +86,7 @@
 
     "actions": {
       "exportPDF": "Jëfeeleel PDF",
-      "exportCSV": "Jëfeeleel CSV",
+      "exportExcel": "Génne ci Excel",
       "viewDebtDetails": "Gis li ci ànd ci xaalis",
       "viewMemberDetails": "Gis li ci ànd ci mbokk",
       "sendWhatsApp": "Fàttali ci WhatsApp",

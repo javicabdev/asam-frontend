@@ -33,6 +33,7 @@
       "debtor": "Socio",
       "type": "Tipo",
       "memberNumber": "Nº Socio",
+      "paid": "Pagado",
       "contact": "Contacto",
       "totalDebt": "Deuda Total",
       "oldestDebt": "Atraso",
@@ -85,7 +86,7 @@
 
     "actions": {
       "exportPDF": "Exportar PDF",
-      "exportCSV": "Exportar CSV",
+      "exportExcel": "Exportar a Excel",
       "viewDebtDetails": "Ver Detalles de Deuda",
       "viewMemberDetails": "Ver Detalles del Socio",
       "sendWhatsApp": "Recordar por WhatsApp",

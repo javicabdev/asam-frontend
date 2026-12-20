@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSnackbar } from 'notistack'
 import type { DelinquentReportResponse } from '../types'
-import { exportToPDF, exportToCSV } from '../utils/delinquentExport'
+import { exportToPDF, exportToExcel } from '../utils/delinquentExport'
 
 /**
  * Hook para manejar la exportación del informe de morosos
@@ -25,13 +25,13 @@ export function useExportDelinquent() {
     }
   }
 
-  const handleExportCSV = (data: DelinquentReportResponse) => {
+  const handleExportExcel = (data: DelinquentReportResponse) => {
     try {
       setIsExporting(true)
-      exportToCSV(data, t)
+      exportToExcel(data, t)
       enqueueSnackbar(t('delinquent.export.success'), { variant: 'success' })
     } catch (error) {
-      console.error('Error exporting to CSV:', error)
+      console.error('Error exporting to Excel:', error)
       enqueueSnackbar(t('delinquent.export.error'), { variant: 'error' })
     } finally {
       setIsExporting(false)
@@ -40,7 +40,7 @@ export function useExportDelinquent() {
 
   return {
     exportPDF: handleExportPDF,
-    exportCSV: handleExportCSV,
+    exportExcel: handleExportExcel,
     isExporting,
   }
 }

@@ -6,7 +6,7 @@ import type { DelinquentReportResponse } from '../types'
 interface DelinquentExportButtonsProps {
   data: DelinquentReportResponse | null | undefined
   onExportPDF: (data: DelinquentReportResponse) => void
-  onExportCSV: (data: DelinquentReportResponse) => void
+  onExportExcel: (data: DelinquentReportResponse) => void
   isExporting: boolean
 }
 
@@ -16,7 +16,7 @@ interface DelinquentExportButtonsProps {
 export function DelinquentExportButtons({
   data,
   onExportPDF,
-  onExportCSV,
+  onExportExcel,
   isExporting,
 }: DelinquentExportButtonsProps) {
   const { t } = useTranslation('reports')
@@ -42,10 +42,10 @@ export function DelinquentExportButtons({
         startIcon={
           isExporting ? <CircularProgress size={20} /> : <TableChart />
         }
-        onClick={() => data && onExportCSV(data)}
+        onClick={() => data && onExportExcel(data)}
         disabled={disabled}
       >
-        {t('delinquent.actions.exportCSV')}
+        {t('delinquent.actions.exportExcel')}
       </Button>
     </Box>
   )

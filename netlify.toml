@@ -18,19 +18,46 @@
   VITE_ENABLE_PWA = "true"
   VITE_ENABLE_ANALYTICS = "false"
 
-# Redirecciones para SPA (React Router)
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Deploy previews and branch deploys are served from *.netlify.app hosts, which the
+# backend does not accept as CORS origins. They reach it through the /graphql proxy
+# below instead. Production keeps calling Cloud Run directly (VITE_GRAPHQL_URL set in
+# the Netlify UI): behind the proxy every user would share the Netlify node's IP in
+# the backend's per-IP rate limits, and requests would pay an extra hop.
+[context.deploy-preview.environment]
+  VITE_GRAPHQL_URL = "/graphql"
 
-# API Proxy para el backend en Google Cloud Run
+[context.branch-deploy.environment]
+  VITE_GRAPHQL_URL = "/graphql"
+
+# Redirect rules: Netlify applies the first rule that matches, so the order matters.
+# (public/_redirects was removed: its rules ran before these and its SPA catch-all
+# shadowed the /graphql proxy.)
+
+# 1. Default Netlify subdomain -> canonical domain. The backend only grants CORS to
+#    https://mutuaasam.org, so the app cannot work from asam-frontend.netlify.app.
+#    A rule with a full URL only matches that host: deploy previews
+#    (deploy-preview-N--asam-frontend.netlify.app) and branch deploys are not affected.
+[[redirects]]
+  from = "https://asam-frontend.netlify.app/*"
+  to = "https://mutuaasam.org/:splat"
+  status = 301
+  force = true
+
+# 2. Same-origin proxy to the backend on Google Cloud Run. Deploy previews call
+#    /graphql (see [context.deploy-preview.environment]) so the browser never makes a
+#    cross-origin request. Must stay above the SPA fallback.
 [[redirects]]
   from = "/graphql"
   to = "https://asam-backend-jtpswzdxuq-ew.a.run.app/graphql"
   status = 200
   force = true
   headers = {X-From = "Netlify"}
+
+# 3. SPA fallback (React Router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 
 # Headers de seguridad (DAST: Protección contra XSS, Clickjacking, etc.)
 [[headers]]

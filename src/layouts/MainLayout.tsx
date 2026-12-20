@@ -283,7 +283,13 @@ export const MainLayout: React.FC = () => {
   const currentDrawerWidth = collapsed ? drawerCollapsedWidth : drawerWidth
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        minHeight: '100vh',
+        '@supports (height: 100dvh)': { minHeight: '100dvh' },
+      }}
+    >
       <CssBaseline />
       <SkipLink />
       <AppBar
@@ -525,8 +531,17 @@ export const MainLayout: React.FC = () => {
           flexGrow: 1,
           // Lists need every pixel on a phone
           p: { xs: 1, sm: 2, md: 3 },
+          // Keep the pager clear of the phone's home indicator
+          pb: {
+            xs: `calc(${theme.spacing(1)} + env(safe-area-inset-bottom, 0px))`,
+            sm: 2,
+            md: 3,
+          },
           width: { md: `calc(100% - ${currentDrawerWidth}px)` },
           height: '100vh',
+          // 100vh is taller than the visible area on phones (browser bars,
+          // iOS installed app), which pushed the bottom of the lists off screen
+          '@supports (height: 100dvh)': { height: '100dvh' },
           display: 'flex',
           flexDirection: 'column',
           bgcolor: 'background.default',

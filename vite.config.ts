@@ -35,9 +35,11 @@ export default defineConfig(({ mode }) => {
       minify: isProduction ? 'terser' : 'oxc',
       terserOptions: isProduction ? {
         compress: {
-          drop_console: false, // Mantener console.logs para debug
+          // Quitar el ruido de depuración en producción; console.warn y
+          // console.error se mantienen para poder diagnosticar fallos reales
+          drop_console: false,
           drop_debugger: true,
-          pure_funcs: ['console.debug']
+          pure_funcs: ['console.log', 'console.debug', 'console.info']
         },
         format: {
           comments: false

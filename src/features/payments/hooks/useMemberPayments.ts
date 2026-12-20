@@ -34,16 +34,25 @@ interface UseMemberPaymentsResult {
   refetch: () => Promise<unknown>
 }
 
+const POLL_INTERVAL_MS = 1000
+const MAX_POLLING_MS = 30_000
+
 /**
  * Hook to fetch and manage payment history for both individual and family members
  * Automatically detects membership type and uses the appropriate query
+ *
+ * `waitForFirstPayment` polls until the first payment shows up (the backend creates
+ * the initial payment asynchronously after a member is created), for at most
+ * MAX_POLLING_MS. Leave it off for plain history views: a member without payments
+ * would otherwise be polled every second for as long as the screen stays open.
  */
 export function useMemberPayments(
   memberId: string,
   membershipType: 'INDIVIDUAL' | 'FAMILY',
-  skip: boolean = false
+  skip: boolean = false,
+  waitForFirstPayment: boolean = false
 ): UseMemberPaymentsResult {
-  console.log('🔬 [useMemberPayments] Init with:', { memberId, membershipType, skip })
+  const pollInterval = waitForFirstPayment ? POLL_INTERVAL_MS : 0
 
   // For INDIVIDUAL members: fetch payments directly
   const {
@@ -56,7 +65,7 @@ export function useMemberPayments(
     variables: { memberId },
     skip: skip || !memberId || membershipType !== 'INDIVIDUAL',
     fetchPolicy: 'network-only', // Always fetch fresh data to avoid cache issues
-    pollInterval: 1000, // Poll every 1 second to handle backend async payment creation
+    pollInterval,
   })
 
   // For FAMILY members: first get the family ID
@@ -71,7 +80,6 @@ export function useMemberPayments(
   })
 
   const familyId = familyData?.getFamilyByOriginMember?.id
-  console.log('📍 [useMemberPayments] Family ID:', familyId)
 
   // Then fetch family payments
   const {
@@ -84,7 +92,7 @@ export function useMemberPayments(
     variables: { familyId: familyId || '' },
     skip: skip || !familyId || membershipType !== 'FAMILY',
     fetchPolicy: 'network-only', // Always fetch fresh data to avoid cache issues
-    pollInterval: 1000, // Poll every 1 second to handle backend async payment creation
+    pollInterval,
   })
 
   // Determine which data to use based on membership type
@@ -93,19 +101,24 @@ export function useMemberPayments(
       ? individualData?.getMemberPayments || []
       : familyPaymentsData?.getFamilyPayments || []
 
-  console.log('📊 [useMemberPayments] Final payments:', payments)
-
-  // Stop polling once we have payments (handles race condition with backend async payment creation)
+  // Stop polling once the first payment arrives, or after MAX_POLLING_MS without one
+  const hasPayments = payments.length > 0
   useEffect(() => {
-    if (payments.length > 0) {
-      console.log('🛑 [useMemberPayments] Stopping polling - payments found')
-      if (membershipType === 'INDIVIDUAL') {
-        stopIndividualPolling?.()
-      } else {
-        stopFamilyPolling?.()
-      }
+    if (!waitForFirstPayment) return
+
+    const stopPolling = () => {
+      stopIndividualPolling()
+      stopFamilyPolling()
     }
-  }, [payments.length, membershipType, stopIndividualPolling, stopFamilyPolling])
+
+    if (hasPayments) {
+      stopPolling()
+      return
+    }
+
+    const timer = setTimeout(stopPolling, MAX_POLLING_MS)
+    return () => clearTimeout(timer)
+  }, [waitForFirstPayment, hasPayments, stopIndividualPolling, stopFamilyPolling])
 
   const loading =
     membershipType === 'INDIVIDUAL'

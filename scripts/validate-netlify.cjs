@@ -16,7 +16,6 @@ const errors = [];
 // 1. Verificar archivos de configuración
 const requiredFiles = [
   'netlify.toml',
-  'public/_redirects',
   'dist/index.html', // Solo si ya se hizo build
   'package.json'
 ];
@@ -92,7 +91,7 @@ if (!packageJson.scripts['build:safe']) {
 // 4. Verificar variables de entorno
 console.log('\n🔐 Variables de entorno necesarias en Netlify:');
 const envVars = [
-  'VITE_GRAPHQL_URI - URL del backend GraphQL (CRÍTICO)',
+  'VITE_GRAPHQL_URL - URL del backend GraphQL en producción (CRÍTICO; las previews usan /graphql desde netlify.toml)',
   'VITE_APP_NAME - Nombre de la aplicación',
   'VITE_ENABLE_PWA - Habilitar PWA (true/false)',
   'VITE_ENABLE_MOCK_DATA - Usar datos mock (false para producción)'

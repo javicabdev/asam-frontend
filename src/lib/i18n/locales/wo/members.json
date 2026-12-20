@@ -159,7 +159,7 @@
     "exportFiltered": "Génne mbooloo yu filter",
     "exportSelected": "Génne {{count}} tànn",
     "exportSelected_plural": "Génne {{count}} tànn",
-    "exportExcel": "Génne ci Excel (ba jot)",
+    "exportExcel": "Génne ci Excel",
     "selectionCount": "{{count}} tànn",
     "selectionCount_plural": "{{count}} tànn",
     "dni": "DNI",

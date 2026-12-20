@@ -35,6 +35,7 @@ const renderList = (overrides: Partial<Parameters<typeof MembersMobileList>[0]> 
     onEditClick: vi.fn(),
     onDeactivateClick: vi.fn(),
     onExportAll: vi.fn(),
+    onExportExcel: vi.fn(),
     onAddMember: vi.fn(),
     ...overrides,
   }
@@ -90,5 +91,15 @@ describe('MembersMobileList', () => {
 
     expect(props.onSearchChange).toHaveBeenLastCalledWith('ab')
     expect(screen.getByText('list.empty')).toBeInTheDocument()
+  })
+
+  it('offers the Excel export from the export menu', async () => {
+    const props = renderList()
+
+    await userEvent.click(screen.getByRole('button', { name: 'table.export' }))
+    await userEvent.click(screen.getByRole('menuitem', { name: 'table.exportExcel' }))
+
+    expect(props.onExportExcel).toHaveBeenCalledTimes(1)
+    expect(props.onExportAll).not.toHaveBeenCalled()
   })
 })

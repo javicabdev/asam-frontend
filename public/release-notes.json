@@ -1,5 +1,16 @@
 [
   {
+    "id": 11,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Recordatorio por email a morosos: junto al botón de WhatsApp hay ahora uno de email, que abre tu programa de correo con el mensaje ya escrito. Cada botón está activo solo si el socio tiene ese dato, y tú eliges cuál usar.",
+        "fr": "Rappel par e-mail aux membres en retard : à côté du bouton WhatsApp il y a maintenant un bouton e-mail, qui ouvre votre messagerie avec le message déjà écrit. Chaque bouton est actif seulement si le membre a cette donnée, et vous choisissez lequel utiliser.",
+        "wo": "Fàttali ci email ngir ñi am bor: ci wetu butoŋu WhatsApp am na léegi butoŋu email, buy ubbi sa email ak bataaxal bu ñu bind ba noppi. Butoŋ bu nekk dafay dox rekk su membre bi amee xibaar boobu, te yaa tànn bi nga bëgg."
+      }
+    ]
+  },
+  {
     "id": 10,
     "date": "2026-12-20",
     "items": [

@@ -23,17 +23,17 @@ vi.mock('@/hooks/useResponsiveGrid', () => ({
   }),
 }))
 
-const debtor = (phone: string | null): Debtor => ({
+const debtor = (phone: string | null, email: string | null = null): Debtor => ({
   memberId: '7',
   type: 'INDIVIDUAL',
-  member: { id: '7', memberNumber: 'B00007', firstName: 'Awa', lastName: 'Diop', phone },
+  member: { id: '7', memberNumber: 'B00007', firstName: 'Awa', lastName: 'Diop', phone, email },
   pendingPayments: [],
   totalDebt: 30,
   oldestDebtDays: 10,
   oldestDebtDate: '2026-01-01T00:00:00Z',
 })
 
-describe('DelinquentTable WhatsApp reminder', () => {
+describe('DelinquentTable debt reminder', () => {
   let open: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
@@ -56,7 +56,7 @@ describe('DelinquentTable WhatsApp reminder', () => {
     const [url, target, features] = open.mock.calls[0] as [string, string, string]
     expect(url.startsWith('https://wa.me/34600111222?text=')).toBe(true)
     const message = decodeURIComponent(url.split('?text=')[1])
-    expect(message).toContain('delinquent.whatsapp.message')
+    expect(message).toContain('delinquent.reminder.message')
     expect(message).toContain('"name":"Awa"')
     expect(message).toMatch(/"amount":"30,00\s€"/)
     expect(target).toBe('_blank')
@@ -78,9 +78,38 @@ describe('DelinquentTable WhatsApp reminder', () => {
     expect(screen.getAllByRole('menuitem')).toHaveLength(2)
   })
 
-  it('disables the reminder and says why when the debtor has no usable phone', async () => {
+  it('opens the mail program with the reminder when the debtor has an address', async () => {
+    render(
+      <DelinquentTable debtors={[debtor(null, 'awa@example.org')]} loading={false} onViewDetails={vi.fn()} />
+    )
+
+    await userEvent.click(await screen.findByRole('button', { name: 'delinquent.actions.sendEmail' }))
+
+    expect(open).toHaveBeenCalledTimes(1)
+    const [url, target] = open.mock.calls[0] as [string, string]
+    expect(url.startsWith('mailto:awa@example.org?subject=delinquent.reminder.emailSubject&body=')).toBe(true)
+    expect(decodeURIComponent(url.split('&body=')[1])).toContain('"name":"Awa"')
+    expect(target).toBe('_self')
+    expect(screen.getByRole('button', { name: 'delinquent.reminder.noPhone' })).toBeDisabled()
+  })
+
+  it('offers both reminders when the debtor has a phone and an address', async () => {
+    render(
+      <DelinquentTable
+        debtors={[debtor('600 111 222', 'awa@example.org')]}
+        loading={false}
+        onViewDetails={vi.fn()}
+      />
+    )
+
+    expect(await screen.findByRole('button', { name: 'delinquent.actions.sendWhatsApp' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'delinquent.actions.sendEmail' })).toBeEnabled()
+  })
+
+  it('disables each reminder and says why when its contact data is missing', async () => {
     render(<DelinquentTable debtors={[debtor(null)]} loading={false} onViewDetails={vi.fn()} />)
 
-    expect(await screen.findByRole('button', { name: 'delinquent.whatsapp.noPhone' })).toBeDisabled()
+    expect(await screen.findByRole('button', { name: 'delinquent.reminder.noPhone' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'delinquent.reminder.noEmail' })).toBeDisabled()
   })
 })

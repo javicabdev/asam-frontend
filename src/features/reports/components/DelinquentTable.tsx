@@ -11,7 +11,13 @@ import {
 import { esES } from '@mui/x-data-grid/locales'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { Visibility, Person, Phone as PhoneIcon, WhatsApp } from '@mui/icons-material'
+import {
+  Visibility,
+  Person,
+  Phone as PhoneIcon,
+  WhatsApp,
+  Email as EmailIcon,
+} from '@mui/icons-material'
 import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
@@ -22,7 +28,7 @@ import type { Debtor } from '../types'
 import { DebtorTypeChip } from './DebtorTypeChip'
 import { formatCurrency } from '../utils/delinquentFormatters'
 import { getDebtorId } from '../utils/debtorId'
-import { buildWhatsAppUrl, getDebtorContactMember } from '../utils/whatsappReminder'
+import { buildMailtoUrl, buildWhatsAppUrl, getDebtorContactMember } from '../utils/debtReminder'
 
 // Debtor, debt and actions always stay visible
 const HIDE_BELOW: HideBelowRules = {
@@ -178,30 +184,47 @@ export function DelinquentTable({
     return actions
   }
 
-  const buildWhatsAppAction = (debtor: Debtor): RowAction => {
+  // Both always shown, so the admin picks; each one is disabled without its contact data
+  const buildReminderActions = (debtor: Debtor): RowAction[] => {
     const contactMember = getDebtorContactMember(debtor)
-    const whatsAppUrl = buildWhatsAppUrl(
-      contactMember?.phone,
-      t('delinquent.whatsapp.message', {
-        name: contactMember?.firstName ?? '',
-        amount: formatCurrency(debtor.totalDebt),
-      })
+    const message = t('delinquent.reminder.message', {
+      name: contactMember?.firstName ?? '',
+      amount: formatCurrency(debtor.totalDebt),
+    })
+    const whatsAppUrl = buildWhatsAppUrl(contactMember?.phone, message)
+    const mailtoUrl = buildMailtoUrl(
+      contactMember?.email,
+      t('delinquent.reminder.emailSubject'),
+      message
     )
-    return {
-      key: 'whatsapp',
-      label: whatsAppUrl ? t('delinquent.actions.sendWhatsApp') : t('delinquent.whatsapp.noPhone'),
-      icon: <WhatsApp />,
-      color: 'success',
-      disabled: !whatsAppUrl,
-      onClick: () => {
-        if (whatsAppUrl) window.open(whatsAppUrl, '_blank', 'noopener,noreferrer')
+
+    return [
+      {
+        key: 'whatsapp',
+        label: whatsAppUrl ? t('delinquent.actions.sendWhatsApp') : t('delinquent.reminder.noPhone'),
+        icon: <WhatsApp />,
+        color: 'success',
+        disabled: !whatsAppUrl,
+        onClick: () => {
+          if (whatsAppUrl) window.open(whatsAppUrl, '_blank', 'noopener,noreferrer')
+        },
       },
-    }
+      {
+        key: 'email',
+        label: mailtoUrl ? t('delinquent.actions.sendEmail') : t('delinquent.reminder.noEmail'),
+        icon: <EmailIcon />,
+        color: 'primary',
+        disabled: !mailtoUrl,
+        onClick: () => {
+          if (mailtoUrl) window.open(mailtoUrl, '_self')
+        },
+      },
+    ]
   }
 
   const buildActions = (debtor: Debtor): RowAction[] => [
     ...buildMenuActions(debtor),
-    buildWhatsAppAction(debtor),
+    ...buildReminderActions(debtor),
   ]
 
   const columns: GridColDef<Debtor>[] = [
@@ -264,7 +287,7 @@ export function DelinquentTable({
       headerName: t('delinquent.table.actions'),
       // No room for the title next to a single menu button
       renderHeader: compactActions ? () => null : undefined,
-      width: compactActions ? 56 : 140,
+      width: compactActions ? 56 : 172,
       align: 'center',
       headerAlign: 'center',
       sortable: false,
@@ -334,8 +357,8 @@ export function DelinquentTable({
               getKey={getDebtorId}
               renderContent={renderDebtorCard}
               getActions={buildMenuActions}
-              // One tap on a phone: the reminder must not hide in the menu
-              getDirectActions={(debtor) => [buildWhatsAppAction(debtor)]}
+              // One tap on a phone: the reminders must not hide in the menu
+              getDirectActions={buildReminderActions}
               actionsLabel={t('delinquent.table.actions')}
               onItemClick={onViewDetails}
               loading={loading}

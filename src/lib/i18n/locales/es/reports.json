@@ -89,12 +89,15 @@
       "viewDebtDetails": "Ver Detalles de Deuda",
       "viewMemberDetails": "Ver Detalles del Socio",
       "sendWhatsApp": "Recordar por WhatsApp",
+      "sendEmail": "Recordar por email",
       "close": "Cerrar"
     },
 
-    "whatsapp": {
+    "reminder": {
       "message": "Hola {{name}}, te escribimos de Mutua ASAM para recordarte que tienes cuotas pendientes de pago por un total de {{amount}}. Gracias.",
-      "noPhone": "Sin teléfono válido para WhatsApp"
+      "emailSubject": "Cuotas pendientes - Mutua ASAM",
+      "noPhone": "Sin teléfono válido para WhatsApp",
+      "noEmail": "Sin email"
     },
 
     "details": {

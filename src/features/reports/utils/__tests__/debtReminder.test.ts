@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildWhatsAppUrl, getDebtorContactMember, toWhatsAppNumber } from '../whatsappReminder'
+import {
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  getDebtorContactMember,
+  toWhatsAppNumber,
+} from '../debtReminder'
 import type { Debtor, DebtorMemberInfo } from '../../types'
 
 const member: DebtorMemberInfo = { id: '7', memberNumber: 'B00007', firstName: 'Awa', lastName: 'Diop' }
@@ -42,6 +47,21 @@ describe('buildWhatsAppUrl', () => {
 
   it('gives no link without a usable phone', () => {
     expect(buildWhatsAppUrl(null, 'Hola')).toBeNull()
+  })
+})
+
+describe('buildMailtoUrl', () => {
+  it('opens a new message with the address, subject and body encoded', () => {
+    expect(buildMailtoUrl(' awa@example.org ', 'Cuotas pendientes', 'Hola Awa, debes 30,00 €')).toBe(
+      'mailto:awa@example.org?subject=Cuotas%20pendientes&body=Hola%20Awa%2C%20debes%2030%2C00%20%E2%82%AC'
+    )
+  })
+
+  it('gives no link without a usable address', () => {
+    expect(buildMailtoUrl(null, 'Subject', 'Body')).toBeNull()
+    expect(buildMailtoUrl('', 'Subject', 'Body')).toBeNull()
+    expect(buildMailtoUrl('not an email', 'Subject', 'Body')).toBeNull()
+    expect(buildMailtoUrl('awa@example.org?bcc=x@example.org', 'Subject', 'Body')).toBeNull()
   })
 })
 

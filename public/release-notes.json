@@ -1,5 +1,16 @@
 [
   {
+    "id": 10,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Recordatorio por WhatsApp a morosos: en Informes, cada socio con deuda tiene un botón de WhatsApp que abre el chat con un mensaje ya escrito (nombre e importe pendiente). Solo tienes que revisarlo y pulsar enviar.",
+        "fr": "Rappel par WhatsApp aux membres en retard : dans Rapports, chaque membre avec une dette a un bouton WhatsApp qui ouvre la discussion avec un message déjà écrit (nom et montant dû). Il suffit de le relire et d'appuyer sur envoyer.",
+        "wo": "Fàttali ci WhatsApp ngir ñi am bor: ci Rapport yi, membre bu am bor am na butoŋu WhatsApp buy ubbi waxtaan wi ak bataaxal bu ñu bind ba noppi (tur ak dayoo bi des). Xool ko rekk te bës yónnee."
+      }
+    ]
+  },
+  {
     "id": 9,
     "date": "2026-12-20",
     "items": [

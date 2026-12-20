@@ -88,7 +88,13 @@
       "exportCSV": "Exportar CSV",
       "viewDebtDetails": "Ver Detalles de Deuda",
       "viewMemberDetails": "Ver Detalles del Socio",
+      "sendWhatsApp": "Recordar por WhatsApp",
       "close": "Cerrar"
+    },
+
+    "whatsapp": {
+      "message": "Hola {{name}}, te escribimos de Mutua ASAM para recordarte que tienes cuotas pendientes de pago por un total de {{amount}}. Gracias.",
+      "noPhone": "Sin teléfono válido para WhatsApp"
     },
 
     "details": {

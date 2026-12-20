@@ -11,7 +11,7 @@ import {
 import { esES } from '@mui/x-data-grid/locales'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { Visibility, Person, Phone as PhoneIcon } from '@mui/icons-material'
+import { Visibility, Person, Phone as PhoneIcon, WhatsApp } from '@mui/icons-material'
 import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
@@ -22,6 +22,7 @@ import type { Debtor } from '../types'
 import { DebtorTypeChip } from './DebtorTypeChip'
 import { formatCurrency } from '../utils/delinquentFormatters'
 import { getDebtorId } from '../utils/debtorId'
+import { buildWhatsAppUrl, getDebtorContactMember } from '../utils/whatsappReminder'
 
 // Debtor, debt and actions always stay visible
 const HIDE_BELOW: HideBelowRules = {
@@ -174,6 +175,25 @@ export function DelinquentTable({
       })
     }
 
+    const contactMember = getDebtorContactMember(debtor)
+    const whatsAppUrl = buildWhatsAppUrl(
+      contactMember?.phone,
+      t('delinquent.whatsapp.message', {
+        name: contactMember?.firstName ?? '',
+        amount: formatCurrency(debtor.totalDebt),
+      })
+    )
+    actions.push({
+      key: 'whatsapp',
+      label: whatsAppUrl ? t('delinquent.actions.sendWhatsApp') : t('delinquent.whatsapp.noPhone'),
+      icon: <WhatsApp />,
+      color: 'success',
+      disabled: !whatsAppUrl,
+      onClick: () => {
+        if (whatsAppUrl) window.open(whatsAppUrl, '_blank', 'noopener,noreferrer')
+      },
+    })
+
     return actions
   }
 
@@ -237,7 +257,7 @@ export function DelinquentTable({
       headerName: t('delinquent.table.actions'),
       // No room for the title next to a single menu button
       renderHeader: compactActions ? () => null : undefined,
-      width: compactActions ? 56 : 120,
+      width: compactActions ? 56 : 140,
       align: 'center',
       headerAlign: 'center',
       sortable: false,

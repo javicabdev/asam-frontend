@@ -88,7 +88,13 @@
       "exportCSV": "Jëfeeleel CSV",
       "viewDebtDetails": "Gis li ci ànd ci xaalis",
       "viewMemberDetails": "Gis li ci ànd ci mbokk",
+      "sendWhatsApp": "Fàttali ci WhatsApp",
       "close": "Tëj"
+    },
+
+    "whatsapp": {
+      "message": "Salaam aleekum {{name}}, Mutua ASAM moo lay bind ngir fàttali la ne am nga ay cotisation yu ñu fayagul, lépp {{amount}}. Jërëjëf.",
+      "noPhone": "Amul telefon bu baax ngir WhatsApp"
     },
 
     "details": {

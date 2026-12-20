@@ -1,5 +1,16 @@
 [
   {
+    "id": 4,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "En el móvil, la lista de socios se muestra ahora como tarjetas: nombre, número, estado y teléfono de un vistazo. Toca el teléfono para llamar y el botón redondo azul para crear un socio.",
+        "fr": "Sur mobile, la liste des membres s'affiche maintenant sous forme de cartes : nom, numéro, statut et téléphone en un coup d'œil. Touchez le téléphone pour appeler et le bouton rond bleu pour créer un membre.",
+        "wo": "Ci telefon bi, limu membre yi léegi dafay feeñ ni kart: tur, nimero, nekkin ak telefon ci benn xool. Laal telefon bi ngir woote, te laal butoŋ bu mërgalu bu baxa bi ngir sos membre bu bees."
+      }
+    ]
+  },
+  {
     "id": 3,
     "date": "2026-12-20",
     "items": [

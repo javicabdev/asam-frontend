@@ -48,6 +48,7 @@ import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
 import type { RowAction } from '@/components/common/RowActions'
+import { MembersMobileList } from './MembersMobileList'
 
 // Secondary columns give way to number, name and actions on narrow screens
 const HIDE_BELOW: HideBelowRules = {
@@ -254,6 +255,7 @@ export function MembersTable({
   const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
     useResponsiveGrid(HIDE_BELOW)
   const compactActions = isBelow('lg')
+  const isPhone = isBelow('sm')
   const [rowSelectionModel, setRowSelectionModel] = useState<GridRowSelectionModel>({
     type: 'include',
     ids: new Set(),
@@ -599,6 +601,47 @@ export function MembersTable({
     setSnackbar({ ...snackbar, open: false })
   }
 
+  const exportSnackbar = (
+    <Snackbar
+      open={snackbar.open}
+      autoHideDuration={6000}
+      onClose={handleCloseSnackbar}
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+    >
+      <Alert onClose={handleCloseSnackbar} severity={snackbar.severity} sx={{ width: '100%' }}>
+        {snackbar.message}
+      </Alert>
+    </Snackbar>
+  )
+
+  // A grid cannot show enough on a phone: one card per member instead
+  if (isPhone) {
+    return (
+      <Box sx={{ width: '100%', height: '100%' }}>
+        <MembersMobileList
+          members={members}
+          totalCount={totalCount}
+          loading={loading}
+          page={page}
+          pageSize={pageSize}
+          initialSearchTerm={filters?.search_term || ''}
+          isAdmin={isAdmin}
+          isOnline={isOnline}
+          isExporting={isExporting}
+          onPageChange={onPageChange}
+          onSearchChange={handleSearchChange}
+          onRowClick={onRowClick}
+          onEditClick={onEditClick}
+          onDeactivateClick={onDeactivateClick}
+          onExportAll={handleExportAll}
+          onExportFiltered={filters ? handleExportFiltered : undefined}
+          onAddMember={onAddMember}
+        />
+        {exportSnackbar}
+      </Box>
+    )
+  }
+
   return (
     <Box sx={{ width: '100%', height: '100%' }}>
       <DataGrid
@@ -736,17 +779,7 @@ export function MembersTable({
         showToolbar
       />
 
-      {/* Snackbar for export feedback */}
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert onClose={handleCloseSnackbar} severity={snackbar.severity} sx={{ width: '100%' }}>
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
+      {exportSnackbar}
     </Box>
   )
 }

@@ -63,7 +63,7 @@ export default function CashFlowPage() {
       {/* Header */}
       <Box
         sx={{
-          mb: { xs: 1.5, md: 3 },
+          mb: { xs: 1.5, md: 2 },
           display: 'flex',
           flexWrap: 'wrap',
           gap: 1,
@@ -108,12 +108,23 @@ export default function CashFlowPage() {
       <BalanceCard balance={balance} loading={balanceLoading} />
 
       {/* Filtros */}
-      <Paper sx={{ mt: 2, p: 1.5 }}>
+      <Paper sx={{ mt: { xs: 1, md: 2 }, p: { xs: 0.5, md: 1.5 } }}>
         <CashFlowFilters filters={filters} onChange={handleFiltersChange} />
       </Paper>
 
       {/* Tabla de Transacciones */}
-      <Paper sx={{ mt: { xs: 1.5, md: 3 }, p: { xs: 1, sm: 2 }, mb: { xs: 1, sm: 3 }, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <Paper
+        sx={{
+          mt: { xs: 1, md: 2 },
+          p: { xs: 1, sm: 2 },
+          mb: { xs: 1, sm: 2 },
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1,
+          // Never shrink below the list: on short screens the page scrolls instead
+          minHeight: 480,
+        }}
+      >
         <Typography variant="h6" gutterBottom>
           📊 {t('table.title')} ({totalCount})
         </Typography>

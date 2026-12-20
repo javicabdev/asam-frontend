@@ -240,6 +240,8 @@ export function PaymentsTable({
     {
       field: 'actions',
       headerName: t('table.actions'),
+      // No room for the title next to a single menu button
+      renderHeader: compactActions ? () => null : undefined,
       width: compactActions ? 56 : isAdmin ? 240 : 150,
       sortable: false,
       align: 'center',

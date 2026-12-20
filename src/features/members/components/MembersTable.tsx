@@ -465,6 +465,8 @@ export function MembersTable({
       {
         field: 'actions',
         headerName: t('list.columns.actions'),
+        // No room for the title next to a single menu button
+        renderHeader: compactActions ? () => null : undefined,
         width: compactActions ? 56 : isAdmin ? 150 : 80,
         sortable: false,
         filterable: false,

@@ -22,7 +22,12 @@ import { useAuth } from '@/hooks/useAuth'
 import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { CashFlowTransaction, OperationType } from '../types'
-import { formatTransactionDate, formatAmount, formatCurrency } from '../utils/formatters'
+import {
+  formatTransactionDate,
+  formatTransactionDateShort,
+  formatAmount,
+  formatCurrency,
+} from '../utils/formatters'
 import { getOperationTypeConfig } from '../utils/operationTypes'
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog'
 import { TransactionDetailsDialog } from './TransactionDetailsDialog'
@@ -30,7 +35,7 @@ import { TransactionDetailsDialog } from './TransactionDetailsDialog'
 // Date, detail, amount and actions always stay visible
 const HIDE_BELOW: HideBelowRules = {
   operationType: 'md',
-  member: 'lg',
+  member: 'xl',
   runningBalance: 'lg',
 }
 
@@ -71,11 +76,14 @@ export const CashFlowTable = ({
   function CustomToolbar() {
     return (
       <GridToolbarContainer sx={{ justifyContent: 'space-between' }}>
-        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-          <GridToolbarColumnsButton />
-          <GridToolbarFilterButton />
-          <GridToolbarDensitySelector />
-        </Box>
+        {/* A phone only has room for the search field */}
+        {!isPhone && (
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <GridToolbarColumnsButton />
+            <GridToolbarFilterButton />
+            <GridToolbarDensitySelector />
+          </Box>
+        )}
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
           <GridToolbarQuickFilter debounceMs={500} />
         </Box>
@@ -178,9 +186,10 @@ export const CashFlowTable = ({
     {
       field: 'date',
       headerName: t('table.columns.date'),
-      width: 140,
+      width: isPhone ? 84 : 150,
       sortable: false,
-      valueGetter: (_value, row: CashFlowTransaction) => formatTransactionDate(row.date),
+      valueGetter: (_value, row: CashFlowTransaction) =>
+        isPhone ? formatTransactionDateShort(row.date) : formatTransactionDate(row.date),
     },
     {
       field: 'operationType',
@@ -278,7 +287,9 @@ export const CashFlowTable = ({
       field: 'actions',
       type: 'actions',
       headerName: t('table.columns.actions'),
-      width: compactActions ? 56 : 120,
+      // No room for the title next to a single menu button
+      renderHeader: compactActions ? () => null : undefined,
+      width: isPhone ? 48 : compactActions ? 56 : 120,
       getActions: (params: GridRowParams<CashFlowTransaction>) => {
         const transaction = params.row
         const isPayment = !!transaction.payment
@@ -345,6 +356,7 @@ export const CashFlowTable = ({
         columnVisibilityModel={columnVisibilityModel}
         onColumnVisibilityModelChange={onColumnVisibilityModelChange}
         initialState={{ density: singleLineDensity }}
+        disableColumnMenu={isPhone}
         slots={{
           toolbar: CustomToolbar,
         }}

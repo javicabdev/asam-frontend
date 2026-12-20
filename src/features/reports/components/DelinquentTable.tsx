@@ -209,6 +209,8 @@ export function DelinquentTable({
     {
       field: 'actions',
       headerName: t('delinquent.table.actions'),
+      // No room for the title next to a single menu button
+      renderHeader: compactActions ? () => null : undefined,
       width: compactActions ? 56 : 120,
       align: 'center',
       headerAlign: 'center',

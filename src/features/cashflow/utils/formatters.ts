@@ -34,6 +34,15 @@ export const formatTransactionDate = (date: string): string => {
   })
 }
 
+// Short date for narrow screens: no time, two-digit year
+export const formatTransactionDateShort = (date: string): string => {
+  return new Date(date).toLocaleDateString('es-ES', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+  })
+}
+
 // Formatear fecha para input
 export const formatDateForInput = (date: Date): string => {
   return date.toISOString().split('T')[0]

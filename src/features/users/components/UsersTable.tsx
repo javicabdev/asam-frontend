@@ -394,6 +394,8 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
       {
         field: 'actions',
         headerName: t('table.columns.actions'),
+        // No room for the title next to a single menu button
+        renderHeader: compactActions ? () => null : undefined,
         width: compactActions ? 56 : 160,
         sortable: false,
         filterable: false,

@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router'
 import { useAuthStore } from '@/stores/authStore'
 import { apolloClient } from '@/lib/apollo-client'
 import { tokenManager } from '@/lib/apollo/tokenManager'
+import { clearOfflineData } from '@/lib/offline'
 import {
   ChangePasswordDocument,
   GetCurrentUserDocument,
@@ -176,6 +177,9 @@ export const useAuth = () => {
 
       // Clear Apollo cache
       await apolloClient.clearStore()
+
+      // Logging out by hand also wipes the data saved for offline reading
+      await clearOfflineData()
 
       // Navigate to login
       void navigate('/login')

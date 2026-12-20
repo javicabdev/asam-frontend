@@ -136,15 +136,15 @@
     },
     "offline": {
       "title": "Amul jokkoo",
-      "message": "Danga jokkoo te amul internet. Yeen yépp du nekk.",
+      "message": "Amul internet. Jokkoowaatal ngir gis xibaar yi.",
+      "messageSaved": "Xibaar yi ñu denc ci masin bii ñooy feeñ: xët yi nga ubbi woon bi internet amee.",
       "showFeatures": "Xool lu mën a jëfandikoo",
       "hideFeatures": "Nëbb jëf yi",
       "availableFeatures": "Lu mën a jëfandikoo bu amul internet",
-      "writeDisabled": "Jëf yu sos, soppi ak far dañu tëj.",
+      "writeDisabled": "Bu internet amul, mënoo sos, soppi walla far. Xibaar yi ñu denc dañu leen di far bu nga génnee.",
       "features": {
-        "viewMembers": "Xool listu members yi",
-        "viewPayments": "Xool listu payments yi",
-        "viewDetails": "Xool details yu members yi ñu gis leegi"
+        "viewMembers": "Xool lim yi nga ubbi woon (membre yi, fey yi, kees gi, rapport yi)",
+        "viewPayments": "Xool fichu membre yi ak seeni fey yi nga ubbi woon"
       }
     },
     "online": {

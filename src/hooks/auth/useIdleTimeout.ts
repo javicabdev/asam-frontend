@@ -28,6 +28,9 @@ export const useIdleTimeout = (
   const warningSnackbarRef = useRef<string | number | null>(null)
   const [showWarning, setShowWarning] = useState(false)
 
+  // Lets the idle timer restart itself without the callback referencing itself
+  const startIdleTimersRef = useRef<(() => void) | undefined>(undefined)
+
   // (Re)start the warning and logout timers
   const startIdleTimers = useCallback(() => {
     // Clear existing timers
@@ -42,6 +45,10 @@ export const useIdleTimeout = (
     const timeUntilWarning = idleTimeoutMs - warningTimeMs
     if (timeUntilWarning > 0) {
       warningTimerRef.current = setTimeout(() => {
+        // Without connection there is no way to log in again, so the session is
+        // kept open for offline reading (see the idle timer below)
+        if (!navigator.onLine) return
+
         console.log('[IdleTimeout] Showing inactivity warning')
         setShowWarning(true)
 
@@ -60,6 +67,13 @@ export const useIdleTimeout = (
 
     // Set idle timer (fires to logout)
     idleTimerRef.current = setTimeout(() => {
+      // Logging out offline would lock the user out of the data saved on the
+      // device until the connection is back. Wait for the next idle period instead.
+      if (!navigator.onLine) {
+        startIdleTimersRef.current?.()
+        return
+      }
+
       console.log('[IdleTimeout] User inactive, logging out...')
 
       // Clear warning snackbar
@@ -79,6 +93,10 @@ export const useIdleTimeout = (
       logout()
     }, idleTimeoutMs)
   }, [idleTimeoutMs, warningTimeMs, enqueueSnackbar, closeSnackbar, logout])
+
+  useEffect(() => {
+    startIdleTimersRef.current = startIdleTimers
+  }, [startIdleTimers])
 
   // Reset the idle timer after user activity, dismissing the warning if it is showing.
   // Reads the snackbar ref (not the showWarning state) so the debounced handler never sees a stale value.

@@ -1,5 +1,16 @@
 [
   {
+    "id": 9,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Modo sin conexión para administradores: si te quedas sin cobertura, puedes seguir consultando las pantallas que ya habías abierto (listas de socios, fichas, pagos, caja). No se puede crear ni modificar nada sin conexión, y los datos guardados se borran al cerrar sesión.",
+        "fr": "Mode hors connexion pour les administrateurs : sans réseau, vous pouvez continuer à consulter les écrans déjà ouverts (listes de membres, fiches, paiements, caisse). Il n'est pas possible de créer ni de modifier sans connexion, et les données enregistrées sont effacées à la déconnexion.",
+        "wo": "Mode bu amul internet ngir administrateur yi: bu réseau amul, mën nga wéy di xool xët yi nga ubbi woon (limu membre yi, fich yi, fey yi, kees gi). Mënoo sos walla soppi dara bu internet amul, te xibaar yi ñu denc dañu leen di far bu nga génnee."
+      }
+    ]
+  },
+  {
     "id": 8,
     "date": "2026-12-20",
     "items": [

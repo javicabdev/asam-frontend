@@ -1,5 +1,3 @@
-import { jsPDF } from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import type { TFunction } from 'i18next'
 import type { Debtor, DelinquentReportResponse } from '../types'
 import { formatCurrency, formatDate } from './delinquentFormatters'
@@ -45,12 +43,17 @@ function getDebtorContact(debtor: Debtor): string {
 }
 
 /**
- * Exporta el informe a PDF
+ * Exporta el informe a PDF.
+ * jsPDF se descarga al exportar por primera vez, no al abrir la página.
  */
-export function exportToPDF(
+export async function exportToPDF(
   data: DelinquentReportResponse,
   t: TFunction<'reports'>
-) {
+): Promise<void> {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable'),
+  ])
   const doc = new jsPDF()
 
   // Título

@@ -60,7 +60,7 @@ export default function ReportsPage() {
 
           <DelinquentExportButtons
             data={data}
-            onExportPDF={exportPDF}
+            onExportPDF={(data) => void exportPDF(data)}
             onExportCSV={exportCSV}
             isExporting={isExporting}
           />

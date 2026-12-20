@@ -1,7 +1,5 @@
 import { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { pdf } from '@react-pdf/renderer'
-import { ReceiptDocument } from '../components/PDFReceipt'
 import { paymentToReceiptData } from '../utils/receiptUtils'
 import type { PaymentListItem, ReceiptData } from '../types'
 
@@ -108,10 +106,9 @@ export function useReceiptGenerator(): UseReceiptGeneratorReturn {
         // Get current language for PDF metadata
         const language = i18n.language === 'wo' ? 'fr-SN' : i18n.language === 'fr' ? 'fr-FR' : 'es-ES'
 
-        // Generate PDF blob
-        const blob = await pdf(
-          <ReceiptDocument receipt={receiptData} translations={translations} language={language} />
-        ).toBlob()
+        // Generate PDF blob; the PDF library is downloaded on first use
+        const { renderReceiptPdf } = await import('../utils/renderReceiptPdf')
+        const blob = await renderReceiptPdf(receiptData, translations, language)
 
         // Create URL for the blob
         const url = URL.createObjectURL(blob)

@@ -12,10 +12,10 @@ export function useExportDelinquent() {
   const { enqueueSnackbar } = useSnackbar()
   const [isExporting, setIsExporting] = useState(false)
 
-  const handleExportPDF = (data: DelinquentReportResponse) => {
+  const handleExportPDF = async (data: DelinquentReportResponse) => {
     try {
       setIsExporting(true)
-      exportToPDF(data, t)
+      await exportToPDF(data, t)
       enqueueSnackbar(t('delinquent.export.success'), { variant: 'success' })
     } catch (error) {
       console.error('Error exporting to PDF:', error)

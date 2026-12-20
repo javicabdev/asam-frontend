@@ -17,6 +17,8 @@ export interface UseExportMembersOptions {
 export interface ExportMembersParams {
   filters?: MemberFilter
   selectedIds?: string[]
+  /** Overrides the hook's default format for this export. */
+  format?: 'csv' | 'excel'
 }
 
 /**
@@ -37,7 +39,7 @@ export const useExportMembers = (options: UseExportMembersOptions = {}) => {
    * Export selected members or all filtered members
    */
   const exportMembers = useCallback(
-    async ({ filters, selectedIds }: ExportMembersParams = {}) => {
+    async ({ filters, selectedIds, format }: ExportMembersParams = {}) => {
       setIsExporting(true)
       setExportProgress(0)
 
@@ -117,7 +119,7 @@ export const useExportMembers = (options: UseExportMembersOptions = {}) => {
           throw new Error('No hay socios para exportar')
         }
 
-        if (options.format === 'excel') {
+        if ((format ?? options.format) === 'excel') {
           exportMembersToExcel(membersToExport, options.csvOptions)
         } else {
           exportMembersToCSV(membersToExport, options.csvOptions)

@@ -1,5 +1,16 @@
 [
   {
+    "id": 12,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "Exportar socios a Excel: en Socios, el menú de exportar tiene ahora la opción «Exportar a Excel». El archivo se abre en Excel con cada dato en su columna, incluye los teléfonos y conserva los ceros del código postal.",
+        "fr": "Exporter les membres vers Excel : dans Membres, le menu d'export propose maintenant « Exporter vers Excel ». Le fichier s'ouvre dans Excel avec chaque donnée dans sa colonne, inclut les téléphones et conserve les zéros du code postal.",
+        "wo": "Génne membre yi ci Excel: ci Membre yi, menu génne bi am na léegi «Génne ci Excel». Fichier bi dafay ubbiku ci Excel, xibaar bu nekk ci kolonam, telefon yi ci biir, te zero yu code postal bi duñu réer."
+      }
+    ]
+  },
+  {
     "id": 11,
     "date": "2026-12-20",
     "items": [

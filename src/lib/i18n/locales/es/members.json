@@ -159,7 +159,7 @@
     "exportFiltered": "Exportar socios filtrados",
     "exportSelected": "Exportar {{count}} seleccionado",
     "exportSelected_plural": "Exportar {{count}} seleccionados",
-    "exportExcel": "Exportar a Excel (próximamente)",
+    "exportExcel": "Exportar a Excel",
     "selectionCount": "{{count}} seleccionado",
     "selectionCount_plural": "{{count}} seleccionados",
     "dni": "DNI",

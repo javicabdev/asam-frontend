@@ -155,7 +155,7 @@ export function DelinquentTable({
     [t]
   )
 
-  const buildActions = (debtor: Debtor): RowAction[] => {
+  const buildMenuActions = (debtor: Debtor): RowAction[] => {
     const memberId = getMemberId(debtor)
     const actions: RowAction[] = [
       {
@@ -175,6 +175,10 @@ export function DelinquentTable({
       })
     }
 
+    return actions
+  }
+
+  const buildWhatsAppAction = (debtor: Debtor): RowAction => {
     const contactMember = getDebtorContactMember(debtor)
     const whatsAppUrl = buildWhatsAppUrl(
       contactMember?.phone,
@@ -183,7 +187,7 @@ export function DelinquentTable({
         amount: formatCurrency(debtor.totalDebt),
       })
     )
-    actions.push({
+    return {
       key: 'whatsapp',
       label: whatsAppUrl ? t('delinquent.actions.sendWhatsApp') : t('delinquent.whatsapp.noPhone'),
       icon: <WhatsApp />,
@@ -192,10 +196,13 @@ export function DelinquentTable({
       onClick: () => {
         if (whatsAppUrl) window.open(whatsAppUrl, '_blank', 'noopener,noreferrer')
       },
-    })
-
-    return actions
+    }
   }
+
+  const buildActions = (debtor: Debtor): RowAction[] => [
+    ...buildMenuActions(debtor),
+    buildWhatsAppAction(debtor),
+  ]
 
   const columns: GridColDef<Debtor>[] = [
     {
@@ -326,7 +333,9 @@ export function DelinquentTable({
               items={mobileDebtors}
               getKey={getDebtorId}
               renderContent={renderDebtorCard}
-              getActions={buildActions}
+              getActions={buildMenuActions}
+              // One tap on a phone: the reminder must not hide in the menu
+              getDirectActions={(debtor) => [buildWhatsAppAction(debtor)]}
               actionsLabel={t('delinquent.table.actions')}
               onItemClick={onViewDetails}
               loading={loading}

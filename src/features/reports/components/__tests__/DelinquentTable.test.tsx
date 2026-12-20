@@ -12,12 +12,13 @@ vi.mock('react-i18next', () => ({
   }),
 }))
 
-// Wide screen: actions are inline icon buttons
+let phoneScreen = false
+
 vi.mock('@/hooks/useResponsiveGrid', () => ({
   useResponsiveGrid: () => ({
     columnVisibilityModel: {},
     onColumnVisibilityModelChange: vi.fn(),
-    isBelow: () => false,
+    isBelow: () => phoneScreen,
     singleLineDensity: 'standard',
   }),
 }))
@@ -36,6 +37,7 @@ describe('DelinquentTable WhatsApp reminder', () => {
   let open: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
+    phoneScreen = false
     open = vi.fn()
     vi.stubGlobal('open', open)
   })
@@ -60,6 +62,20 @@ describe('DelinquentTable WhatsApp reminder', () => {
     expect(target).toBe('_blank')
     expect(features).toBe('noopener,noreferrer')
     expect(onViewDetails).not.toHaveBeenCalled()
+  })
+
+  it('shows the reminder on the phone card itself, outside the actions menu', async () => {
+    phoneScreen = true
+    const onViewDetails = vi.fn()
+    render(<DelinquentTable debtors={[debtor('600 111 222')]} loading={false} onViewDetails={onViewDetails} />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'delinquent.actions.sendWhatsApp' }))
+
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(onViewDetails).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'delinquent.table.actions' }))
+    expect(screen.getAllByRole('menuitem')).toHaveLength(2)
   })
 
   it('disables the reminder and says why when the debtor has no usable phone', async () => {

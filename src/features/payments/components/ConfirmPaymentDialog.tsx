@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React, { useState, useEffect } from 'react'
 import {
   Dialog,
@@ -40,6 +41,7 @@ export const ConfirmPaymentDialog: React.FC<ConfirmPaymentDialogProps> = ({
   onSuccess,
 }) => {
   const { t } = useTranslation('payments')
+  const getErrorMessage = useErrorMessage()
   const { enqueueSnackbar } = useSnackbar()
   const { confirmPayment, loading, error } = useConfirmPayment()
 
@@ -100,7 +102,7 @@ export const ConfirmPaymentDialog: React.FC<ConfirmPaymentDialogProps> = ({
     } catch (err) {
       console.error('Error confirming payment:', err)
       enqueueSnackbar(
-        err instanceof Error ? err.message : t('confirmDialog.errorMessage'),
+        getErrorMessage(err, t('confirmDialog.errorMessage')),
         { variant: 'error' }
       )
     }
@@ -122,7 +124,7 @@ export const ConfirmPaymentDialog: React.FC<ConfirmPaymentDialogProps> = ({
       <DialogContent dividers>
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            {error.message}
+            {getErrorMessage(error)}
           </Alert>
         )}
 

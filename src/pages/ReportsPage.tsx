@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useState } from 'react'
 import { Container, Box, Typography, Alert, CircularProgress } from '@mui/material'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +17,7 @@ import type { Debtor } from '@/features/reports/types'
  */
 export default function ReportsPage() {
   const { t } = useTranslation('reports')
+  const getErrorMessage = useErrorMessage()
   const [selectedDebtor, setSelectedDebtor] = useState<Debtor | null>(null)
 
   // Hook principal del informe
@@ -67,7 +69,7 @@ export default function ReportsPage() {
         {/* Error state */}
         {error && (
           <Alert severity="error" sx={{ mb: 3 }}>
-            {t('delinquent.errors.loadFailed')}: {error.message}
+            {t('delinquent.errors.loadFailed')}: {getErrorMessage(error)}
           </Alert>
         )}
 

@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useState } from 'react'
 import { Box, Alert, Snackbar, Paper } from '@mui/material'
 import { useNavigate } from 'react-router'
@@ -14,6 +15,7 @@ import type { PaymentListItem } from '@/features/payments/types'
 
 export default function PaymentsPage() {
   const { t } = useTranslation('payments')
+  const getErrorMessage = useErrorMessage()
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const isAdmin = user?.role === 'admin'
@@ -69,7 +71,7 @@ export default function PaymentsPage() {
       {/* Error Alert */}
       {error && (
         <Alert severity="error" sx={{ mb: 3 }}>
-          {t('error.load')}: {error.message}
+          {t('error.load')}: {getErrorMessage(error)}
         </Alert>
       )}
 

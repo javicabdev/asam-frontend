@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React from 'react'
 import { useNavigate } from 'react-router'
 import { CombinedGraphQLErrors } from '@apollo/client'
@@ -82,6 +83,7 @@ interface MemberFormSubmitData {
 
 export const NewMemberPage: React.FC = () => {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const navigate = useNavigate()
   const [error, setError] = React.useState<string | null>(null)
   const [loading, setLoading] = React.useState(false)
@@ -442,13 +444,13 @@ export const NewMemberPage: React.FC = () => {
             graphQLErrorMessage.toLowerCase().includes('already exists')) {
           errorMessage = t('newMemberPage.errors.duplicateNumber', { numeroSocio: data.numero_socio })
         } else if (graphQLErrorMessage) {
-          errorMessage = graphQLErrorMessage
+          errorMessage = getErrorMessage(err, errorMessage)
         } else if (isNetworkError(err)) {
           errorMessage = t('newMemberPage.errors.networkError')
         } else if (apolloError.message.toLowerCase().includes('internal server error')) {
           errorMessage = t('newMemberPage.errors.internalServerError')
-        } else if (apolloError.message) {
-          errorMessage = apolloError.message
+        } else {
+          errorMessage = getErrorMessage(err, errorMessage)
         }
       } else if (err instanceof Error) {
         errorMessage = err.message

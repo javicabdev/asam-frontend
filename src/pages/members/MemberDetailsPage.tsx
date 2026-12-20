@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import {
   Box,
   Typography,
@@ -36,6 +37,7 @@ import { useAuthStore } from '@/stores/authStore'
 
 export function MemberDetailsPage() {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const isAdmin = user?.role === 'admin'
@@ -51,7 +53,7 @@ export function MemberDetailsPage() {
         <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate('/members')} sx={{ mb: 2 }}>
           {t('details.backToList')}
         </Button>
-        <Alert severity="error">{t('details.errorLoading')} {error.message}</Alert>
+        <Alert severity="error">{t('details.errorLoading')} {getErrorMessage(error)}</Alert>
       </Box>
     )
   }

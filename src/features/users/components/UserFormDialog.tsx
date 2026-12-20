@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React, { useEffect, useMemo, useState } from 'react'
 import {
   Dialog,
@@ -57,6 +58,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
   onSuccess,
 }) => {
   const { t } = useTranslation('users')
+  const getErrorMessage = useErrorMessage()
   const isEditMode = !!user
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
@@ -184,28 +186,6 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
   const loading = createLoading || updateLoading
   const error = createError || updateError
 
-  // Translate error messages with role names and password requirements
-  const getTranslatedErrorMessage = (errorMessage?: string) => {
-    if (!errorMessage) return ''
-
-    let translatedMessage = errorMessage
-
-    // Replace role enum values with translated names
-    translatedMessage = translatedMessage
-      .replace(/\bUSER\b/g, t('table.roles.user', 'Usuario'))
-      .replace(/\bADMIN\b/g, t('table.roles.admin', 'Administrador'))
-
-    // Replace password complexity error with detailed requirements
-    if (/password does not meet complexity requirements/i.test(translatedMessage)) {
-      translatedMessage = t(
-        'form.errors.passwordComplexity',
-        'La contraseña debe tener: mínimo 8 caracteres, al menos una mayúscula, una minúscula y un número'
-      )
-    }
-
-    return translatedMessage
-  }
-
   const handleClose = () => {
     reset()
     onClose()
@@ -274,7 +254,7 @@ export const UserFormDialog: React.FC<UserFormDialogProps> = ({
       <DialogContent dividers>
         {error && (
           <Alert severity="error" sx={{ mb: 2 }}>
-            {getTranslatedErrorMessage(error.message)}
+            {getErrorMessage(error)}
           </Alert>
         )}
 

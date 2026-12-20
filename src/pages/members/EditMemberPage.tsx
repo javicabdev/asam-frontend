@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React from 'react'
 import { useParams, useNavigate } from 'react-router'
 import { CombinedGraphQLErrors } from '@apollo/client'
@@ -51,6 +52,7 @@ interface MemberFormSubmitData {
 
 export const EditMemberPage: React.FC = () => {
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const [error, setError] = React.useState<string | null>(null)
@@ -198,7 +200,7 @@ export const EditMemberPage: React.FC = () => {
 
     } catch (err) {
       console.error('Error updating member:', err)
-      const errorMessage = err instanceof Error ? err.message : t('editMemberPage.errors.updateError')
+      const errorMessage = getErrorMessage(err, t('editMemberPage.errors.updateError'))
       setError(errorMessage)
     } finally {
       setLoading(false)

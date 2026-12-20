@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useMutation } from '@apollo/client/react'
 import { useState, useCallback } from 'react'
 import {
@@ -20,6 +21,7 @@ import type {
  * @returns {object} State and actions for fee generation
  */
 export const useFeeGeneration = () => {
+  const getErrorMessage = useErrorMessage()
   const [state, setState] = useState<FeeGenerationState>({
     step: 'form',
     formData: null,
@@ -44,7 +46,7 @@ export const useFeeGeneration = () => {
       setState((prev) => ({
         ...prev,
         step: 'error',
-        error: error.message,
+        error: getErrorMessage(error),
       }))
     },
   })
@@ -77,11 +79,11 @@ export const useFeeGeneration = () => {
         setState((prev) => ({
           ...prev,
           step: 'error',
-          error: error instanceof Error ? error.message : 'Error desconocido',
+          error: getErrorMessage(error),
         }))
       }
     },
-    []
+    [getErrorMessage]
   )
 
   /**

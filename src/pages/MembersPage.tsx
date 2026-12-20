@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import React from 'react'
 import { Box, Alert, Paper } from '@mui/material'
 import { useNavigate } from 'react-router'
@@ -12,6 +13,7 @@ import type { Member } from '@/features/members/types'
 export default function MembersPage() {
   const navigate = useNavigate()
   const { t } = useTranslation('members')
+  const getErrorMessage = useErrorMessage()
   const { user } = useAuthStore()
   const isAdmin = user?.role === 'admin'
   
@@ -50,7 +52,7 @@ export default function MembersPage() {
       {/* Error Alert */}
       {error && (
         <Alert severity="error" sx={{ mb: 3 }}>
-          {t('loadError', 'Error al cargar los socios')}: {error.message}
+          {t('loadError', 'Error al cargar los socios')}: {getErrorMessage(error)}
         </Alert>
       )}
 

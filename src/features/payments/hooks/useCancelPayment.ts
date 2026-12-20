@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useCallback } from 'react'
 import { useMutation } from '@apollo/client/react'
 import { CancelPaymentDocument } from '../api/mutations'
@@ -16,6 +17,7 @@ interface UseCancelPaymentResult {
  */
 export function useCancelPayment(): UseCancelPaymentResult {
   const [cancelPaymentMutation, { loading }] = useMutation(CancelPaymentDocument)
+  const getErrorMessage = useErrorMessage()
 
   const cancelPayment = useCallback(
     async (paymentId: string, reason: string): Promise<CancelPaymentResult> => {
@@ -29,10 +31,10 @@ export function useCancelPayment(): UseCancelPaymentResult {
         }
         return { ok: false, message: response?.error ?? null }
       } catch (err) {
-        return { ok: false, message: err instanceof Error ? err.message : null }
+        return { ok: false, message: getErrorMessage(err) }
       }
     },
-    [cancelPaymentMutation]
+    [cancelPaymentMutation, getErrorMessage]
   )
 
   return { cancelPayment, loading }

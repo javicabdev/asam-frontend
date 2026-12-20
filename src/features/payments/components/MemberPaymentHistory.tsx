@@ -1,3 +1,4 @@
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import {
   Box,
   Typography,
@@ -47,6 +48,7 @@ interface MemberPaymentHistoryProps {
  */
 export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }: MemberPaymentHistoryProps) {
   const { t } = useTranslation('payments')
+  const getErrorMessage = useErrorMessage()
   const navigate = useNavigate()
   const { enqueueSnackbar } = useSnackbar()
   const { payments, loading, error, totalPaid } = useMemberPayments(memberId, membershipType)
@@ -174,7 +176,7 @@ export function MemberPaymentHistory({ memberId, membershipType, maxRows = 10 }:
   if (error) {
     return (
       <Alert severity="error" sx={{ my: 2 }}>
-        {t('history.loadError')} {error.message}
+        {t('history.loadError')} {getErrorMessage(error)}
       </Alert>
     )
   }

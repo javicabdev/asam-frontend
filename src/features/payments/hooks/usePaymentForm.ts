@@ -1,76 +1,10 @@
 import { useState } from 'react'
-import { CombinedGraphQLErrors, ServerError } from '@apollo/client'
-import { isNetworkError } from '@/lib/apollo/errors'
+import { useErrorMessage } from '@/hooks/useErrorMessage'
 import { useConfirmPayment } from './useConfirmPayment'
 import type { InitialPaymentFormData } from '../types'
 import type { ConfirmPaymentMutation } from '../api/mutations'
 
 type ConfirmedPayment = ConfirmPaymentMutation['confirmPayment']
-
-/**
- * Parse and extract meaningful error messages from various error types
- */
-const parseErrorMessage = (error: unknown): string => {
-  // Network errors (connection issues, timeouts)
-  if (isNetworkError(error)) {
-    // Check for timeout
-    if (ServerError.is(error) && error.statusCode === 408) {
-      return 'Tiempo de espera agotado. Por favor, verifica tu conexión e inténtalo de nuevo.'
-    }
-
-    // Check for server unavailable
-    if (ServerError.is(error) && error.statusCode >= 500) {
-      return 'El servidor no está disponible. Por favor, inténtalo más tarde.'
-    }
-
-    return 'Error de conexión. Por favor, verifica tu conexión a internet e inténtalo de nuevo.'
-  }
-
-  // GraphQL errors with extensions (validation errors, business logic errors)
-  if (CombinedGraphQLErrors.is(error)) {
-    if (error.errors.length > 0) {
-      const graphQLError = error.errors[0]
-      
-      // Check for field-specific validation errors
-      if (graphQLError.extensions?.fields) {
-        const fields = graphQLError.extensions.fields as Record<string, string>
-        const fieldErrors = Object.entries(fields)
-          .map(([field, message]) => `${field}: ${message}`)
-          .join(', ')
-        return `Error de validación: ${fieldErrors}`
-      }
-      
-      // Check for specific error codes
-      const errorCode = graphQLError.extensions?.code as string | undefined
-      
-      if (errorCode === 'UNAUTHENTICATED') {
-        return 'Sesión expirada. Por favor, inicia sesión nuevamente.'
-      }
-      
-      if (errorCode === 'FORBIDDEN') {
-        return 'No tienes permisos para realizar esta acción.'
-      }
-      
-      if (errorCode === 'BAD_USER_INPUT') {
-        return graphQLError.message || 'Datos inválidos. Por favor, verifica el formulario.'
-      }
-      
-      // Return the GraphQL error message
-      return graphQLError.message
-    }
-    
-    // Fallback to Apollo error message
-    return error.message
-  }
-  
-  // Handle standard Error objects
-  if (error instanceof Error) {
-    return error.message
-  }
-  
-  // Fallback for unknown error types
-  return 'Ha ocurrido un error inesperado. Por favor, inténtalo de nuevo.'
-}
 
 interface UsePaymentFormOptions {
   memberId: string
@@ -86,6 +20,7 @@ export const usePaymentForm = (options: UsePaymentFormOptions) => {
   const [isLoading, setIsLoading] = useState(false)
 
   const { confirmPayment, loading: confirmLoading } = useConfirmPayment()
+  const getErrorMessage = useErrorMessage()
 
   const handleSubmit = async (formData: InitialPaymentFormData) => {
     setError(null)
@@ -122,7 +57,7 @@ export const usePaymentForm = (options: UsePaymentFormOptions) => {
       return confirmedPayment
     } catch (err) {
       console.error('❌ [usePaymentForm] Error processing payment:', err)
-      const errorMessage = parseErrorMessage(err)
+      const errorMessage = getErrorMessage(err)
       setError(errorMessage)
       return null
     } finally {

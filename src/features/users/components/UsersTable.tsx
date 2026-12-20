@@ -9,6 +9,7 @@ import {
   Button,
   Alert,
   Fab,
+  ToggleButton,
   useTheme,
 } from '@mui/material'
 import {
@@ -30,11 +31,13 @@ import {
   Person as UserIcon,
   PersonOff as PersonOffIcon,
   PersonAddAlt as PersonAddAltIcon,
+  History as HistoryIcon,
 } from '@mui/icons-material'
 import type { TypedDocumentNode } from '@apollo/client'
 import { useQuery, useMutation } from '@apollo/client/react'
 import { LIST_USERS, DELETE_USER, UPDATE_USER } from '../api/userQueries'
 import { useAuthStore } from '@/stores/authStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import type { User, UserRole } from '@/graphql/generated/operations'
 import { useTranslation } from 'react-i18next'
 import { useSnackbar } from 'notistack'
@@ -52,6 +55,15 @@ const HIDE_BELOW: HideBelowRules = {
   emailVerified: 'xl',
   lastLogin: 'xl',
 }
+
+const formatLastLogin = (lastLogin: string): string =>
+  new Date(lastLogin).toLocaleString('es-ES', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 
 interface UsersTableProps {
   onEditUser: (user: User) => void
@@ -130,6 +142,8 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
   const compactActions = isBelow('xl')
   const isPhone = isBelow('sm')
   const [mobileSearch, setMobileSearch] = useState('')
+  const showLastLogin = useSettingsStore((state) => state.showUserLastLogin)
+  const setShowLastLogin = useSettingsStore((state) => state.setShowUserLastLogin)
 
   const currentUser = useAuthStore((state) => state.user)
 
@@ -436,13 +450,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
         renderCell: (params: GridRenderCellParams<User>) =>
           params.row.lastLogin ? (
             <Typography variant="body2">
-              {new Date(params.row.lastLogin).toLocaleString('es-ES', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
+              {formatLastLogin(params.row.lastLogin)}
             </Typography>
           ) : (
             <Typography variant="body2" color="text.secondary">
@@ -535,6 +543,14 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
                       : t('table.memberStatus.notAssociated')}
                   </Typography>
                 )}
+                {showLastLogin && (
+                  <Typography variant="body2" color="text.secondary" noWrap>
+                    {t('table.columns.lastLogin')}:{' '}
+                    {user.lastLogin
+                      ? formatLastLogin(user.lastLogin)
+                      : t('table.lastLoginStatus.never')}
+                  </Typography>
+                )}
               </>
             )}
             getActions={buildActions}
@@ -544,10 +560,22 @@ export const UsersTable: React.FC<UsersTableProps> = ({ onEditUser, onAddUser, o
             emptyText={t('table.empty')}
             formatDisplayedRows={(range) => t('table.pagination.displayedRows', range)}
             toolbar={
-              <MobileSearchField
-                placeholder={t('table.toolbar.search')}
-                onChange={setMobileSearch}
-              />
+              <>
+                <MobileSearchField
+                  placeholder={t('table.toolbar.search')}
+                  onChange={setMobileSearch}
+                />
+                <ToggleButton
+                  value="lastLogin"
+                  size="small"
+                  color="primary"
+                  selected={showLastLogin}
+                  aria-label={t('table.columns.lastLogin')}
+                  onChange={() => setShowLastLogin(!showLastLogin)}
+                >
+                  <HistoryIcon fontSize="small" />
+                </ToggleButton>
+              </>
             }
             reserveFabSpace
           />

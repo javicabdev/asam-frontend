@@ -41,7 +41,12 @@ export default function UsersPage() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <Typography variant="h4" component="h1" gutterBottom>
+      <Typography
+        variant="h4"
+        component="h1"
+        gutterBottom
+        sx={{ typography: { xs: 'h5', md: 'h4' } }}
+      >
         {t('title')}
       </Typography>
       <Typography variant="body1" color="text.secondary" gutterBottom>
@@ -50,7 +55,7 @@ export default function UsersPage() {
 
       <Box
         sx={{
-          mt: 3,
+          mt: { xs: 1, md: 3 },
           flex: 1,
           minHeight: 400,
           width: '100%',

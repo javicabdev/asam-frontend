@@ -24,7 +24,7 @@ export default function AnnualFeesPage() {
   }
 
   return (
-    <Container sx={{ maxWidth: "lg", mt: 4, mb: 4 }}>
+    <Container disableGutters sx={{ maxWidth: "lg", mt: { xs: 1, md: 4 }, mb: 4 }}>
       <Stack spacing={3}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography variant="h4" component="h1">

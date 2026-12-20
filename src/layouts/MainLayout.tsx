@@ -523,7 +523,8 @@ export const MainLayout: React.FC = () => {
         tabIndex={-1}
         sx={{
           flexGrow: 1,
-          p: 3,
+          // Lists need every pixel on a phone
+          p: { xs: 1, sm: 2, md: 3 },
           width: { md: `calc(100% - ${currentDrawerWidth}px)` },
           height: '100vh',
           display: 'flex',

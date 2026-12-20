@@ -61,13 +61,22 @@ export default function CashFlowPage() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       {/* Header */}
-      <Box sx={{ mb: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Typography variant="h4" component="h1">
+      <Box
+        sx={{
+          mb: { xs: 1.5, md: 3 },
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 1,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <Typography variant="h4" component="h1" sx={{ typography: { xs: 'h5', md: 'h4' } }}>
           💰 {t('title')}
         </Typography>
 
         {isAdmin && (
-          <Stack direction="row" spacing={2}>
+          <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: { xs: 1, md: 2 } }}>
             <Button
               variant="contained"
               startIcon={<AddIcon />}
@@ -104,7 +113,7 @@ export default function CashFlowPage() {
       </Paper>
 
       {/* Tabla de Transacciones */}
-      <Paper sx={{ mt: 3, p: 2, mb: 3, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <Paper sx={{ mt: { xs: 1.5, md: 3 }, p: { xs: 1, sm: 2 }, mb: { xs: 1, sm: 3 }, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         <Typography variant="h6" gutterBottom>
           📊 {t('table.title')} ({totalCount})
         </Typography>

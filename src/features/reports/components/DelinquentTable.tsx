@@ -12,12 +12,22 @@ import { esES } from '@mui/x-data-grid/locales'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { Visibility, Person, Phone as PhoneIcon } from '@mui/icons-material'
-import { IconButton, Tooltip } from '@mui/material'
+import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
+import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
+import { RowActions } from '@/components/common/RowActions'
+import type { RowAction } from '@/components/common/RowActions'
 import { DebtorType } from '../types'
 import type { Debtor } from '../types'
 import { DebtorTypeChip } from './DebtorTypeChip'
 import { formatCurrency } from '../utils/delinquentFormatters'
 import { getDebtorId } from '../utils/debtorId'
+
+// Debtor, debt and actions always stay visible
+const HIDE_BELOW: HideBelowRules = {
+  memberNumber: 'sm',
+  contact: 'md',
+  type: 'lg',
+}
 
 interface DelinquentTableProps {
   debtors: Debtor[]
@@ -88,6 +98,9 @@ export function DelinquentTable({
 }: DelinquentTableProps) {
   const { t } = useTranslation('reports')
   const navigate = useNavigate()
+  const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow, singleLineDensity } =
+    useResponsiveGrid(HIDE_BELOW)
+  const compactActions = isBelow('lg')
   const [paginationModel, setPaginationModel] = useState({
     pageSize: 10,
     page: 0,
@@ -142,14 +155,14 @@ export function DelinquentTable({
     {
       field: 'memberNumber',
       headerName: t('delinquent.table.memberNumber'),
-      width: 120,
+      width: 100,
       valueGetter: (_value, row) => getDebtorMemberNumber(row),
     },
     {
       field: 'name',
       headerName: t('delinquent.table.debtor'),
       flex: 1,
-      minWidth: 180,
+      minWidth: 140,
       valueGetter: (_value, row) => getDebtorName(row),
     },
     {
@@ -164,7 +177,7 @@ export function DelinquentTable({
       field: 'contact',
       headerName: t('delinquent.table.contact'),
       flex: 1,
-      minWidth: 200,
+      minWidth: 150,
       valueGetter: (_value, row) => getDebtorContact(row),
       renderCell: (params: GridRenderCellParams<Debtor>) => {
         const contact = getDebtorContact(params.row)
@@ -188,7 +201,7 @@ export function DelinquentTable({
     {
       field: 'totalDebt',
       headerName: t('delinquent.table.totalDebt'),
-      width: 130,
+      width: 110,
       align: 'right',
       headerAlign: 'right',
       valueGetter: (_value, row) => formatCurrency(row.totalDebt),
@@ -196,39 +209,36 @@ export function DelinquentTable({
     {
       field: 'actions',
       headerName: t('delinquent.table.actions'),
-      width: 120,
+      width: compactActions ? 56 : 120,
       align: 'center',
       headerAlign: 'center',
       sortable: false,
       renderCell: (params: GridRenderCellParams<Debtor>) => {
         const memberId = getMemberId(params.row)
+        const actions: RowAction[] = [
+          {
+            key: 'debt',
+            label: t('delinquent.actions.viewDebtDetails'),
+            icon: <Visibility />,
+            onClick: () => onViewDetails(params.row),
+          },
+        ]
+
+        if (memberId) {
+          actions.push({
+            key: 'member',
+            label: t('delinquent.actions.viewMemberDetails'),
+            icon: <Person />,
+            onClick: () => void navigate(`/members/${memberId}`),
+          })
+        }
+
         return (
-          <Box sx={{ display: 'flex', gap: 0.5 }}>
-            <Tooltip title={t('delinquent.actions.viewDebtDetails')}>
-              <IconButton
-                size="small"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onViewDetails(params.row)
-                }}
-              >
-                <Visibility />
-              </IconButton>
-            </Tooltip>
-            {memberId && (
-              <Tooltip title={t('delinquent.actions.viewMemberDetails')}>
-                <IconButton
-                  size="small"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    void navigate(`/members/${memberId}`)
-                  }}
-                >
-                  <Person />
-                </IconButton>
-              </Tooltip>
-            )}
-          </Box>
+          <RowActions
+            actions={actions}
+            collapsed={compactActions}
+            menuLabel={t('delinquent.table.actions')}
+          />
         )
       },
     },
@@ -249,6 +259,9 @@ export function DelinquentTable({
             disableRowSelectionOnClick
             getRowId={(row) => getDebtorId(row)}
             onRowClick={(params) => onViewDetails(params.row as Debtor)}
+            columnVisibilityModel={columnVisibilityModel}
+            onColumnVisibilityModelChange={onColumnVisibilityModelChange}
+            initialState={{ density: singleLineDensity }}
             slots={{
               toolbar: CustomToolbar,
             }}

@@ -10,7 +10,7 @@ import {
   GridToolbarDensitySelector,
 } from '@mui/x-data-grid'
 import { esES } from '@mui/x-data-grid/locales'
-import { Box, Chip, IconButton, Tooltip, useTheme, TextField, InputAdornment } from '@mui/material'
+import { Box, Chip, useTheme, TextField, InputAdornment } from '@mui/material'
 import {
   Visibility as VisibilityIcon,
   CheckCircleOutlined as ConfirmIcon,
@@ -19,8 +19,18 @@ import {
   Search as SearchIcon,
 } from '@mui/icons-material'
 
+import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
+import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
+import { RowActions } from '@/components/common/RowActions'
+import type { RowAction } from '@/components/common/RowActions'
 import { PaymentStatusChip } from './PaymentStatusChip'
 import type { PaymentListItem } from '../types'
+
+// On a phone only member, amount, status and actions remain
+const HIDE_BELOW: HideBelowRules = {
+  memberNumber: 'md',
+  membershipFeeYear: 'lg',
+}
 
 interface PaymentsTableProps {
   payments: PaymentListItem[]
@@ -111,6 +121,10 @@ export function PaymentsTable({
 }: PaymentsTableProps) {
   const { t, i18n } = useTranslation('payments')
   const theme = useTheme()
+  const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow } =
+    useResponsiveGrid(HIDE_BELOW)
+  const compactActions = isBelow('lg')
+  const isPhone = isBelow('sm')
 
   // Track if we initiated the change (to ignore reflection events)
   const changingRef = useRef(false)
@@ -165,14 +179,14 @@ export function PaymentsTable({
     {
       field: 'memberNumber',
       headerName: t('table.memberNumber'),
-      width: 120,
+      width: 100,
       sortable: true,
     },
     {
       field: 'memberName',
       headerName: t('table.member'),
       flex: 1,
-      minWidth: 200,
+      minWidth: isPhone ? 110 : 160,
       sortable: true,
       renderCell: (params) => (
         <Box>
@@ -196,7 +210,7 @@ export function PaymentsTable({
     {
       field: 'amount',
       headerName: t('table.amount'),
-      width: 120,
+      width: isPhone ? 96 : 110,
       sortable: true,
       align: 'right',
       headerAlign: 'right',
@@ -219,77 +233,63 @@ export function PaymentsTable({
     {
       field: 'status',
       headerName: t('table.status'),
-      width: 130,
+      width: isPhone ? 110 : 130,
       sortable: true,
       renderCell: (params) => <PaymentStatusChip status={params.row.status} />,
     },
     {
       field: 'actions',
       headerName: t('table.actions'),
-      width: isAdmin ? 240 : 150,
+      width: compactActions ? 56 : isAdmin ? 240 : 150,
       sortable: false,
       align: 'center',
       headerAlign: 'center',
-      renderCell: (params) => (
-        <Box sx={{ display: 'flex', gap: 0.5 }}>
-          <Tooltip title={t('table.viewDetails')}>
-            <IconButton
-              size="small"
-              onClick={(e) => {
-                e.stopPropagation()
-                onRowClick?.(params.row)
-              }}
-            >
-              <VisibilityIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
+      renderCell: (params) => {
+        const payment = params.row
+        const status = payment.status.toUpperCase()
+        const actions: RowAction[] = [
+          {
+            key: 'view',
+            label: t('table.viewDetails'),
+            icon: <VisibilityIcon fontSize="small" />,
+            onClick: () => onRowClick?.(payment),
+          },
+        ]
 
-          {params.row.status.toUpperCase() === 'PAID' && (
-            <Tooltip title={t('table.downloadReceipt')}>
-              <IconButton
-                size="small"
-                color="primary"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onDownloadReceipt?.(params.row)
-                }}
-              >
-                <ReceiptIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          )}
+        if (status === 'PAID') {
+          actions.push({
+            key: 'receipt',
+            label: t('table.downloadReceipt'),
+            icon: <ReceiptIcon fontSize="small" />,
+            color: 'primary',
+            onClick: () => onDownloadReceipt?.(payment),
+          })
+        }
 
-          {isAdmin && params.row.status.toUpperCase() === 'PENDING' && (
-            <Tooltip title={t('table.confirmPayment')}>
-              <IconButton
-                size="small"
-                color="success"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onConfirmClick?.(params.row)
-                }}
-              >
-                <ConfirmIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          )}
+        if (isAdmin && status === 'PENDING') {
+          actions.push({
+            key: 'confirm',
+            label: t('table.confirmPayment'),
+            icon: <ConfirmIcon fontSize="small" />,
+            color: 'success',
+            onClick: () => onConfirmClick?.(payment),
+          })
 
-          {isAdmin && params.row.status.toUpperCase() === 'PENDING' && onCancelClick && (
-            <Tooltip title={t('table.cancelPayment')}>
-              <IconButton
-                size="small"
-                color="error"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onCancelClick(params.row)
-                }}
-              >
-                <CancelIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          )}
-        </Box>
-      ),
+          if (onCancelClick) {
+            actions.push({
+              key: 'cancel',
+              label: t('table.cancelPayment'),
+              icon: <CancelIcon fontSize="small" />,
+              color: 'error',
+              onClick: () => onCancelClick(payment),
+            })
+          }
+        }
+
+        return (
+          <RowActions actions={actions} collapsed={compactActions} menuLabel={t('table.actions')} />
+        )
+      },
     },
   ]
 
@@ -396,6 +396,8 @@ export function PaymentsTable({
         onPaginationModelChange={handlePaginationChange}
         onSortModelChange={handleSortChange}
         onRowClick={handleRowClick}
+        columnVisibilityModel={columnVisibilityModel}
+        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
         disableRowSelectionOnClick
         slots={{
           toolbar: CustomToolbar,

@@ -19,11 +19,20 @@ import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import { useNavigate } from 'react-router'
 import { useAuth } from '@/hooks/useAuth'
+import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
+import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { CashFlowTransaction, OperationType } from '../types'
 import { formatTransactionDate, formatAmount, formatCurrency } from '../utils/formatters'
 import { getOperationTypeConfig } from '../utils/operationTypes'
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog'
 import { TransactionDetailsDialog } from './TransactionDetailsDialog'
+
+// Date, detail, amount and actions always stay visible
+const HIDE_BELOW: HideBelowRules = {
+  operationType: 'md',
+  member: 'lg',
+  runningBalance: 'lg',
+}
 
 interface CashFlowTableProps {
   cashFlows: CashFlowTransaction[]
@@ -49,6 +58,10 @@ export const CashFlowTable = ({
   const { t } = useTranslation('cashflow')
   const { user } = useAuth()
   const navigate = useNavigate()
+  const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow, singleLineDensity } =
+    useResponsiveGrid(HIDE_BELOW)
+  const compactActions = isBelow('lg')
+  const isPhone = isBelow('sm')
   const isAdmin = user?.role === 'admin'
 
   // Track if we initiated the change (to ignore reflection events)
@@ -165,7 +178,7 @@ export const CashFlowTable = ({
     {
       field: 'date',
       headerName: t('table.columns.date'),
-      width: 150,
+      width: 140,
       sortable: false,
       valueGetter: (_value, row: CashFlowTransaction) => formatTransactionDate(row.date),
     },
@@ -187,7 +200,7 @@ export const CashFlowTable = ({
       field: 'detail',
       headerName: t('table.columns.detail'),
       flex: 1,
-      minWidth: 200,
+      minWidth: isPhone ? 110 : 180,
       sortable: false,
     },
     {
@@ -215,7 +228,7 @@ export const CashFlowTable = ({
     {
       field: 'amount',
       headerName: t('table.columns.amount'),
-      width: 130,
+      width: isPhone ? 100 : 130,
       type: 'number',
       align: 'right',
       headerAlign: 'right',
@@ -265,7 +278,7 @@ export const CashFlowTable = ({
       field: 'actions',
       type: 'actions',
       headerName: t('table.columns.actions'),
-      width: 120,
+      width: compactActions ? 56 : 120,
       getActions: (params: GridRowParams<CashFlowTransaction>) => {
         const transaction = params.row
         const isPayment = !!transaction.payment
@@ -273,6 +286,7 @@ export const CashFlowTable = ({
         const actions = [
           <GridActionsCellItem
             key="view"
+            showInMenu={compactActions}
             icon={<VisibilityIcon />}
             label={t('table.actions.view')}
             onClick={() => handleViewClick(params.row)}
@@ -283,6 +297,7 @@ export const CashFlowTable = ({
           actions.push(
             <GridActionsCellItem
               key="edit"
+              showInMenu={compactActions}
               icon={<EditIcon />}
               label={
                 isPayment
@@ -294,6 +309,7 @@ export const CashFlowTable = ({
             />,
             <GridActionsCellItem
               key="delete"
+              showInMenu={compactActions}
               icon={<DeleteIcon />}
               label={
                 isPayment
@@ -326,6 +342,9 @@ export const CashFlowTable = ({
           pageSize,
         }}
         onPaginationModelChange={handlePaginationChange}
+        columnVisibilityModel={columnVisibilityModel}
+        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
+        initialState={{ density: singleLineDensity }}
         slots={{
           toolbar: CustomToolbar,
         }}

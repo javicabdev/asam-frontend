@@ -39,3 +39,21 @@ export function buildWhatsAppUrl(phone: string | null | undefined, message: stri
 
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }
+
+// Deliberately loose, but with nothing that could break the mailto link
+const EMAIL_PATTERN = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/
+
+/**
+ * Link that opens the user's mail program on a new message to `email` with
+ * `subject` and `body` already typed. Nothing is sent until the user sends it.
+ */
+export function buildMailtoUrl(
+  email: string | null | undefined,
+  subject: string,
+  body: string
+): string | null {
+  const address = email?.trim()
+  if (!address || !EMAIL_PATTERN.test(address)) return null
+
+  return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}

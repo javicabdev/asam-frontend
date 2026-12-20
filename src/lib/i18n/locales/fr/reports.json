@@ -89,12 +89,15 @@
       "viewDebtDetails": "Voir Détails de la Dette",
       "viewMemberDetails": "Voir Détails du Membre",
       "sendWhatsApp": "Rappeler par WhatsApp",
+      "sendEmail": "Rappeler par e-mail",
       "close": "Fermer"
     },
 
-    "whatsapp": {
+    "reminder": {
       "message": "Bonjour {{name}}, nous vous écrivons de la Mutua ASAM pour vous rappeler que vous avez des cotisations en attente de paiement pour un total de {{amount}}. Merci.",
-      "noPhone": "Pas de téléphone valide pour WhatsApp"
+      "emailSubject": "Cotisations en attente - Mutua ASAM",
+      "noPhone": "Pas de téléphone valide pour WhatsApp",
+      "noEmail": "Pas d'e-mail"
     },
 
     "details": {

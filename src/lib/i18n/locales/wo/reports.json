@@ -89,12 +89,15 @@
       "viewDebtDetails": "Gis li ci ànd ci xaalis",
       "viewMemberDetails": "Gis li ci ànd ci mbokk",
       "sendWhatsApp": "Fàttali ci WhatsApp",
+      "sendEmail": "Fàttali ci email",
       "close": "Tëj"
     },
 
-    "whatsapp": {
+    "reminder": {
       "message": "Salaam aleekum {{name}}, Mutua ASAM moo lay bind ngir fàttali la ne am nga ay cotisation yu ñu fayagul, lépp {{amount}}. Jërëjëf.",
-      "noPhone": "Amul telefon bu baax ngir WhatsApp"
+      "emailSubject": "Cotisation yu ñu fayagul - Mutua ASAM",
+      "noPhone": "Amul telefon bu baax ngir WhatsApp",
+      "noEmail": "Amul email"
     },
 
     "details": {

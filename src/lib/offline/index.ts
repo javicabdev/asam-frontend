@@ -4,8 +4,9 @@ import { createOfflineStore } from './offlineStore'
 /**
  * Query answers saved on this device for offline reading.
  *
- * Decision (2026-12-20): everything an administrator has opened may be kept,
- * only for administrators, and it is wiped when the session ends.
+ * Decisions (2026-12-20): everything an administrator has opened may be kept,
+ * only for administrators. It is wiped when the administrator logs out by hand;
+ * a session that ends on its own (inactivity, expired token) keeps the data.
  */
 export const offlineStore = createOfflineStore()
 
@@ -14,12 +15,18 @@ export const isOfflineReadEnabled = (): boolean => {
   return isAuthenticated && user?.role === 'admin'
 }
 
-// Wipe the saved data as soon as the session ends, however it ends
-// (logout button, idle timeout, expired refresh token).
+export const clearOfflineData = (): Promise<void> =>
+  offlineStore
+    .clear()
+    .catch((error: unknown) => console.warn('[offline] Could not clear saved data', error))
+
+// The device may be shared: when someone who is not an administrator signs in,
+// nothing saved by an administrator may stay on it.
 useAuthStore.subscribe((state, previousState) => {
-  if (previousState.isAuthenticated && !state.isAuthenticated) {
-    offlineStore
-      .clear()
-      .catch((error: unknown) => console.warn('[offline] Could not clear saved data', error))
+  const signedInAsNonAdmin =
+    state.user !== previousState.user && state.user !== null && state.user.role !== 'admin'
+
+  if (signedInAsNonAdmin) {
+    void clearOfflineData()
   }
 })

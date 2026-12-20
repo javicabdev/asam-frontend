@@ -26,12 +26,23 @@ describe('offline read mode', () => {
     expect(isOfflineReadEnabled()).toBe(true)
   })
 
-  it('wipes the saved data when the session ends', () => {
+  it('keeps the saved data when the session ends on its own', () => {
     const clear = vi.spyOn(offlineStore, 'clear')
     login('admin')
-    expect(clear).not.toHaveBeenCalled()
 
+    // Same store action used by the inactivity timeout and by an expired token
     useAuthStore.getState().logout()
+
+    expect(clear).not.toHaveBeenCalled()
+    expect(isOfflineReadEnabled()).toBe(false)
+  })
+
+  it('wipes the saved data when someone who is not an administrator signs in', () => {
+    const clear = vi.spyOn(offlineStore, 'clear')
+    login('admin')
+    useAuthStore.getState().logout()
+
+    login('user')
 
     expect(clear).toHaveBeenCalledTimes(1)
   })

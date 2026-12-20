@@ -5,6 +5,8 @@ export interface CsvExportOptions {
   includeHeaders?: boolean
   delimiter?: string
   dateFormat?: 'ISO' | 'ES'
+  /** Keep Excel from reinterpreting cells: leading zeros, phone prefixes and formulas. */
+  excelSafe?: boolean
 }
 
 const defaultOptions: CsvExportOptions = {
@@ -12,6 +14,7 @@ const defaultOptions: CsvExportOptions = {
   includeHeaders: true,
   delimiter: ',',
   dateFormat: 'ES',
+  excelSafe: false,
 }
 
 /**
@@ -38,27 +41,52 @@ const formatDate = (date: string | null | undefined, format: 'ISO' | 'ES' = 'ES'
 /**
  * Escapes a string value for CSV
  */
-const escapeCSVValue = (value: string | number | boolean | null | undefined): string => {
+const escapeCSVValue = (
+  value: string | number | boolean | null | undefined,
+  delimiter: string
+): string => {
   if (value === null || value === undefined) return ''
 
   const stringValue = String(value)
 
   // If contains delimiter, quotes or newlines, wrap in quotes
-  if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n')) {
+  if (
+    stringValue.includes(delimiter) ||
+    stringValue.includes('"') ||
+    stringValue.includes('\n') ||
+    stringValue.includes('\r')
+  ) {
     return `"${stringValue.replace(/"/g, '""')}"`
   }
 
   return stringValue
 }
 
+// Digits that Excel would turn into a number: "08201" loses its zero, "+34600111222" its prefix
+const NUMBER_LIKE_TEXT = /^[+0]\d[\d ]*$/
+const FORMULA_START = /^[=+\-@\t\r]/
+
 /**
- * Export members data to CSV
+ * Makes Excel show a cell exactly as written instead of reinterpreting it.
  */
-export const exportMembersToCSV = (
+const toExcelText = (value: string): string => {
+  if (NUMBER_LIKE_TEXT.test(value)) return `="${value}"`
+  // A cell that starts like a formula must never run as one
+  if (FORMULA_START.test(value)) return `'${value}`
+  return value
+}
+
+/**
+ * Builds the CSV text for a list of members
+ */
+export const buildMembersCsv = (
   members: Partial<Member>[],
   options: CsvExportOptions = {}
-): void => {
+): string => {
   const opts = { ...defaultOptions, ...options }
+  const delimiter = opts.delimiter ?? ','
+  const toCell = (value: string): string =>
+    escapeCSVValue(opts.excelSafe ? toExcelText(value) : value, delimiter)
 
   // Define CSV headers
   const headers = [
@@ -83,7 +111,7 @@ export const exportMembersToCSV = (
 
   // Add headers if requested
   if (opts.includeHeaders) {
-    rows.push(headers.map(escapeCSVValue).join(opts.delimiter))
+    rows.push(headers.map(toCell).join(delimiter))
   }
 
   // Add data rows
@@ -95,7 +123,7 @@ export const exportMembersToCSV = (
       '', // apellido2 no existe en el modelo
       member.documento_identidad || '',
       member.correo_electronico || '',
-      '', // telefono no existe en el modelo
+      (member.telefonos ?? []).map((phone) => phone.numero_telefono).join(' / '),
       member.poblacion || '',
       member.provincia || '',
       member.codigo_postal || '',
@@ -105,11 +133,21 @@ export const exportMembersToCSV = (
       formatDate(member.fecha_baja, opts.dateFormat),
     ]
 
-    rows.push(row.map(escapeCSVValue).join(opts.delimiter))
+    rows.push(row.map(toCell).join(delimiter))
   })
 
-  // Create CSV content
-  const csvContent = rows.join('\n')
+  return rows.join('\n')
+}
+
+/**
+ * Export members data to CSV
+ */
+export const exportMembersToCSV = (
+  members: Partial<Member>[],
+  options: CsvExportOptions = {}
+): void => {
+  const opts = { ...defaultOptions, ...options }
+  const csvContent = buildMembersCsv(members, opts)
 
   // Create blob with UTF-8 BOM for Excel compatibility
   const BOM = '\uFEFF'
@@ -132,16 +170,17 @@ export const exportMembersToCSV = (
 }
 
 /**
- * Export members to Excel-compatible CSV with additional formatting
+ * Export members to a CSV that Excel opens in columns, with cells kept as written
  */
 export const exportMembersToExcel = (
   members: Partial<Member>[],
-  options: Omit<CsvExportOptions, 'delimiter'> = {}
+  options: Omit<CsvExportOptions, 'delimiter' | 'excelSafe'> = {}
 ): void => {
-  // Excel prefers semicolon as delimiter in some locales
+  // Excel splits columns on semicolons in Spanish and French locales
   exportMembersToCSV(members, {
     ...options,
     delimiter: ';',
+    excelSafe: true,
     filename: options.filename || 'socios_excel',
   })
 }

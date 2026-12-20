@@ -30,6 +30,7 @@ interface MembersMobileListProps {
   onDeactivateClick: (member: Member) => void
   onExportAll: () => void
   onExportFiltered?: () => void
+  onExportExcel: () => void
   onAddMember?: () => void
 }
 
@@ -54,6 +55,7 @@ export function MembersMobileList({
   onDeactivateClick,
   onExportAll,
   onExportFiltered,
+  onExportExcel,
   onAddMember,
 }: MembersMobileListProps) {
   const { t } = useTranslation('members')
@@ -128,6 +130,14 @@ export function MembersMobileList({
             {t('table.exportFiltered')}
           </MenuItem>
         )}
+        <MenuItem
+          onClick={() => {
+            closeExportMenu()
+            onExportExcel()
+          }}
+        >
+          {t('table.exportExcel')}
+        </MenuItem>
       </Menu>
     </>
   )

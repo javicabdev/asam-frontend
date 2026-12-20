@@ -40,7 +40,6 @@ import {
   PersonAdd as PersonAddIcon,
   Search as SearchIcon,
 } from '@mui/icons-material'
-import { format } from 'date-fns'
 
 import { Member, MemberStatus, MembershipType, MemberFilter } from '../types'
 import { useExportMembers } from '@/features/members/hooks'
@@ -83,6 +82,7 @@ interface CustomToolbarProps {
   filters?: MemberFilter
   onExportAll?: () => void
   onExportFiltered?: () => void
+  onExportExcel?: () => void
   isExporting?: boolean
   exportProgress?: number
   onAddMember?: () => void
@@ -99,6 +99,7 @@ function CustomToolbar({
   filters,
   onExportAll,
   onExportFiltered,
+  onExportExcel,
   isExporting = false,
   exportProgress = 0,
   onAddMember,
@@ -127,6 +128,11 @@ function CustomToolbar({
   const handleExportFiltered = () => {
     handleClose()
     onExportFiltered?.()
+  }
+
+  const handleExportExcel = () => {
+    handleClose()
+    onExportExcel?.()
   }
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -222,7 +228,7 @@ function CustomToolbar({
 
         <Divider />
 
-        <MenuItem disabled>
+        <MenuItem onClick={handleExportExcel}>
           <DescriptionIcon sx={{ mr: 1, fontSize: 20 }} />
           {t('table.exportExcel')}
         </MenuItem>
@@ -317,6 +323,7 @@ export function MembersTable({
 
   // Export hook
   const {
+    exportMembers,
     exportAllMembers,
     exportFilteredMembers,
     isExporting,
@@ -338,7 +345,8 @@ export function MembersTable({
       })
     },
     csvOptions: {
-      filename: `socios_${format(new Date(), 'yyyy-MM-dd')}`,
+      // The export adds the date itself
+      filename: 'socios',
       dateFormat: 'ES',
     },
   })
@@ -352,6 +360,11 @@ export function MembersTable({
       void exportFilteredMembers(filters)
     }
   }, [exportFilteredMembers, filters])
+
+  // Exports what the list shows: the filtered members, or all of them without filters
+  const handleExportExcel = useCallback(() => {
+    void exportMembers({ filters, format: 'excel' })
+  }, [exportMembers, filters])
 
   const handleSearchChange = useCallback((searchTerm: string) => {
     // Clear existing debounce timer
@@ -637,6 +650,7 @@ export function MembersTable({
           onDeactivateClick={onDeactivateClick}
           onExportAll={handleExportAll}
           onExportFiltered={filters ? handleExportFiltered : undefined}
+          onExportExcel={handleExportExcel}
           onAddMember={onAddMember}
         />
         {exportSnackbar}
@@ -684,6 +698,7 @@ export function MembersTable({
             filters,
             onExportAll: handleExportAll,
             onExportFiltered: handleExportFiltered,
+            onExportExcel: handleExportExcel,
             isExporting,
             exportProgress,
             onAddMember,

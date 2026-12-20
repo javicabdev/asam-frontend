@@ -17,6 +17,10 @@ interface SettingsState {
   compactView: boolean
   setCompactView: (compact: boolean) => void
 
+  // Users list on phones: show each user's last login on the card
+  showUserLastLogin: boolean
+  setShowUserLastLogin: (show: boolean) => void
+
   // Notification preferences
   emailNotifications: boolean
   setEmailNotifications: (enabled: boolean) => void
@@ -32,6 +36,7 @@ export const useSettingsStore = create<SettingsState>()(
       language: 'es',
       themeMode: 'system',
       compactView: false,
+      showUserLastLogin: false,
       emailNotifications: true,
       pushNotifications: false,
 
@@ -39,6 +44,7 @@ export const useSettingsStore = create<SettingsState>()(
       setLanguage: (language) => set({ language }),
       setThemeMode: (themeMode) => set({ themeMode }),
       setCompactView: (compactView) => set({ compactView }),
+      setShowUserLastLogin: (showUserLastLogin) => set({ showUserLastLogin }),
       setEmailNotifications: (emailNotifications) => set({ emailNotifications }),
       setPushNotifications: (pushNotifications) => set({ pushNotifications }),
     }),

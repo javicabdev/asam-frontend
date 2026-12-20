@@ -13,7 +13,7 @@ import {
   GridRenderCellParams,
 } from '@mui/x-data-grid'
 import { esES } from '@mui/x-data-grid/locales'
-import { Box, Tooltip } from '@mui/material'
+import { Box, Tooltip, Typography } from '@mui/material'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -21,6 +21,8 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '@/hooks/useAuth'
 import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
+import { MobileCardList } from '@/components/common/MobileCardList'
+import type { RowAction } from '@/components/common/RowActions'
 import { CashFlowTransaction, OperationType } from '../types'
 import {
   formatTransactionDate,
@@ -182,6 +184,40 @@ export const CashFlowTable = ({
     [page, pageSize, onPageChange, onPageSizeChange]
   )
 
+  // Same actions and rules as the grid's actions column, for the phone cards
+  const buildCardActions = (transaction: CashFlowTransaction): RowAction[] => {
+    const isPayment = !!transaction.payment
+    const actions: RowAction[] = [
+      {
+        key: 'view',
+        label: t('table.actions.view'),
+        icon: <VisibilityIcon fontSize="small" />,
+        onClick: () => handleViewClick(transaction),
+      },
+    ]
+
+    if (isAdmin) {
+      actions.push(
+        {
+          key: 'edit',
+          label: isPayment ? t('table.actions.cannotEditPayment') : t('table.actions.edit'),
+          icon: <EditIcon fontSize="small" />,
+          disabled: isPayment,
+          onClick: () => onEditClick?.(transaction),
+        },
+        {
+          key: 'delete',
+          label: isPayment ? t('table.actions.cannotDeletePayment') : t('table.actions.delete'),
+          icon: <DeleteIcon fontSize="small" />,
+          disabled: isPayment,
+          onClick: () => handleDeleteClick(transaction),
+        }
+      )
+    }
+
+    return actions
+  }
+
   const columns: GridColDef<CashFlowTransaction>[] = [
     {
       field: 'date',
@@ -340,40 +376,86 @@ export const CashFlowTable = ({
 
   return (
     <>
-      <DataGrid
-        disableEval
-        rows={cashFlows}
-        columns={columns}
-        loading={loading}
-        rowCount={totalCount}
-        pageSizeOptions={[25, 50, 100]}
-        paginationMode="server"
-        paginationModel={{
-          page: page - 1, // DataGrid uses 0-based indexing
-          pageSize,
-        }}
-        onPaginationModelChange={handlePaginationChange}
-        columnVisibilityModel={columnVisibilityModel}
-        onColumnVisibilityModelChange={onColumnVisibilityModelChange}
-        initialState={{ density: singleLineDensity }}
-        disableColumnMenu={isPhone}
-        slots={{
-          toolbar: CustomToolbar,
-        }}
-        localeText={customLocaleText}
-        getRowClassName={(params) => {
-          return params.row.amount >= 0 ? 'row-income' : 'row-expense'
-        }}
-        sx={{
-          '& .row-income': {
-            bgcolor: 'rgba(76, 175, 80, 0.08)',
-          },
-          '& .row-expense': {
-            bgcolor: 'rgba(244, 67, 54, 0.08)',
-          },
-        }}
-        showToolbar
-      />
+      {isPhone ? (
+        <MobileCardList
+          items={cashFlows}
+          getKey={(transaction) => transaction.id}
+          renderContent={(transaction) => (
+            <>
+              <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+                <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+                  {transaction.detail}
+                </Typography>
+                <Typography
+                  variant="subtitle2"
+                  sx={{
+                    color: transaction.amount >= 0 ? '#4caf50' : '#f44336',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {formatAmount(transaction.amount)}
+                </Typography>
+              </Box>
+              <Typography variant="body2" color="text.secondary" noWrap>
+                {formatTransactionDate(transaction.date)} ·{' '}
+                {t(`operationTypes.${transaction.operationType}`)}
+              </Typography>
+              {transaction.member && (
+                <Typography variant="body2" color="text.secondary" noWrap>
+                  {transaction.member.firstName} {transaction.member.lastName}
+                </Typography>
+              )}
+            </>
+          )}
+          getActions={buildCardActions}
+          actionsLabel={t('table.columns.actions')}
+          onItemClick={handleViewClick}
+          loading={loading}
+          emptyText={t('table.empty')}
+          formatDisplayedRows={(range) => t('table.displayedRows', range)}
+          pagination={{
+            count: totalCount,
+            page,
+            pageSize,
+            onPageChange: (newPage) => onPageChange?.(newPage),
+          }}
+        />
+      ) : (
+        <DataGrid
+          disableEval
+          rows={cashFlows}
+          columns={columns}
+          loading={loading}
+          rowCount={totalCount}
+          pageSizeOptions={[25, 50, 100]}
+          paginationMode="server"
+          paginationModel={{
+            page: page - 1, // DataGrid uses 0-based indexing
+            pageSize,
+          }}
+          onPaginationModelChange={handlePaginationChange}
+          columnVisibilityModel={columnVisibilityModel}
+          onColumnVisibilityModelChange={onColumnVisibilityModelChange}
+          initialState={{ density: singleLineDensity }}
+          disableColumnMenu={isPhone}
+          slots={{
+            toolbar: CustomToolbar,
+          }}
+          localeText={customLocaleText}
+          getRowClassName={(params) => {
+            return params.row.amount >= 0 ? 'row-income' : 'row-expense'
+          }}
+          sx={{
+            '& .row-income': {
+              bgcolor: 'rgba(76, 175, 80, 0.08)',
+            },
+            '& .row-expense': {
+              bgcolor: 'rgba(244, 67, 54, 0.08)',
+            },
+          }}
+          showToolbar
+        />
+      )}
 
       <TransactionDetailsDialog
         open={detailsDialogOpen}

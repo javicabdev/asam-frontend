@@ -12,6 +12,10 @@ import {
   Chip,
   CircularProgress,
   Alert,
+  Divider,
+  Stack,
+  useMediaQuery,
+  useTheme,
 } from '@mui/material'
 import type { TypedDocumentNode } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
@@ -44,6 +48,8 @@ const listAnnualFeesQuery: TypedDocumentNode<ListAnnualFeesQueryResponse> = LIST
 
 export const AnnualFeesList: React.FC = () => {
   const { t } = useTranslation('fees')
+  const theme = useTheme()
+  const isPhone = useMediaQuery(theme.breakpoints.down('sm'))
 
   const { data, loading, error } = useQuery(
     listAnnualFeesQuery,
@@ -118,75 +124,112 @@ export const AnnualFeesList: React.FC = () => {
         </Typography>
       </Box>
 
-      <TableContainer sx={{ maxHeight: 600 }}>
-        <Table stickyHeader aria-label="annual fees table">
-          <TableHead>
-            <TableRow>
-              <TableCell>
-                <strong>{t('list.columns.year')}</strong>
-              </TableCell>
-              <TableCell align="right">
-                <strong>{t('list.columns.individualAmount')}</strong>
-              </TableCell>
-              <TableCell align="right">
-                <strong>{t('list.columns.familyAmount')}</strong>
-              </TableCell>
-              <TableCell>
-                <strong>{t('list.columns.dueDate')}</strong>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {sortedFees.map((fee) => {
-              const currentYear = new Date().getFullYear()
-              const isCurrentYear = fee.year === currentYear
-              const isFutureYear = fee.year > currentYear
+      {isPhone ? (
+        // Four columns do not fit on a phone: one block per year instead
+        <Stack component="ul" divider={<Divider />} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          {sortedFees.map((fee) => {
+            const currentYear = new Date().getFullYear()
 
-              return (
-                <TableRow
-                  key={fee.id}
-                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Typography variant="h6">{fee.year}</Typography>
-                      {isCurrentYear && (
-                        <Chip
-                          label={t('list.currentYear')}
-                          color="primary"
-                          size="small"
-                        />
-                      )}
-                      {isFutureYear && (
-                        <Chip
-                          label={t('list.futureYear')}
-                          color="default"
-                          size="small"
-                        />
-                      )}
-                    </Box>
-                  </TableCell>
-                  <TableCell align="right">
-                    <Typography sx={{ fontWeight: "medium" }} variant="body1">
-                      {formatCurrency(fee.individualAmount)}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="right">
-                    <Typography sx={{ fontWeight: "medium" }} variant="body1">
-                      {formatCurrency(fee.familyAmount)}
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
+            return (
+              <Box component="li" key={fee.id} sx={{ px: 2, py: 1.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                  <Typography variant="h6">{fee.year}</Typography>
+                  {fee.year === currentYear && (
+                    <Chip label={t('list.currentYear')} color="primary" size="small" />
+                  )}
+                  {fee.year > currentYear && (
+                    <Chip label={t('list.futureYear')} color="default" size="small" />
+                  )}
+                </Box>
+                {[
+                  [t('list.columns.individualAmount'), formatCurrency(fee.individualAmount)],
+                  [t('list.columns.familyAmount'), formatCurrency(fee.familyAmount)],
+                  [t('list.columns.dueDate'), formatDate(fee.dueDate.toISOString())],
+                ].map(([label, value]) => (
+                  <Box key={label} sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
                     <Typography variant="body2" color="text.secondary">
-                      {formatDate(fee.dueDate.toISOString())}
+                      {label}
                     </Typography>
-                  </TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
-      </TableContainer>
+                    <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
+                      {value}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+            )
+          })}
+        </Stack>
+      ) : (
+        <TableContainer sx={{ maxHeight: 600 }}>
+          <Table stickyHeader aria-label="annual fees table">
+            <TableHead>
+              <TableRow>
+                <TableCell>
+                  <strong>{t('list.columns.year')}</strong>
+                </TableCell>
+                <TableCell align="right">
+                  <strong>{t('list.columns.individualAmount')}</strong>
+                </TableCell>
+                <TableCell align="right">
+                  <strong>{t('list.columns.familyAmount')}</strong>
+                </TableCell>
+                <TableCell>
+                  <strong>{t('list.columns.dueDate')}</strong>
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {sortedFees.map((fee) => {
+                const currentYear = new Date().getFullYear()
+                const isCurrentYear = fee.year === currentYear
+                const isFutureYear = fee.year > currentYear
+
+                return (
+                  <TableRow
+                    key={fee.id}
+                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Typography variant="h6">{fee.year}</Typography>
+                        {isCurrentYear && (
+                          <Chip
+                            label={t('list.currentYear')}
+                            color="primary"
+                            size="small"
+                          />
+                        )}
+                        {isFutureYear && (
+                          <Chip
+                            label={t('list.futureYear')}
+                            color="default"
+                            size="small"
+                          />
+                        )}
+                      </Box>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography sx={{ fontWeight: "medium" }} variant="body1">
+                        {formatCurrency(fee.individualAmount)}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography sx={{ fontWeight: "medium" }} variant="body1">
+                        {formatCurrency(fee.familyAmount)}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.secondary">
+                        {formatDate(fee.dueDate.toISOString())}
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
 
       <Box sx={{ p: 2, borderTop: 1, borderColor: 'divider' }}>
         <Typography variant="body2" color="text.secondary">

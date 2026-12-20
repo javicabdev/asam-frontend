@@ -25,9 +25,17 @@ export default function AnnualFeesPage() {
 
   return (
     <Container disableGutters sx={{ maxWidth: "lg", mt: { xs: 1, md: 4 }, mb: 4 }}>
-      <Stack spacing={3}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h4" component="h1">
+      <Stack spacing={{ xs: 2, md: 3 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 1,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <Typography variant="h4" component="h1" sx={{ typography: { xs: 'h5', md: 'h4' } }}>
             {t('page.title')}
           </Typography>
           <Button
@@ -40,7 +48,7 @@ export default function AnnualFeesPage() {
           </Button>
         </Box>
 
-        <Paper sx={{ p: 3 }}>
+        <Paper sx={{ p: { xs: 2, sm: 3 } }}>
           <Stack spacing={2}>
             <Typography variant="h6">
               {t('page.about.title')}

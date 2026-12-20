@@ -16,6 +16,7 @@ import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
 import type { RowAction } from '@/components/common/RowActions'
+import { MobileCardList, MobileSearchField, PhoneLink } from '@/components/common/MobileCardList'
 import { DebtorType } from '../types'
 import type { Debtor } from '../types'
 import { DebtorTypeChip } from './DebtorTypeChip'
@@ -101,6 +102,8 @@ export function DelinquentTable({
   const { columnVisibilityModel, onColumnVisibilityModelChange, isBelow, singleLineDensity } =
     useResponsiveGrid(HIDE_BELOW)
   const compactActions = isBelow('lg')
+  const isPhone = isBelow('sm')
+  const [mobileSearch, setMobileSearch] = useState('')
   const [paginationModel, setPaginationModel] = useState({
     pageSize: 10,
     page: 0,
@@ -150,6 +153,29 @@ export function DelinquentTable({
     }),
     [t]
   )
+
+  const buildActions = (debtor: Debtor): RowAction[] => {
+    const memberId = getMemberId(debtor)
+    const actions: RowAction[] = [
+      {
+        key: 'debt',
+        label: t('delinquent.actions.viewDebtDetails'),
+        icon: <Visibility />,
+        onClick: () => onViewDetails(debtor),
+      },
+    ]
+
+    if (memberId) {
+      actions.push({
+        key: 'member',
+        label: t('delinquent.actions.viewMemberDetails'),
+        icon: <Person />,
+        onClick: () => void navigate(`/members/${memberId}`),
+      })
+    }
+
+    return actions
+  }
 
   const columns: GridColDef<Debtor>[] = [
     {
@@ -215,70 +241,115 @@ export function DelinquentTable({
       align: 'center',
       headerAlign: 'center',
       sortable: false,
-      renderCell: (params: GridRenderCellParams<Debtor>) => {
-        const memberId = getMemberId(params.row)
-        const actions: RowAction[] = [
-          {
-            key: 'debt',
-            label: t('delinquent.actions.viewDebtDetails'),
-            icon: <Visibility />,
-            onClick: () => onViewDetails(params.row),
-          },
-        ]
-
-        if (memberId) {
-          actions.push({
-            key: 'member',
-            label: t('delinquent.actions.viewMemberDetails'),
-            icon: <Person />,
-            onClick: () => void navigate(`/members/${memberId}`),
-          })
-        }
-
-        return (
-          <RowActions
-            actions={actions}
-            collapsed={compactActions}
-            menuLabel={t('delinquent.table.actions')}
-          />
-        )
-      },
+      renderCell: (params: GridRenderCellParams<Debtor>) => (
+        <RowActions
+          actions={buildActions(params.row)}
+          collapsed={compactActions}
+          menuLabel={t('delinquent.table.actions')}
+        />
+      ),
     },
   ]
+
+  // The grid's quick filter has no phone equivalent: filter by name or number here
+  const normalizedSearch = mobileSearch.trim().toLowerCase()
+  const mobileDebtors = normalizedSearch
+    ? debtors.filter((debtor) =>
+        `${getDebtorName(debtor)} ${getDebtorMemberNumber(debtor)}`
+          .toLowerCase()
+          .includes(normalizedSearch)
+      )
+    : debtors
+
+  const renderDebtorCard = (debtor: Debtor) => {
+    const contact = getDebtorContact(debtor)
+    const phone =
+      debtor.type === 'INDIVIDUAL' ? debtor.member?.phone : debtor.family?.primaryMember.phone
+
+    return (
+      <>
+        <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+          <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+            {getDebtorName(debtor)}
+          </Typography>
+          <Typography variant="subtitle2" sx={{ color: 'error.main', whiteSpace: 'nowrap' }}>
+            {formatCurrency(debtor.totalDebt)}
+          </Typography>
+        </Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.25 }}>
+          <Typography variant="body2" color="text.secondary">
+            {getDebtorMemberNumber(debtor)}
+          </Typography>
+          <DebtorTypeChip type={debtor.type as DebtorType} />
+        </Box>
+        {contact !== '-' && (
+          <Box sx={{ mt: 0.25 }}>
+            {phone ? (
+              <PhoneLink phone={phone} />
+            ) : (
+              <Typography variant="body2" color="text.secondary" noWrap>
+                {contact}
+              </Typography>
+            )}
+          </Box>
+        )}
+      </>
+    )
+  }
 
   return (
     <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <CardContent sx={{ flex: 1, minHeight: 300, display: 'flex', flexDirection: 'column', p: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Box sx={{ width: '100%', height: '100%', flex: 1, minHeight: 300 }}>
-          <DataGrid
-            disableEval
-            rows={debtors}
-            columns={columns}
-            loading={loading}
-            paginationModel={paginationModel}
-            onPaginationModelChange={setPaginationModel}
-            pageSizeOptions={[10, 25, 50, 100]}
-            disableRowSelectionOnClick
-            getRowId={(row) => getDebtorId(row)}
-            onRowClick={(params) => onViewDetails(params.row as Debtor)}
-            columnVisibilityModel={columnVisibilityModel}
-            onColumnVisibilityModelChange={onColumnVisibilityModelChange}
-            initialState={{ density: singleLineDensity }}
-            slots={{
-              toolbar: CustomToolbar,
-            }}
-            localeText={customLocaleText}
-            sx={{
-              height: '100%',
-              '& .MuiDataGrid-cell:focus': {
-                outline: 'none',
-              },
-              '& .MuiDataGrid-row:hover': {
-                cursor: 'pointer',
-              },
-            }}
-            showToolbar
-          />
+          {isPhone ? (
+            <MobileCardList
+              items={mobileDebtors}
+              getKey={getDebtorId}
+              renderContent={renderDebtorCard}
+              getActions={buildActions}
+              actionsLabel={t('delinquent.table.actions')}
+              onItemClick={onViewDetails}
+              loading={loading}
+              emptyText={t('delinquent.noData')}
+              formatDisplayedRows={(range) => t('delinquent.table.displayedRows', range)}
+              toolbar={
+                <MobileSearchField
+                  placeholder={t('delinquent.table.toolbar.search')}
+                  onChange={setMobileSearch}
+                />
+              }
+            />
+          ) : (
+            <DataGrid
+              disableEval
+              rows={debtors}
+              columns={columns}
+              loading={loading}
+              paginationModel={paginationModel}
+              onPaginationModelChange={setPaginationModel}
+              pageSizeOptions={[10, 25, 50, 100]}
+              disableRowSelectionOnClick
+              getRowId={(row) => getDebtorId(row)}
+              onRowClick={(params) => onViewDetails(params.row as Debtor)}
+              columnVisibilityModel={columnVisibilityModel}
+              onColumnVisibilityModelChange={onColumnVisibilityModelChange}
+              initialState={{ density: singleLineDensity }}
+              slots={{
+                toolbar: CustomToolbar,
+              }}
+              localeText={customLocaleText}
+              sx={{
+                height: '100%',
+                '& .MuiDataGrid-cell:focus': {
+                  outline: 'none',
+                },
+                '& .MuiDataGrid-row:hover': {
+                  cursor: 'pointer',
+                },
+              }}
+              showToolbar
+            />
+          )}
         </Box>
       </CardContent>
     </Card>

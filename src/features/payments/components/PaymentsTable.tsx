@@ -10,7 +10,7 @@ import {
   GridToolbarDensitySelector,
 } from '@mui/x-data-grid'
 import { esES } from '@mui/x-data-grid/locales'
-import { Box, Chip, useTheme, TextField, InputAdornment } from '@mui/material'
+import { Box, Chip, Typography, useTheme, TextField, InputAdornment } from '@mui/material'
 import {
   Visibility as VisibilityIcon,
   CheckCircleOutlined as ConfirmIcon,
@@ -22,6 +22,7 @@ import {
 import { useResponsiveGrid } from '@/hooks/useResponsiveGrid'
 import type { HideBelowRules } from '@/hooks/useResponsiveGrid'
 import { RowActions } from '@/components/common/RowActions'
+import { MobileCardList, MobileSearchField } from '@/components/common/MobileCardList'
 import type { RowAction } from '@/components/common/RowActions'
 import { PaymentStatusChip } from './PaymentStatusChip'
 import type { PaymentListItem } from '../types'
@@ -174,6 +175,50 @@ export function PaymentsTable({
     })
   }, [payments, searchTerm])
 
+  const buildActions = (payment: PaymentListItem): RowAction[] => {
+    const status = payment.status.toUpperCase()
+    const actions: RowAction[] = [
+      {
+        key: 'view',
+        label: t('table.viewDetails'),
+        icon: <VisibilityIcon fontSize="small" />,
+        onClick: () => onRowClick?.(payment),
+      },
+    ]
+
+    if (status === 'PAID') {
+      actions.push({
+        key: 'receipt',
+        label: t('table.downloadReceipt'),
+        icon: <ReceiptIcon fontSize="small" />,
+        color: 'primary',
+        onClick: () => onDownloadReceipt?.(payment),
+      })
+    }
+
+    if (isAdmin && status === 'PENDING') {
+      actions.push({
+        key: 'confirm',
+        label: t('table.confirmPayment'),
+        icon: <ConfirmIcon fontSize="small" />,
+        color: 'success',
+        onClick: () => onConfirmClick?.(payment),
+      })
+
+      if (onCancelClick) {
+        actions.push({
+          key: 'cancel',
+          label: t('table.cancelPayment'),
+          icon: <CancelIcon fontSize="small" />,
+          color: 'error',
+          onClick: () => onCancelClick(payment),
+        })
+      }
+    }
+
+    return actions
+  }
+
   // Column definitions
   const columns: GridColDef<PaymentListItem>[] = [
     {
@@ -246,52 +291,13 @@ export function PaymentsTable({
       sortable: false,
       align: 'center',
       headerAlign: 'center',
-      renderCell: (params) => {
-        const payment = params.row
-        const status = payment.status.toUpperCase()
-        const actions: RowAction[] = [
-          {
-            key: 'view',
-            label: t('table.viewDetails'),
-            icon: <VisibilityIcon fontSize="small" />,
-            onClick: () => onRowClick?.(payment),
-          },
-        ]
-
-        if (status === 'PAID') {
-          actions.push({
-            key: 'receipt',
-            label: t('table.downloadReceipt'),
-            icon: <ReceiptIcon fontSize="small" />,
-            color: 'primary',
-            onClick: () => onDownloadReceipt?.(payment),
-          })
-        }
-
-        if (isAdmin && status === 'PENDING') {
-          actions.push({
-            key: 'confirm',
-            label: t('table.confirmPayment'),
-            icon: <ConfirmIcon fontSize="small" />,
-            color: 'success',
-            onClick: () => onConfirmClick?.(payment),
-          })
-
-          if (onCancelClick) {
-            actions.push({
-              key: 'cancel',
-              label: t('table.cancelPayment'),
-              icon: <CancelIcon fontSize="small" />,
-              color: 'error',
-              onClick: () => onCancelClick(payment),
-            })
-          }
-        }
-
-        return (
-          <RowActions actions={actions} collapsed={compactActions} menuLabel={t('table.actions')} />
-        )
-      },
+      renderCell: (params) => (
+        <RowActions
+          actions={buildActions(params.row)}
+          collapsed={compactActions}
+          menuLabel={t('table.actions')}
+        />
+      ),
     },
   ]
 
@@ -379,6 +385,53 @@ export function PaymentsTable({
     }),
     [t]
   )
+
+  // A grid cannot show enough on a phone: one card per payment instead
+  if (isPhone) {
+    return (
+      <Box sx={{ width: '100%', height: '100%' }}>
+        <MobileCardList
+          items={filteredPayments}
+          getKey={(payment) => payment.id}
+          renderContent={(payment) => (
+            <>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography variant="subtitle2" noWrap sx={{ flex: 1, minWidth: 0 }}>
+                  {payment.memberName}
+                </Typography>
+                <PaymentStatusChip status={payment.status} />
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mt: 0.25 }}>
+                <Typography variant="body2" color="text.secondary" noWrap sx={{ flex: 1, minWidth: 0 }}>
+                  {payment.memberNumber} ·{' '}
+                  {payment.membershipFeeYear
+                    ? t('table.annualFeeYear', { year: payment.membershipFeeYear })
+                    : t('table.otherPayment')}
+                </Typography>
+                <Typography variant="subtitle2" sx={{ color: 'success.main', whiteSpace: 'nowrap' }}>
+                  {formatCurrency(payment.amount)}
+                </Typography>
+              </Box>
+            </>
+          )}
+          getActions={buildActions}
+          actionsLabel={t('table.actions')}
+          onItemClick={onRowClick}
+          loading={loading}
+          emptyText={t('table.empty')}
+          formatDisplayedRows={(range) => t('table.displayedRows', range)}
+          toolbar={
+            <MobileSearchField
+              initialValue={searchTerm}
+              placeholder={t('table.toolbar.search')}
+              onChange={handleSearchChange}
+            />
+          }
+          pagination={{ count: totalCount, page, pageSize, onPageChange }}
+        />
+      </Box>
+    )
+  }
 
   return (
     <Box sx={{ width: '100%', height: '100%' }}>

@@ -1,5 +1,16 @@
 [
   {
+    "id": 5,
+    "date": "2026-12-20",
+    "items": [
+      {
+        "es": "En el móvil, Pagos, Caja, Morosos y Usuarios también se muestran ahora como tarjetas, igual que Socios. La pantalla de Cuotas Anuales ya se ve completa en el móvil.",
+        "fr": "Sur mobile, Paiements, Caisse, Impayés et Utilisateurs s'affichent désormais aussi sous forme de cartes, comme les Membres. L'écran des Cotisations annuelles s'affiche maintenant en entier sur mobile.",
+        "wo": "Ci telefon bi, Fey yi, Kees gi, Ñi feyul ak Jëfandikukat yi léegi ñoom itam dañuy feeñ ni kart, ni Membre yi. Xëtu Cotisation at mi léegi dafay feeñ lépp ci telefon bi."
+      }
+    ]
+  },
+  {
     "id": 4,
     "date": "2026-12-20",
     "items": [

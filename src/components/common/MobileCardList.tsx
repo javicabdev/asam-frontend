@@ -33,6 +33,8 @@ interface MobileCardListProps<T> {
   /** Body of the card: keep it to two or three short lines. */
   renderContent: (item: T) => ReactNode
   getActions?: (item: T) => RowAction[]
+  /** Actions shown as buttons on the card itself, for the ones worth a single tap. */
+  getDirectActions?: (item: T) => RowAction[]
   /** Accessible name of each card's actions menu. */
   actionsLabel: string
   onItemClick?: (item: T) => void
@@ -58,6 +60,7 @@ export function MobileCardList<T>({
   getKey,
   renderContent,
   getActions,
+  getDirectActions,
   actionsLabel,
   onItemClick,
   isDimmed,
@@ -133,9 +136,18 @@ export function MobileCardList<T>({
               ) : (
                 <Box sx={{ flex: 1, minWidth: 0 }}>{content}</Box>
               )}
-              {getActions && (
+              {(getActions || getDirectActions) && (
                 <Box sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
-                  <RowActions actions={getActions(item)} collapsed menuLabel={actionsLabel} />
+                  {getDirectActions && (
+                    <RowActions
+                      actions={getDirectActions(item)}
+                      collapsed={false}
+                      menuLabel={actionsLabel}
+                    />
+                  )}
+                  {getActions && (
+                    <RowActions actions={getActions(item)} collapsed menuLabel={actionsLabel} />
+                  )}
                 </Box>
               )}
             </Card>

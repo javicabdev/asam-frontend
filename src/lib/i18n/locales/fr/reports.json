@@ -33,6 +33,7 @@
       "debtor": "Membre",
       "type": "Type",
       "memberNumber": "Nº Membre",
+      "paid": "Payé",
       "contact": "Contact",
       "totalDebt": "Dette Totale",
       "oldestDebt": "Retard",
@@ -85,7 +86,7 @@
 
     "actions": {
       "exportPDF": "Exporter PDF",
-      "exportCSV": "Exporter CSV",
+      "exportExcel": "Exporter vers Excel",
       "viewDebtDetails": "Voir Détails de la Dette",
       "viewMemberDetails": "Voir Détails du Membre",
       "sendWhatsApp": "Rappeler par WhatsApp",

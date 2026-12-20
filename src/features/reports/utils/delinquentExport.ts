@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 import type { Debtor, DelinquentReportResponse } from '../types'
 import { formatCurrency, formatDate } from './delinquentFormatters'
+import { buildExcelCsv, downloadCsv, toExcelAmount } from '@/lib/export/excelCsv'
 
 /**
  * Obtiene el nombre del deudor
@@ -40,6 +41,72 @@ function getDebtorContact(debtor: Debtor): string {
     )
   }
   return '-'
+}
+
+/**
+ * Head and body of the PDF table. The last column is left blank so a
+ * volunteer can tick or date each payment on paper.
+ */
+export function buildDelinquentPdfTable(
+  data: DelinquentReportResponse,
+  t: TFunction<'reports'>
+): { head: string[]; body: string[][] } {
+  return {
+    head: [
+      t('delinquent.table.memberNumber'),
+      t('delinquent.table.debtor'),
+      t('delinquent.table.type'),
+      t('delinquent.table.totalDebt'),
+      t('delinquent.table.oldestDebt'),
+      t('delinquent.table.contact'),
+      t('delinquent.table.paid'),
+    ],
+    body: data.debtors.map((debtor) => [
+      getDebtorMemberNumber(debtor),
+      getDebtorName(debtor),
+      t(`delinquent.debtorType.${debtor.type.toLowerCase()}`),
+      formatCurrency(debtor.totalDebt),
+      t('delinquent.table.daysOverdue', { count: debtor.oldestDebtDays }),
+      getDebtorContact(debtor),
+      '',
+    ]),
+  }
+}
+
+// Position of the debt amount in the Excel rows
+const EXCEL_DEBT_COLUMN = 4
+
+/**
+ * Text of the Excel file: one row per debtor, the debt as a number that can
+ * be added up, and a blank column to note who has paid.
+ */
+export function buildDelinquentExcelCsv(
+  data: DelinquentReportResponse,
+  t: TFunction<'reports'>
+): string {
+  const headers = [
+    t('delinquent.table.memberNumber'),
+    t('delinquent.table.debtor'),
+    t('delinquent.table.type'),
+    t('delinquent.table.contact'),
+    `${t('delinquent.table.totalDebt')} (€)`,
+    t('delinquent.table.oldestDebt'),
+    t('delinquent.table.lastPayment'),
+    t('delinquent.table.paid'),
+  ]
+
+  const rows = data.debtors.map((debtor) => [
+    getDebtorMemberNumber(debtor),
+    getDebtorName(debtor),
+    t(`delinquent.debtorType.${debtor.type.toLowerCase()}`),
+    getDebtorContact(debtor),
+    toExcelAmount(debtor.totalDebt),
+    t('delinquent.table.daysOverdue', { count: debtor.oldestDebtDays }),
+    debtor.lastPaymentDate ? formatDate(debtor.lastPaymentDate) : '',
+    '',
+  ])
+
+  return buildExcelCsv([headers, ...rows], [EXCEL_DEBT_COLUMN])
 }
 
 /**
@@ -93,29 +160,18 @@ export async function exportToPDF(
     59
   )
 
-  // Tabla de deudores
-  const tableData = data.debtors.map((debtor) => [
-    getDebtorName(debtor),
-    t(`delinquent.debtorType.${debtor.type.toLowerCase()}`),
-    formatCurrency(debtor.totalDebt),
-    t('delinquent.table.daysOverdue', { count: debtor.oldestDebtDays }),
-    getDebtorContact(debtor),
-  ])
+  const table = buildDelinquentPdfTable(data, t)
+  const paidColumn = table.head.length - 1
 
   autoTable(doc, {
     startY: 70,
-    head: [
-      [
-        t('delinquent.table.debtor'),
-        t('delinquent.table.type'),
-        t('delinquent.table.totalDebt'),
-        t('delinquent.table.oldestDebt'),
-        t('delinquent.table.contact'),
-      ],
-    ],
-    body: tableData,
-    styles: { fontSize: 8 },
+    head: [table.head],
+    body: table.body,
+    // A paper list: ruled cells and rows tall enough to write on
+    theme: 'grid',
+    styles: { fontSize: 9, minCellHeight: 9, valign: 'middle' },
     headStyles: { fillColor: [244, 67, 54] },
+    columnStyles: { [paidColumn]: { cellWidth: 28 } },
   })
 
   // Guardar
@@ -126,53 +182,12 @@ export async function exportToPDF(
 }
 
 /**
- * Exporta el informe a CSV
+ * Exports the report as a file Excel opens in columns, with a blank column to
+ * note who has paid.
  */
-export function exportToCSV(
-  data: DelinquentReportResponse,
-  t: TFunction<'reports'>
-) {
-  const headers = [
-    t('delinquent.table.debtor'),
-    t('delinquent.table.type'),
-    t('delinquent.table.memberNumber'),
-    t('delinquent.table.contact'),
-    t('delinquent.table.totalDebt'),
-    t('delinquent.table.oldestDebt'),
-    t('delinquent.table.lastPayment'),
-  ]
-
-  const rows = data.debtors.map((debtor) => [
-    getDebtorName(debtor),
-    t(`delinquent.debtorType.${debtor.type.toLowerCase()}`),
-    getDebtorMemberNumber(debtor),
-    getDebtorContact(debtor),
-    formatCurrency(debtor.totalDebt),
-    `${debtor.oldestDebtDays}`,
-    debtor.lastPaymentDate ? formatDate(debtor.lastPaymentDate) : '-',
-  ])
-
-  const csvContent = [headers, ...rows]
-    .map((row) =>
-      row
-        .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
-        .join(',')
-    )
-    .join('\n')
-
-  const blob = new Blob(['\ufeff' + csvContent], {
-    type: 'text/csv;charset=utf-8;',
-  })
-  const link = document.createElement('a')
-  const url = URL.createObjectURL(blob)
-
+export function exportToExcel(data: DelinquentReportResponse, t: TFunction<'reports'>): void {
   const dateStr = new Date().toISOString().split('T')[0]
   const filename = t('delinquent.export.csvFilename').replace('{{date}}', dateStr)
 
-  link.setAttribute('href', url)
-  link.setAttribute('download', filename)
-  link.style.visibility = 'hidden'
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
+  downloadCsv(buildDelinquentExcelCsv(data, t), filename)
 }

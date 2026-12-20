@@ -24,7 +24,7 @@ export default function ReportsPage() {
   const { data, loading, error } = useDelinquentReport()
 
   // Hook de exportación
-  const { exportPDF, exportCSV, isExporting } = useExportDelinquent()
+  const { exportPDF, exportExcel, isExporting } = useExportDelinquent()
 
   const handleViewDetails = (debtor: Debtor) => {
     setSelectedDebtor(debtor)
@@ -61,7 +61,7 @@ export default function ReportsPage() {
           <DelinquentExportButtons
             data={data}
             onExportPDF={(data) => void exportPDF(data)}
-            onExportCSV={exportCSV}
+            onExportExcel={exportExcel}
             isExporting={isExporting}
           />
         </Box>
